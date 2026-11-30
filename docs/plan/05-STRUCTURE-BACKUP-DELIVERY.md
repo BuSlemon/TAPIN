@@ -1,7 +1,17 @@
-# TAPIN 项目结构、阶段备份与完整下载交付制度
+# TAPIN 项目结构、任务级持续备份、阶段归档与完整下载交付制度
 
-> 适用范围：W0–W8 全部阶段
-> 关联：[03-ROADMAP.md](./03-ROADMAP.md)、[04-W0-EXECUTION.md](./04-W0-EXECUTION.md)
+- 版本：v0.2（由“阶段结束后统一备份”升级为三级保存）
+- 适用范围：W0–W8 全部阶段与阶段内全部任务
+- 关联：[03-ROADMAP.md](./03-ROADMAP.md)、[04-W0-EXECUTION.md](./04-W0-EXECUTION.md)
+- 核心目标：即使沙盒重置、会话中断或环境丢失，也能从最近一次“远端已验证”的任务保存点恢复
+
+| 级别 | 触发 | 保存位置 | 标签 |
+| --- | --- | --- | --- |
+| 任务级 | 每个任务完成 | `W<n>/tasks/T<m>/project` | `backup-w<n>-t<m>-verified` |
+| 阶段级 | 阶段全部任务完成 | `W<n>/project` | `backup-w<n>-verified` |
+| 用户本地 | 阶段交付 | 用户 Windows 本地 | — |
+
+三级缺一不可：任务级不能替代阶段级，阶段级不能替代用户本地确认。
 
 ---
 
@@ -73,8 +83,8 @@ TAPIN/
 │   ├── product/
 │   ├── design/
 │   ├── backend/
-│   ├── ops/
-│   └── stages/                     # Wn 阶段报告归档
+│   ├── ops/                        # 环境、恢复、备份操作手册
+│   └── stages/                     # Wn 阶段报告与任务保存索引
 ├── tools/
 │   └── backup/                     # preflight/snapshot/verify/package
 └── releases/                       # 本地生成，Git 忽略
@@ -90,17 +100,21 @@ TAPIN/
 | --- | --- | --- |
 | 阶段目录（备份仓） | `W0`–`W8` | `W5/` |
 | 阶段快照内项目目录 | 固定 `project` | `W5/project/` |
+| 任务目录（备份仓） | `W<n>/tasks/T<m>` | `W5/tasks/T2/` |
+| 任务快照内项目目录 | 固定 `project` | `W5/tasks/T2/project/` |
+| 任务标签（备份仓） | `backup-w<n>-t<m>-verified` | `backup-w5-t2-verified` |
 | 阶段标签（备份仓） | `backup-w<n>-verified` | `backup-w5-verified` |
-| 候选标签（备份仓） | `backup-w<n>-candidate` | `backup-w5-candidate` |
 | 阶段标签（主仓） | `w<n>-baseline` | `w5-baseline` |
 | 阶段分支 | `w<n>/<scope>` | `w5/sync-engine` |
-| 备份提交 | `backup(w<n>): full snapshot @ <sha7>` | `backup(w5): full snapshot @ a1b2c3d` |
+| 任务提交（主仓） | `<type>(w<n>-t<m>): <summary>` | `feat(w5-t2): implement outbox` |
+| 任务备份提交 | `backup(w<n>-t<m>): full snapshot @ <sha7>` | `backup(w5-t2): full snapshot @ a1b2c3d` |
+| 阶段备份提交 | `backup(w<n>): full stage snapshot @ <sha7>` | `backup(w5): full stage snapshot @ a1b2c3d` |
 | 迁移文件 | `YYYYMMDDHHMMSS_slug.sql` | `20260301120000_init_domain.sql` |
 | Edge Function | kebab-case | `room-ai-worker` |
 | React 组件 | PascalCase 文件 | `StudyCard.tsx` |
 | 非组件模块 | kebab-case | `sync-engine.ts` |
 | 交付包 | `TAPIN-W<n>-full.zip`、`TAPIN-W<n>.bundle` | — |
-| 报告 | `W<n>-STAGE-REPORT.md` 等 | — |
+| 报告 | `TASK-REPORT.md`、`W<n>-STAGE-REPORT.md` 等 | — |
 
 ---
 
@@ -112,7 +126,8 @@ TAPIN/
 - `package-lock.json`（保证可复现安装）。
 - `supabase/migrations/**`、`supabase/functions/**`。
 - `.env.example`（仅键名）。
-- 阶段报告与测试报告（放在 `Wn/` 根，不放进 `project/`）。
+- 任务报告（放在 `W<n>/tasks/T<m>/`，不放进 `project/`）。
+- 阶段报告与测试报告（放在 `W<n>/` 根，不放进 `project/`）。
 
 ### 3.2 必须排除
 
@@ -150,13 +165,22 @@ sk- / xoxb-           # 第三方 API key
 ```
 TAPIN-SAVE/
 ├── README.md                       # 备份仓说明、标签索引、恢复入口
-├── .gitignore                      # 仅忽略系统噪声，不得忽略 W*/project
+├── .gitignore                      # 仅忽略系统噪声，不得忽略 W*/project、W*/tasks
 ├── W0/
-│   ├── project/                    # 该阶段结束时完整项目
-│   ├── MANIFEST.sha256             # project/** 全量哈希（相对 W0/）
-│   ├── FILELIST.txt                # project/** 全量路径（相对 W0/）
-│   ├── SNAPSHOT.json               # 来源提交、时间、文件数、清单哈希
-│   ├── RELEASE.sha256              # 对应 ZIP/Bundle 的哈希
+│   ├── tasks/
+│   │   ├── T0.1/
+│   │   │   ├── project/            # 该任务完成时完整项目
+│   │   │   ├── MANIFEST.sha256     # project/** 全量哈希（相对 T0.1/）
+│   │   │   ├── FILELIST.txt
+│   │   │   ├── SNAPSHOT.json
+│   │   │   └── TASK-REPORT.md
+│   │   ├── T0.2/ … T0.7/
+│   ├── project/                    # 阶段结束时完整项目（阶段级归档）
+│   ├── MANIFEST.sha256
+│   ├── FILELIST.txt
+│   ├── SNAPSHOT.json
+│   ├── RELEASE.sha256
+│   ├── TASK-INDEX.md               # 本阶段任务保存索引
 │   ├── STAGE-REPORT.md
 │   ├── TEST-REPORT.md
 │   └── BACKUP-VERIFY.md
@@ -166,11 +190,14 @@ TAPIN-SAVE/
 
 规则：
 
-1. **每个 `Wn/project` 必须是该阶段结束时的完整项目**，不是增量、不是补丁、不是子模块。
-2. 不使用 git submodule / gitlink / 符号链接指向外部目录。
-3. `Wn/` 一经 `backup-w<n>-verified` 标签固化，禁止修改、删除、重命名。
-4. 同一阶段若需返工：只在**未验证**状态下修订；已验证后发现问题，新增 `Wn-r2/` 与 `backup-w<n>-verified-r2`，并在 `STAGE-REPORT.md` 记录原因。
-5. 备份仓不承载开发：除 `tools/backup/` 自动化写入外，人工改动必须在报告中登记。
+1. **每个 `Wn/tasks/Tm/project` 必须是该任务完成时的完整项目**，不是增量、不是补丁、不是子模块。
+2. **每个 `Wn/project` 必须是该阶段结束时的完整项目**，不是任务快照的拼接或差异。
+3. 不使用 git submodule / gitlink / 符号链接指向外部目录。
+4. `Wn/tasks/Tm/` 一经 `backup-w<n>-t<m>-verified` 标签固化，禁止修改、删除、重命名。
+5. `Wn/` 一经 `backup-w<n>-verified` 标签固化，禁止修改、删除、重命名。
+6. 同一阶段若需返工：只在**未验证**状态下修订；已验证后发现问题，新增 `Wn-r2/`、`Wn/tasks/Tm-r2/` 及对应标签，并在报告中记录原因。
+7. 备份仓不承载开发：除 `tools/backup/` 自动化写入外，人工改动必须在报告中登记。
+8. 任务级快照必须可由 `MANIFEST.sha256` 单独恢复，不依赖阶段级目录或其他任务目录。
 
 ---
 
@@ -178,22 +205,27 @@ TAPIN-SAVE/
 
 | 项 | 规则 |
 | --- | --- |
-| 提交粒度 | 每阶段一个快照提交，提交信息含来源主仓 SHA |
-| 候选标签 | 推送后立即打 `backup-w<n>-candidate`，用于独立克隆验证 |
-| 验证标签 | 验证通过后在同一提交打 `backup-w<n>-verified` 并推送 |
-| 不可变性 | `verified` 标签创建后禁止移动、覆盖、删除 |
+| 提交粒度 | 每任务一个快照提交；每阶段一个归档提交；提交信息含来源主仓 SHA |
+| 标签生成 | 先推送提交，按 SHA 独立克隆验证；通过后才打 `verified` 标签并推送 |
+| 任务标签 | `backup-w<n>-t<m>-verified`，每任务一个，不允许复用或改写 |
+| 阶段标签 | `backup-w<n>-verified`，每阶段一个 |
+| 不可变性 | 任一 `verified` 标签创建后禁止移动、覆盖、删除 |
 | 禁止操作 | `git push --force`、`--force-with-lease`、`git tag -d`（对 verified）、`git rebase` 已推送历史 |
 | 分支 | 备份仓仅使用 `main`，不建阶段分支，避免"同仓不同分支"式伪备份 |
 | GitHub 保护 | 建议对 `backup-w*-verified` 配置 Ruleset：禁止删除、禁止非快进更新 |
+
+> 不使用 `candidate` 标签：候选状态由“已推送但未打 verified 标签的提交”表达。验证失败时该提交保留但无标签，修正后以新任务号或 `-r2` 重做。
 
 `SNAPSHOT.json` 字段：
 
 ```json
 {
+  "level": "task",
   "stage": "W0",
+  "task": "T0.1",
   "sourceRepo": "https://github.com/BuSlemon/TAPIN",
   "sourceCommit": "<40 位 SHA>",
-  "sourceBranch": "main",
+  "sourceBranch": "w0/baseline",
   "createdAt": "2026-12-01T00:00:00Z",
   "fileCount": 0,
   "totalBytes": 0,
@@ -202,65 +234,106 @@ TAPIN-SAVE/
 }
 ```
 
+阶段级归档时 `level` 为 `stage`，`task` 字段省略。
+
 ---
 
-## 6. 十步验收流程（每阶段固定）
+## 6. 任务级与阶段级验收流程
+
+### 6.1 任务级九步（每个任务固定）
 
 | 步 | 动作 | 失败处理 |
 | --- | --- | --- |
-| 1 | 主仓 `npm run verify` 通过，工作区干净，提交并推送；打 `w<n>-baseline` | 停止，不得进入快照 |
-| 2 | `preflight.sh --stage W<n>`：分支/远端/密钥/忽略项检查 | 修正后重跑 |
-| 3 | `snapshot.sh`：`git archive` 导出 `project/`，生成 `FILELIST` / `MANIFEST` / `SNAPSHOT.json` | 中止，清理未完成目录 |
-| 4 | 备份仓提交 + `candidate` 标签 + `git push backup HEAD:main` + 推送标签 | 中止，禁止强推；检查权限 |
-| 5 | 在全新临时目录 `git clone --branch backup-w<n>-candidate` | 中止，检查仓库可达性 |
-| 6 | `sha256sum -c MANIFEST.sha256`，并 `diff` 文件清单 | 中止；定位差异文件 |
-| 7 | 在克隆副本中 `npm ci && npm run verify`（按阶段测试矩阵） | 中止；修复后从第 1 步重来 |
-| 8 | 打 `backup-w<n>-verified` 并推送；记录 `BACKUP-VERIFY.md` | 中止；保留 candidate 供排查 |
-| 9 | `package.sh` 生成 ZIP / Bundle / SHA256SUMS / 三份报告 | 中止；不得交付残缺包 |
-| 10 | 独立解压 ZIP、复核清单与哈希、执行基础构建；提供下载；用户确认 | 不关闭阶段，不进入 W(n+1) |
+| 1 | 任务测试通过；`git status` 无遗漏；密钥扫描 0 命中 | 停止，修复后重跑 |
+| 2 | 独立提交，信息含 `w<n>-t<m>`；推送 `origin` 开发分支 | 停止；不进入快照 |
+| 3 | `preflight.sh --stage W<n> --task T<m>`：分支/远端/标签/密钥检查 | 修正后重跑 |
+| 4 | `snapshot.sh` 导出 `W<n>/tasks/T<m>/project`，生成 `FILELIST` / `MANIFEST` / `SNAPSHOT.json` | 中止，清理未提交目录 |
+| 5 | 备份仓提交并 `git push backup HEAD:main` | 中止；禁止强推；检查权限 |
+| 6 | 按提交 SHA 在全新临时目录克隆 | 中止；检查仓库可达性 |
+| 7 | `sha256sum -c` + 文件清单 diff + `npm ci && npm run verify` | 中止；定位差异；不打标签 |
+| 8 | 验证通过后打 `backup-w<n>-t<m>-verified` 并推送 | 中止；保留无标签提交供排查 |
+| 9 | 写 `TASK-REPORT.md` 与 `TASK-INDEX.md`，记录 SHA/标签/文件数/哈希/测试 | 未记录视为未完成 |
 
-**阶段门禁**：第 10 步未获用户确认，W(n+1) 不得开始。
+**任务门禁**：第 9 步未完成，不得开始下一个任务；保存失败时整个阶段暂停。
+
+### 6.2 阶段级十步（每阶段结束固定）
+
+| 步 | 动作 | 失败处理 |
+| --- | --- | --- |
+| 1 | 核对本阶段全部任务标签齐全、报告完整 | 停止，补齐任务级保存 |
+| 2 | 主仓 `npm run verify` 通过，工作区干净，提交并推送；打 `w<n>-baseline` | 停止，不得进入归档 |
+| 3 | `preflight.sh --stage W<n>` 检查 | 修正后重跑 |
+| 4 | `snapshot.sh` 导出 `W<n>/project`，生成阶段清单与元数据 | 中止，清理未完成目录 |
+| 5 | 备份仓提交并推送 `HEAD:main` | 中止；禁止强推 |
+| 6 | 按提交 SHA 在全新临时目录克隆 | 中止；检查可达性 |
+| 7 | 全量哈希与文件清单比对，执行完整构建与阶段测试 | 中止；修复后从第 1 步重来 |
+| 8 | 打 `backup-w<n>-verified` 并推送；记录 `BACKUP-VERIFY.md` | 中止；保留无标签提交 |
+| 9 | `package.sh` 生成 ZIP / Bundle / SHA256SUMS / 三份报告 | 中止；不得交付残缺包 |
+| 10 | 独立解压 ZIP、复核清单与哈希、构建；提供下载；用户确认 | 不关闭阶段，不进入 W(n+1) |
+
+**阶段门禁**：第 10 步未获用户确认，W(n+1) 不得开始；任务级保存不得跳过。
 
 ---
 
 ## 7. 关键命令集
 
-### 7.1 生成快照
+### 7.1 生成任务快照
 
 ```bash
 STAGE=W0
+TASK=T0.2
 SRC=/workspace
 SAVE=/workspace/../TAPIN-SAVE
 COMMIT=$(git -C "$SRC" rev-parse HEAD)
-mkdir -p "$SAVE/$STAGE/project"
-git -C "$SRC" archive --format=tar "$COMMIT" | tar -xf - -C "$SAVE/$STAGE/project"
+DEST="$SAVE/$STAGE/tasks/$TASK"
+mkdir -p "$DEST/project"
+git -C "$SRC" archive --format=tar "$COMMIT" | tar -xf - -C "$DEST/project"
 (
-  cd "$SAVE/$STAGE"
+  cd "$DEST"
   find project -type f -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256
   find project -type f | sort > FILELIST.txt
-  sha256sum MANIFEST.sha256 > .manifest.sha
 )
 ```
 
-### 7.2 独立校验
+### 7.2 生成阶段快照
 
 ```bash
-rm -rf /tmp/verify-$STAGE
-git clone --depth 1 --branch backup-w0-verified \
-  https://github.com/BuSlemon/TAPIN-SAVE.git /tmp/verify-$STAGE
-cd /tmp/verify-$STAGE/$STAGE
-sha256sum -c MANIFEST.sha256
-diff <(sort FILELIST.txt) <(find project -type f | sort)
-diff <(sha256sum MANIFEST.sha256) .manifest.sha
+STAGE=W0
+COMMIT=$(git -C "$SRC" rev-parse HEAD)
+DEST="$SAVE/$STAGE"
+mkdir -p "$DEST/project"
+git -C "$SRC" archive --format=tar "$COMMIT" | tar -xf - -C "$DEST/project"
+(
+  cd "$DEST"
+  find project -type f -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256
+  find project -type f | sort > FILELIST.txt
+)
 ```
 
-注：`.manifest.sha` 仅作为本地生成时的自校验，不入库亦可；正式校验以 `SNAPSHOT.json.manifestSha256` 为准。
-
-### 7.3 恢复与构建
+### 7.3 独立校验
 
 ```bash
-# 仅恢复项目文件
-rsync -a /tmp/verify-W0/W0/project/ /workspace-restored/
+# 任务级：按已验证标签克隆
+rm -rf /tmp/verify-task
+git clone --depth 1 --branch backup-w0-t0.2-verified \
+  https://github.com/BuSlemon/TAPIN-SAVE.git /tmp/verify-task
+cd /tmp/verify-task/W0/tasks/T0.2
+sha256sum -c MANIFEST.sha256
+diff <(sort FILELIST.txt) <(find project -type f | sort)
+```
+
+尚未打标签时，按提交 SHA 克隆同一个提交进行验证：
+
+```bash
+git clone https://github.com/BuSlemon/TAPIN-SAVE.git /tmp/verify-sha
+git -C /tmp/verify-sha checkout <COMMIT>
+```
+
+### 7.4 恢复与构建
+
+```bash
+# 仅恢复任务文件
+rsync -a /tmp/verify-task/W0/tasks/T0.2/project/ /workspace-restored/
 
 # 或从 Bundle 恢复完整历史
 git bundle verify /path/TAPIN-W0.bundle
@@ -268,15 +341,26 @@ git clone /path/TAPIN-W0.bundle TAPIN-restored
 cd TAPIN-restored && npm ci && npm run verify
 ```
 
-### 7.4 推送（禁止强推）
+### 7.5 推送（禁止强推）
 
 ```bash
 cd "$SAVE"
-git add "$STAGE"
-git commit -m "backup(w0): full snapshot @ $(echo "$COMMIT" | cut -c1-7)"
-git tag -a "backup-w0-candidate" -m "W0 candidate"
+
+# 任务级
+git add "$STAGE/tasks/$TASK"
+git commit -m "backup(w0-t0.2): full snapshot @ $(echo "$COMMIT" | cut -c1-7)"
 git push backup HEAD:main
-git push backup "backup-w0-candidate"
+
+# 验证通过后再打标签
+git tag -a "backup-w0-t0.2-verified" -m "W0 T0.2 verified"
+git push backup "backup-w0-t0.2-verified"
+
+# 阶段级（全部任务完成后）
+git add "$STAGE/project"
+git commit -m "backup(w0): full stage snapshot @ $(echo "$COMMIT" | cut -c1-7)"
+git push backup HEAD:main
+git tag -a "backup-w0-verified" -m "W0 stage verified"
+git push backup "backup-w0-verified"
 ```
 
 任何命令返回 non-fast-forward，都必须停止并排查，**不得**改用 `--force`。
@@ -296,8 +380,11 @@ releases/W0/
 ├── FILELIST.txt
 ├── W0-STAGE-REPORT.md
 ├── W0-TEST-REPORT.md
-└── W0-BACKUP-VERIFY.md
+├── W0-BACKUP-VERIFY.md
+└── W0-TASK-INDEX.md           # 本阶段任务保存点索引
 ```
+
+任务级快照不额外打包 ZIP，但必须保留在备份仓 `W0/tasks/T0.x/` 中，保证任一任务可独立恢复；阶段下载包以阶段归档为准。
 
 ZIP 规则：
 - 顶层唯一目录 `TAPIN-W0/`，解压即项目根，不含 `project/` 中间层。
@@ -320,17 +407,22 @@ Bundle 规则：
 
 ---
 
-## 9. 沙盒重置恢复
+## 9. 沙盒重置与异常中断恢复
 
-沙盒可能随时被重置，恢复顺序固定：
+沙盒可能随时被重置，禁止从空白目录直接重建。恢复顺序固定：
 
-1. `git clone --branch backup-w<n>-verified https://github.com/BuSlemon/TAPIN-SAVE.git`
-2. 校验 `MANIFEST.sha256` 与 `FILELIST.txt`。
-3. 将 `W<n>/project/` 复制到工作目录，或从 `TAPIN-W<n>.bundle` 克隆完整历史。
-4. `npm ci` → `npm run verify`。
-5. 确认 `origin` 与 `backup` 两个远端均正确后继续开发。
+1. 检查当前工作区与 Git 状态（是否还有可提交内容）。
+2. 检查 `origin` 与 `backup` 远端配置及可达性。
+3. 获取远端最新提交与全部 `verified` 标签，按时间排序。
+4. 找到最近一次成功的**任务级**快照（优先）或阶段级归档。
+5. 独立克隆该标签，校验 `MANIFEST.sha256`、`FILELIST.txt` 与 `SNAPSHOT.json`。
+6. 恢复 `project/` 到工作目录，重建 `.env.local`（按 `.env.example`，密钥另行获取）。
+7. 执行 `npm ci`、类型检查、构建与测试。
+8. 对照最近一份 `TASK-REPORT.md`，确认哪些工作已保存、哪些可能丢失。
+9. 向用户报告恢复点、最后成功提交 SHA、可能丢失的范围与建议。
+10. 恢复验证通过并经用户确认后，才允许继续开发。
 
-**禁止**：把沙盒当前状态当作唯一数据源；未推送的本地提交不视为已备份。
+**禁止**：把沙盒当前状态当作唯一数据源；未推送的本地提交不视为已备份；未经远端检查直接新建项目。
 
 ---
 
@@ -340,7 +432,7 @@ Bundle 规则：
 | --- | --- |
 | 远端隔离 | `origin` 与 `backup` 为两个独立仓库，互不替代 |
 | 凭据 | 仅通过 Git credential helper / 环境变量注入，不写入仓库文件、不写入脚本、不写入文档 |
-| 备份仓可见性 | 含全量源码，应为 private；public 状态需用户明确接受 |
+| 备份仓可见性 | 含全量源码，必须为 private；**首次上传任何源码前必须由用户改为 private 并确认**，未确认不得推送 |
 | 生产数据 | 旧 Supabase 项目 `cafe` 含真实用户数据，禁止连接、禁止导出到备份 |
 | 密钥轮换 | 一旦发现历史泄露，先轮换再继续，报告中登记 |
 | 最小权限 | 备份写入仅使用可推送该仓库的凭据；不使用 admin 级 token 做日常操作 |
@@ -351,12 +443,22 @@ Bundle 规则：
 
 | 场景 | 处理 |
 | --- | --- |
-| 快照生成中断 | 删除未提交的 `Wn/` 目录，重跑；不得部分提交 |
+| `origin` 推送失败 | 立即停止后续任务；保留工作区；不得只报告本地提交成功 |
+| `backup` 推送失败 | 立即停止；检查认证/权限；禁止强推 |
+| GitHub 认证异常 | 停止；重新认证；记录最后成功保存点 |
+| 独立克隆失败 | 停止；检查仓库可达性与提交是否存在 |
+| 文件清单不一致 | 停止；定位差异文件；不打 `verified` 标签 |
+| SHA-256 校验失败 | 停止；重新生成快照；旧快照保留不删 |
+| 发现真实密钥/敏感数据 | 停止；移除并轮换；报告中登记，不得静默删除 |
+| 快照无法独立恢复 | 停止；视为保存失败；不得进入下一任务 |
+| 任务快照生成中断 | 删除未提交的 `Wn/tasks/Tm/`，重跑；不得部分提交 |
+| 阶段归档生成中断 | 删除未提交的 `Wn/project/` 与阶段清单，重跑 |
 | 推送被拒（non-fast-forward） | 停止；比对远端历史；禁止强推；必要时新建 `Wn-r2` |
-| 哈希不一致 | 定位差异文件；若为工具缺陷，修复工具并从第 1 步重来 |
-| 构建失败 | 阶段不通过；修复后重新生成快照，不使用旧 candidate |
+| 构建失败 | 阶段不通过；修复后重新生成快照，不复用失败产物 |
 | 已验证快照损坏 | 不修改；新增 `Wn-r2` + `verified-r2`，在报告中说明 |
 | 用户未确认下载 | 阶段保持打开；不推进下一阶段 |
+
+失败时必须输出：失败原因、最后一个成功保存点（阶段/任务/标签/提交 SHA）、已推送与未推送内容、恢复方法与待用户处理事项。**只有远端推送成功且独立克隆验证通过，才能称为“远端已验证保存”。**
 
 ---
 
@@ -364,9 +466,29 @@ Bundle 规则：
 
 1. 不得用同一仓库的不同分支充当"独立备份"。
 2. 不得用 submodule / gitlink / 符号链接充当快照。
-3. 不得只备份差异文件。
+3. 不得只备份差异文件，不得只保存 commit 或 diff。
 4. 不得对已推送历史强推、改写、删除。
-5. 不得移动或删除 `backup-w*-verified` 标签。
+5. 不得移动或删除任何 `backup-w*-verified` 或 `backup-w*-t*-verified` 标签。
 6. 不得把 Token、Secret、私钥写入任何项目文件或备份目录。
 7. 不得在用户确认下载前声称阶段完成。
 8. 不得把旧项目测试报告作为新项目验收依据。
+9. 不得跳过任务级保存直接做阶段归档。
+10. 不得把“本地已提交”描述为“远端备份成功”。
+11. 不得在 `TAPIN-SAVE` 为 public 且用户未确认时上传任何源码。
+12. 不得为制造保存点而修改无意义的代码。
+
+---
+
+## 13. 文档交叉检查与冲突登记
+
+本次修订对五份文档做了交叉检查。以下冲突**未被擅自裁决**，保留原描述，待用户确认后统一：
+
+| 编号 | 冲突内容 | 涉及文档 | 影响 |
+| --- | --- | --- | --- |
+| C1 | 目录结构：03 采用 npm workspaces Monorepo（`apps/web` + `packages/*`），04/05 采用单包 `src/` 结构 | 03 vs 04/05 | W0-T0.2、T0.5、T0.6 的文件路径与验收清单需按最终结构重写 |
+| C2 | 响应式验收宽度：03 要求 390px，04 要求 320/768/1440 | 03 vs 04 | 验收标准不一致 |
+| C3 | W0 配置文件命名：03 为 `tsconfig.base.json` / `prettier.config.cjs`，04 为 `tsconfig.json` / `.prettierrc.json` | 03 vs 04 | 交付物清单不一致 |
+
+处置原则：C1 为架构结构选择，属用户确认事项；在裁决前不启动 W0 编码。C2/C3 随 C1 一并统一，不单独改动产品需求。
+
+已在本版对齐、不再冲突的项：备份脚本路径统一为 `tools/backup/`；阶段交付包统一为 `TAPIN-W0-full.zip`；验证报告统一为 `W0-BACKUP-VERIFY.md`；标签体系统一为任务级 + 阶段级 `verified`，不再使用 `candidate`。

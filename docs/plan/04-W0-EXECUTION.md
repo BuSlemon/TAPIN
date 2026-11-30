@@ -1,7 +1,7 @@
 # TAPIN W0 详细实施方案
 
 > 阶段：W0 — 全新项目初始化与需求冻结
-> 状态：规划稿（未执行）
+> 状态：规划稿 v0.2（含任务级持续备份，未执行）
 > 上游文档：[01-PRD.md](./01-PRD.md)、[02-ARCHITECTURE.md](./02-ARCHITECTURE.md)、[03-ROADMAP.md](./03-ROADMAP.md)
 
 ---
@@ -14,6 +14,7 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 - 不复用旧数据库迁移脚本、旧测试报告、旧构建产物。
 - 旧资料仅以 `docs/plan/01-PRD.md` 中 A/B/C/D 级证据的形式进入新项目。
 - W0 结束时，`src/` 中只允许存在最小可运行壳（路由 + 首页占位 + 设计 Token），不得出现业务模块。
+- **任务级保存为强制项**：W0 的 T0.1–T0.7 每个任务完成后，必须先完成“提交 → 推送 → 全量快照 → 独立克隆校验 → `backup-w0-t0.x-verified` 标签”，才允许开始下一个任务。
 
 ---
 
@@ -24,7 +25,7 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 3. 建立后端占位：Supabase 本地配置模板（不含真实密钥）、迁移目录空壳、Edge Functions 目录空壳。
 4. 冻结需求与设计基线：PRD、架构、路线图、Token、页面清单纳入版本控制并打基线标签。
 5. 建立备份与交付工具链：`tools/backup/` 四个脚本可执行、可自检。
-6. 完成第一次真实备份演练：W0 快照 → 独立克隆 → 哈希校验 → 基础构建通过。
+6. 完成 T0.1–T0.7 每个任务的“远端已验证保存”，并在阶段末完成一次完整归档与恢复演练。
 
 **退出定义**：W0 验收清单（§12）全部通过，且用户已在 Windows 本地保存 W0 交付包并明确确认。
 
@@ -163,6 +164,27 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 
 ---
 
+### 4.1 每个任务的保存卡（T0.1–T0.7 通用）
+
+每个任务结束前逐项勾选，缺一不可：
+
+```text
+[ ] 1. 任务测试通过（命令与结果写入 TASK-REPORT.md）
+[ ] 2. git status 检查，确认无遗漏文件、无临时文件
+[ ] 3. 密钥扫描 0 命中（.env / token / private key / service_role）
+[ ] 4. 独立提交，信息含阶段与任务号，如 feat(w0-t0.2): scaffold web shell
+[ ] 5. 推送 origin 对应开发分支，记录 commit SHA
+[ ] 6. git archive 导出到 TAPIN-SAVE/W0/tasks/T0.x/project
+[ ] 7. 生成 FILELIST.txt / MANIFEST.sha256 / SNAPSHOT.json
+[ ] 8. 推送备份仓；独立临时目录克隆该提交并校验清单与 SHA-256
+[ ] 9. 克隆副本中执行 npm ci && npm run verify
+[ ] 10. 打 backup-w0-t0.x-verified 标签并推送
+[ ] 11. 更新 TASK-REPORT.md 与任务保存索引
+```
+
+- 任务无源码修改时，仍提交任务报告与恢复元数据，不制造无意义代码改动。
+- 任一步失败：停止后续任务，保留工作区，不强推、不删标签，输出最后成功保存点与恢复方法。
+
 ## 5. 仓库与分支策略
 
 | 项目 | 规则 |
@@ -173,7 +195,8 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 | 阶段分支 | `w<n>/<scope>`，例：`w0/baseline`、`w1/design-system` |
 | 合并 | 阶段验收通过后快进合并到 `main`，`main` 始终保持可构建 |
 | 标签（主仓） | `w0-baseline`、`w1-baseline` …（轻量语义标签，标明阶段提交） |
-| 标签（备份仓） | `backup-w0-verified` … `backup-w8-verified`，**创建后不可移动、不可删除** |
+| 任务标签（备份仓） | `backup-w0-t0.1-verified` … `backup-w0-t0.7-verified`，每个任务一个，**创建后不可移动、不可删除** |
+| 阶段标签（备份仓） | `backup-w0-verified` … `backup-w8-verified`，**创建后不可移动、不可删除** |
 | 旧分支 | 只读证据，禁止 merge / rebase / 作为备份依据 |
 
 **提交规范**：Conventional Commits，`feat|fix|docs|chore|refactor|test|build|ci|perf`，scope 用模块名（`w0`、`auth`、`srs`、`dict`、`sync`、`ai`、`notify`、`ui`）。
@@ -222,6 +245,8 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 │   ├── backend/conventions.md
 │   ├── design/tokens-reference.md
 │   ├── ops/environments.md
+│   ├── ops/recovery.md             # 沙盒重置/异常中断恢复流程
+│   ├── stages/W0-task-index.md     # 任务保存索引（SHA/标签/文件数/哈希）
 │   └── product/pages.csv
 ├── tools/backup/
 │   ├── preflight.sh
@@ -281,15 +306,17 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 | 工作区存在未提交改动 | 中止，提示先提交 |
 | 当前分支与声明阶段不符 | 中止，需 `--stage W0 --branch w0/baseline` 显式匹配 |
 | `backup` 远端缺失或 URL 不符 | 中止 |
-| 快照目录已存在 | 中止（已验收阶段不可覆盖），除非是未验证的 `-candidate` |
-| 标签已存在 | 中止（不可移动） |
+| 快照目录已存在 | 中止（已验证快照不可覆盖）；仅允许写入全新的 `tasks/T<m>` |
+| 任务或阶段标签已存在 | 中止（不可移动） |
+| 未生成任务报告或清单 | 中止，不得推送不完整快照 |
 | `git push` 需要 `--force` | 中止 |
 | 哈希不一致 | 中止并输出差异清单 |
 
-**两段式标签**：
-- 推送后先打 `backup-w0-candidate`，独立克隆验证通过后，再在**同一提交**上打 `backup-w0-verified`。
-- `verified` 标签一旦创建即冻结；若验证失败，只允许删除 `candidate`（未验收），修正后重新走流程。
-- 若 `verified` 之后发现缺陷：不修改该快照，新增 `backup-w0-verified-r2` 并在阶段报告中说明原因与差异。
+**验证后置标签**：
+- 快照推送后先不贴标签；在独立临时目录**按提交 SHA** 克隆，完成清单、SHA-256 与构建校验。
+- 校验通过后，再在同一提交打 `backup-w0-t0.x-verified`（任务）或 `backup-w0-verified`（阶段）并推送。
+- 标签一旦创建即冻结，不得移动或删除；验证失败时不打标签，保留已推送提交用于排查，修正后以新任务号/修订号重做。
+- 若 `verified` 之后发现缺陷：不修改该快照，新增 `W0-r2`（阶段）或下一任务修订，并在报告中说明原因与差异。
 
 ---
 
@@ -312,6 +339,9 @@ W0 不进行业务功能测试；任何"学习/词典/AI/通知可用"的结论�
 ## 12. 验收清单
 
 - [ ] `main` 基线提交父节点为 `070541f`，树中无旧业务代码
+- [ ] T0.1–T0.7 每个任务均存在 `W0/tasks/T0.x/project`、`MANIFEST.sha256`、`TASK-REPORT.md`
+- [ ] T0.1–T0.7 对应标签 `backup-w0-t0.x-verified` 均存在，且独立克隆校验通过
+- [ ] 任务级保存索引 `docs/stages/W0-task-index.md` 完整记录 SHA、标签、文件数、哈希、测试结果
 - [ ] `npm ci && npm run verify` 在干净克隆中通过
 - [ ] `src/` 行数 ≤ 600，无 `features/` 业务目录
 - [ ] 设计 Token 与 PRD/架构文档一致，无硬编码颜色散落
@@ -329,34 +359,41 @@ W0 不进行业务功能测试；任何"学习/词典/AI/通知可用"的结论�
 ## 13. Git 备份与下载步骤（W0 实例）
 
 ```bash
-# 1. 主仓提交并推送
-git switch -c w0/baseline
-git add -A && git commit -m "chore(w0): fresh project baseline"
-git push -u origin w0/baseline
-git switch main && git merge --ff-only w0/baseline && git push origin main
-git tag -a w0-baseline -m "W0 baseline" && git push origin w0-baseline
+# 1. 每个任务（T0.1–T0.7）重复执行
+git switch w0/baseline
+git add -A && git commit -m "feat(w0-t0.2): scaffold web shell"
+git push origin w0/baseline
+COMMIT=$(git rev-parse HEAD)
 
-# 2. 生成快照到备份仓工作副本
-tools/backup/preflight.sh --stage W0
-tools/backup/snapshot.sh --stage W0 --commit "$(git rev-parse HEAD)"
+tools/backup/preflight.sh --stage W0 --task T0.2
+tools/backup/snapshot.sh --stage W0 --task T0.2 --commit "$COMMIT"
 
-# 3. 备份仓提交与候选标签
 cd ../TAPIN-SAVE
-git add W0 && git commit -m "backup(w0): full project snapshot"
-git tag -a backup-w0-candidate -m "W0 candidate"
+git add W0/tasks/T0.2
+git commit -m "backup(w0-t0.2): full snapshot @ $(echo "$COMMIT" | cut -c1-7)"
 git push backup HEAD:main
-git push backup backup-w0-candidate
 
-# 4. 独立克隆验证
-tools/backup/verify.sh --stage W0 --tag backup-w0-candidate
+# 2. 按提交 SHA 独立克隆，校验清单/哈希/构建
+tools/backup/verify.sh --stage W0 --task T0.2 --commit "$COMMIT"
 
-# 5. 验证通过后打 verified 标签
+# 3. 验证通过后再打任务标签
+git tag -a backup-w0-t0.2-verified -m "W0 T0.2 verified"
+git push backup backup-w0-t0.2-verified
+
+# 4. 全部任务完成后执行阶段级归档
+tools/backup/snapshot.sh --stage W0 --commit "$(git rev-parse HEAD)"
+git add W0/project W0/*.sha256 W0/FILELIST.txt W0/SNAPSHOT.json
+git commit -m "backup(W0): full stage snapshot"
+git push backup HEAD:main
+tools/backup/verify.sh --stage W0 --commit "$(git rev-parse HEAD)"
 git tag -a backup-w0-verified -m "W0 verified"
 git push backup backup-w0-verified
 
-# 6. 打包交付
+# 5. 打包交付
 tools/backup/package.sh --stage W0
 ```
+
+> 首次执行前，`TAPIN-SAVE` 必须已由用户改为 Private；未确认前不得上传任何项目源码。
 
 详细命令、目录布局与失败处理见 [05-STRUCTURE-BACKUP-DELIVERY.md](./05-STRUCTURE-BACKUP-DELIVERY.md)。
 
@@ -366,9 +403,10 @@ tools/backup/package.sh --stage W0
 
 | 风险 | 影响 | 缓解 |
 | --- | --- | --- |
-| 备份仓为 public | 全量源码公开 | 用户改为 private 后再推送首个快照 |
-| 推送权限未实测 | 首次推送可能失败 | W0 首次 push 作为权限验证，失败即停并上报 |
-| 沙盒易失 | 未备份即丢工作 | 每完成一个任务即提交；阶段末强制快照 |
+| 备份仓为 public | 全量源码公开 | 用户改为 private 并确认后，才推送首个任务快照 |
+| 推送权限未实测 | 首次推送可能失败 | 首个任务 push 即真实验证，失败即停并上报 |
+| 沙盒易失 | 未备份即丢工作 | 每完成一个任务即提交并做任务级快照 |
+| 任务级保存被跳过 | 重置后丢失单个任务成果 | 保存卡逐项勾选；阶段门禁核对标签清单 |
 | 规划文档未经评审 | 错误冻结 | W0 冻结前用户逐项确认 Q1–Q10 |
 | 旧参数被误当需求 | 范围膨胀 | PRD 证据分级 + 冻结清单 |
 | 备份仓被误开发 | 快照污染 | 备份仓只允许 `tools/backup/` 写入；人工操作需在报告中登记 |

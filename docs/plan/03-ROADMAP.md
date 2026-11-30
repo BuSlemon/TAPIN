@@ -1,9 +1,11 @@
 # TAPIN 重建路线图（W0–W8）
 
-- 版本：v0.1-draft
+- 版本：v0.2（新增任务级持续备份制度）
 - 日期：2026-12-01
-- 原则：前一阶段未完成独立备份验收与用户本地保存确认，不得进入下一阶段
-- 每阶段均按“主仓库 → 备份仓库 → 独立克隆验证 → 完整下载 → 用户确认”的闭环交付
+- 原则一：每个任务完成即保存；前一阶段未完成阶段归档与用户本地确认，不得进入下一阶段
+- 原则二：任一次任务保存必须是“远端推送成功 + 独立克隆验证通过”，否则不算已保存
+- 每阶段均按“任务级保存（逐任务）→ 阶段级归档 → 独立克隆验证 → 完整下载 → 用户确认”的闭环交付
+- 三级保存制度详见 [05-STRUCTURE-BACKUP-DELIVERY.md](./05-STRUCTURE-BACKUP-DELIVERY.md)
 
 ## 0. 阶段总览
 
@@ -18,6 +20,49 @@
 | W6 | AI / CHAT | AI 助手、房间、房间 AI、安全代理 | 安全/配额/房间验收；W6 备份 |
 | W7 | Android 与 PC 通知系统 | Android 壳、本地通知、Web Push | 设备/投递/偏好验收；W7 备份 |
 | W8 | 整体验收与正式交付 | 全量回归、发布、恢复演练、交付包 | 用户最终验收；W8 备份 |
+
+## 0.1 三级保存制度（本版新增，全阶段强制）
+
+| 级别 | 触发时机 | 保存位置 | 标签 | 是否可覆盖 |
+| --- | --- | --- | --- | --- |
+| 任务级 | 每个任务完成 | `TAPIN-SAVE/W<n>/tasks/T<m>/project` | `backup-w<n>-t<m>-verified` | 否 |
+| 阶段级 | 阶段全部任务完成 | `TAPIN-SAVE/W<n>/project` | `backup-w<n>-verified` | 否 |
+| 用户本地 | 阶段交付时 | 用户 Windows 本地 | — | 由用户自行管理 |
+
+### 0.1.1 任务划分
+
+每个阶段启动时把范围拆成可独立验收的任务，编号 `W<n>-T<m>`，在阶段报告中冻结；任务粒度要求：可在单个工作周期完成、有明确测试、可独立恢复。W0 任务清单见 04，其余阶段按下表在启动时确认具体任务名，不得事后补记。
+
+| 阶段 | 任务级保存点 |
+| --- | --- |
+| W0 | T0.1 仓库基线、T0.2 前端骨架、T0.3 后端占位、T0.4 需求冻结、T0.5 备份工具链、T0.6 环境模板、T0.7 质量门禁；T0.8 阶段归档；T0.9 用户确认 |
+| W1 | T1.1 Token 落地、T1.2 基础组件、T1.3 App Shell、T1.4 路由骨架、T1.5 响应式与可访问性、T1.6 动效、T1.7 视觉验收 |
+| W2 | T2.1 环境与配置、T2.2 迁移与领域表、T2.3 RLS、T2.4 Auth、T2.5 仓储契约、T2.6 账户设置、T2.7 隔离测试 |
+| W3 | T3.1 学习计划、T3.2 学习会话、T3.3 评级与 SRS、T3.4 复习队列、T3.5 结算统计、T3.6 打卡周报、T3.7 契约测试 |
+| W4 | T4.1 词书模型与导入、T4.2 检索、T4.3 词条详情、T4.4 笔记、T4.5 自定义词、T4.6 隐藏词、T4.7 词书验收 |
+| W5 | T5.1 Dexie schema、T5.2 outbox、T5.3 增量拉取、T5.4 冲突、T5.5 游客升级、T5.6 可观测性、T5.7 多设备演练 |
+| W6 | T6.1 AI 代理、T6.2 通用对话、T6.3 会话上下文、T6.4 房间、T6.5 房间 AI、T6.6 配额与过滤、T6.7 安全测试 |
+| W7 | T7.1 Capacitor 壳、T7.2 原生通知、T7.3 TTS、T7.4 Web Push、T7.5 偏好与频控、T7.6 设备矩阵、T7.7 通知回流 |
+| W8 | T8.1 全量回归、T8.2 性能、T8.3 安全、T8.4 恢复演练、T8.5 部署与回滚、T8.6 发布文档、T8.7 最终交付 |
+
+### 0.1.2 每个任务的九步保存流程
+
+1. 执行该任务对应测试（单元/契约/构建，按任务定义）。
+2. `git status` 检查工作区，确认无遗漏的有效文件、无临时文件。
+3. 扫描密钥、`.env`、Token、私钥；命中即停止。
+4. 创建独立提交，信息含阶段与任务编号，如 `feat(w0-t0.2): scaffold web shell`。
+5. 推送 `origin` 对应开发分支，记录提交 SHA。
+6. 用 `git archive` 将该提交导出为 `TAPIN-SAVE/W<n>/tasks/T<m>/project` 全量快照。
+7. 生成 `FILELIST.txt`、`MANIFEST.sha256`、`SNAPSHOT.json`、`TASK-REPORT.md`。
+8. 推送备份仓提交，在独立临时目录克隆该提交，校验清单与 SHA-256，完成基础构建/测试。
+9. 验证通过后创建 `backup-w<n>-t<m>-verified` 标签并推送；更新任务保存报告。
+
+### 0.1.3 例外与边界
+
+- 任务未产生源码修改时，仍须提交任务报告与恢复元数据，不得为制造提交而改代码。
+- 任务级快照一经 `verified` 标签固化，不得被后续任务覆盖、修改或删除。
+- 任务级保存失败时立即停止后续任务，按 05 的失败处理规则执行；不得只报告“本地已提交”。
+- 任务级保存不能替代阶段级归档；阶段级归档不能替代用户本地下载确认。
 
 ## W0 — 全新项目初始化与需求冻结
 
@@ -65,7 +110,7 @@ supabase/migrations/      空基线
 docs/plan/                本规划全部文档
 docs/adr/                 W0 ADR
 docs/stages/W0-*.md       W0 报告
-scripts/backup/           快照与校验脚本
+tools/backup/            快照与校验脚本
 scripts/check.sh          统一质量门禁
 tests/backup/             备份工具自测
 ```
@@ -73,6 +118,7 @@ tests/backup/             备份工具自测
 ### 前置依赖
 
 - 用户批准本规划与 W0 方案。
+- 确认 C1 目录结构（Monorepo 或单包，见 05 §13），未确认前不启动 W0 编码。
 - 确认独立 Supabase 开发项目（不得使用生产库）。
 - 确认 `TAPIN-SAVE` 可见性（建议私有）与真实推送权限。
 - 确认设计源文件权威版本与字体授权。
@@ -90,6 +136,7 @@ tests/backup/             备份工具自测
 - PRD、架构、路线图、W0 方案通过用户评审并标记 v1.0。
 - 所有未决前置条件有明确结论或书面延期决定。
 - 主仓库提交并推送成功。
+- T0.1–T0.7 每个任务均有 `W0/tasks/T0.x/project` 全量快照与 `backup-w0-t0.x-verified` 标签。
 - 备份仓库 `W0/project` 完整、manifest 与 SHA-256 通过。
 - 标签 `backup-w0-verified` 存在且从远端克隆可验证。
 - ZIP/Bundle 独立解压、构建、哈希校验通过。
@@ -99,24 +146,26 @@ tests/backup/             备份工具自测
 
 - 需求参数未冻结导致 W1/W3 返工。
 - 备份仓公开、权限不足或首推失败。
+- 任务级保存遗漏，导致沙盒重置后丢失单个任务成果。
 - 旧代码/旧文档误入新基线。
 - Supabase 生产库被误用。
 - 设计源文件不可用导致 W1 视觉偏差。
 
 ### Git 备份安排
 
-- 主仓库：`main` 提交并推送。
-- 备份仓库：`W0/project` 全量快照。
-- 提交信息：`backup(W0): project baseline and frozen plan`。
-- 标签：`backup-w0-verified`（附注标签，禁止移动）。
+- 任务级（T0.1–T0.7）：每个任务完成即提交、推送 `origin`，并保存至 `TAPIN-SAVE/W0/tasks/T0.x/project`，标签 `backup-w0-t0.x-verified`。
+- 阶段级（T0.8）：全部任务通过后，保存 `TAPIN-SAVE/W0/project`，标签 `backup-w0-verified`。
+- 每个任务与阶段快照均须独立克隆、清单比对、SHA-256 校验、构建测试通过后才可标记 `verified`。
+- 提交信息：任务级 `feat(w0-t0.x): ...`；阶段级 `backup(W0): project baseline and frozen plan`。
+- 标签创建后禁止移动、覆盖、删除；禁止强推。
 - 从远端独立克隆、校验、构建后，才允许关闭 W0。
 
 ### 完整项目下载交付要求
 
-- `TAPIN-W0-source.zip`（完整项目，非差异）。
+- `TAPIN-W0-full.zip`（完整项目，非差异）。
 - `TAPIN-W0.bundle`（Git 全量历史）。
 - `SHA256SUMS.txt`、`MANIFEST.sha256`、`FILELIST.txt`。
-- `W0-STAGE-REPORT.md`、`W0-TEST-REPORT.md`、`W0-BACKUP-VERIFICATION.md`。
+- `W0-STAGE-REPORT.md`、`W0-TEST-REPORT.md`、`W0-BACKUP-VERIFY.md`。
 - 独立解压、清单比对、哈希校验、基础构建通过。
 - 用户保存到 Windows 本地并确认后，才进入 W1。
 
@@ -193,6 +242,7 @@ tests/visual/                  视觉回归
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w1-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W1/project` 全量快照。
 - 标签 `backup-w1-verified`；不得移动或删除。
@@ -277,6 +327,7 @@ docs/stages/W2-*.md
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w2-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W2/project` 全量快照。
 - 标签 `backup-w2-verified`。
@@ -363,6 +414,7 @@ docs/stages/W3-*.md
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w3-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W3/project` 全量快照。
 - 标签 `backup-w3-verified`。
@@ -448,6 +500,7 @@ docs/stages/W4-*.md
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w4-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W4/project` 全量快照。
 - 标签 `backup-w4-verified`。
@@ -533,6 +586,7 @@ docs/stages/W5-*.md
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w5-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W5/project` 全量快照。
 - 标签 `backup-w5-verified`。
@@ -620,6 +674,7 @@ docs/stages/W6-*.md
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w6-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W6/project` 全量快照。
 - 标签 `backup-w6-verified`。
@@ -706,6 +761,7 @@ docs/stages/W7-*.md
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w7-t<m>-verified`。
 - 主仓库提交并推送。
 - `TAPIN-SAVE/W7/project` 全量快照。
 - 标签 `backup-w7-verified`。
@@ -787,6 +843,7 @@ deliverables/W8/               ZIP/Bundle/报告
 
 ### Git 备份安排
 
+- 任务级：按 §0.1 对本阶段每个任务执行九步保存，标签 `backup-w8-t<m>-verified`。
 - 主仓库最终提交并推送。
 - `TAPIN-SAVE/W8/project` 全量快照。
 - 标签 `backup-w8-verified`。
@@ -801,9 +858,29 @@ deliverables/W8/               ZIP/Bundle/报告
 
 ## 附录：阶段门禁与变更控制
 
-1. 每个阶段结束必须完成十步：主仓提交/推送 → 备份快照 → 备份提交 → 阶段标签 → 备份推送 → 远端克隆 → 恢复 → 清单/哈希比对 → 构建测试 → 验收报告。
-2. 任一步骤失败，阶段不得关闭。
-3. 阶段标签创建后禁止移动、覆盖、删除；禁止强制推送。
-4. 每阶段 ZIP 必须包含完整项目，不得只打包差异。
-5. 用户确认本地保存后，才允许进入下一阶段。
-6. 新增功能必须走变更请求，并说明对阶段范围、测试、备份的影响。
+### A. 任务级门禁（每个任务）
+
+1. 任务测试通过，`git status` 检查无遗漏。
+2. 密钥/敏感信息扫描 0 命中。
+3. 独立提交并推送 `origin` 开发分支。
+4. 全量快照至 `TAPIN-SAVE/W<n>/tasks/T<m>/project`，生成清单与 SHA-256。
+5. 推送备份仓，独立克隆验证哈希与构建。
+6. 打 `backup-w<n>-t<m>-verified` 标签并推送。
+7. 更新 `TASK-REPORT.md`，记录提交 SHA、标签、文件数、哈希与测试结果。
+8. 任一步失败，立即停止后续任务；不得以“本地已提交”代替“远端已验证”。
+
+### B. 阶段级门禁（每阶段结束）
+
+1. 本阶段全部任务级保存完成且可追溯。
+2. 主仓提交并推送；阶段级快照 `TAPIN-SAVE/W<n>/project` 全量归档。
+3. 独立克隆、恢复、清单/哈希比对、完整构建测试通过。
+4. 打 `backup-w<n>-verified` 标签并推送。
+5. 生成 ZIP、Bundle、SHA256、MANIFEST、FILELIST 与三份报告。
+6. 用户下载到 Windows 本地并书面确认后才允许进入下一阶段。
+
+### C. 通用约束
+
+1. 标签创建后禁止移动、覆盖、删除；禁止强制推送。
+2. ZIP 必须包含完整项目，不得只打包差异。
+3. 已验证快照只能追加，返工使用 `W<n>-r2` 与新的修订标签。
+4. 新增功能必须走变更请求，并说明对阶段范围、测试、备份的影响。
