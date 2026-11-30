@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-11-20T15:36:24.167316+00:00",
+  "ja": {
+    "lang": "ja",
+    "total": 23145,
+    "levels": {
+      "N5": 654,
+      "N4": 619,
+      "N3": 1638,
+      "N2": 1736,
+      "N1": 3054,
+      "unrated": 15444
+    },
+    "unrated": 15444,
+    "multi_sense": 7788,
+    "multi_pos": 1803,
+    "zh_coverage": 100.0,
+    "reading_coverage": 100.0,
+    "romaji_coverage": 100.0,
+    "example_coverage": 64.0,
+    "zh_example_coverage": 0.0,
+    "audio_coverage": 0.0,
+    "antonym_coverage": 2.0,
+    "jmdict_version": "3.6.2",
+    "jmdict_date": "2026-11-16",
+    "examples_version": "3.6.2",
+    "jlpt_rows": 7747,
+    "jlpt_missing": 0,
+    "common_entries": 22661,
+    "common_version": "3.6.2"
+  },
+  "en": {
+    "lang": "en",
+    "total": 9536,
+    "levels": {
+      "A1": 1075,
+      "A2": 1259,
+      "B1": 2164,
+      "B2": 2485,
+      "C1": 926,
+      "C2": 887,
+      "unrated": 740
+    },
+    "unrated": 740,
+    "multi_sense": 8517,
+    "multi_pos": 5073,
+    "zh_coverage": 99.9,
+    "ipa_coverage": 94.7,
+    "example_coverage": 67.9,
+    "zh_example_coverage": 0.0,
+    "audio_coverage": 0.0,
+    "form_coverage": 76.9,
+    "synonym_coverage": 76.7,
+    "antonym_coverage": 0.0,
+    "cefr_rows": 7035,
+    "c1c2_added": 1825,
+    "skipped_manual": 48,
+    "no_zh": 3
+  }
+}

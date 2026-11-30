@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-11-20",
+  "environment": {
+    "url": "http://127.0.0.1:8767/index.html",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "serviceWorkers": "blocked for test isolation"
+  },
+  "passes": {
+    "homeRecommendation": true,
+    "moodTodayOnly": true,
+    "countStepper": true,
+    "freeSessionStart": true,
+    "extendInSession": true,
+    "trimInSessionKeepsSubmitted": true,
+    "pauseAndResume": true,
+    "pendingSessionChoice": true,
+    "earlySettleFair": true,
+    "againUsesSameFreePlan": true,
+    "reviewOnlyStrict": true,
+    "newOnlyStrict": true,
+    "topicOnlyVerifiedDicts": true,
+    "englishExamTopics": true,
+    "notificationCandidatesFromEngine": true,
+    "preferencePageNoDailyTask": true,
+    "v1Migration": true,
+    "queueNoLongerRebuilt": true,
+    "aiScenarioRegression": true
+  },
+  "evidence": {
+    "home": {
+      "primary": "新词探索",
+      "proposalCount": 9,
+      "note": "全新用户仅有 9 类有意义的提案；有历史数据时 14 类（无系统语音时隐藏听力专项）；注入 mock 语音后 15 类均可生成，并可强制 listen-word"
+    },
+    "moodLight": {
+      "title": "轻松学习",
+      "count": 3
+    },
+    "extend": {
+      "before": 3,
+      "after": 8
+    },
+    "earlySettle": {
+      "asked": 8,
+      "answered": 1,
+      "correct": 1,
+      "settledTotal": 1,
+      "grade": "SSS",
+      "score": 100
+    },
+    "trim": {
+      "before": 8,
+      "after": 3
+    },
+    "review": {
+      "total": 10,
+      "allReview": true
+    },
+    "migration": {
+      "from": 1,
+      "to": 2,
+      "fields": ["dailyMood", "freeStats", "interest", "recLog", "prefs"]
+    },
+    "aiAcceptance": {
+      "allPass": true,
+      "file": "artifacts/ai-acceptance.json"
+    }
+  },
+  "screenshots": [
+    ".screenshots/rec-home.png",
+    ".screenshots/rec-home-history.png",
+    ".screenshots/rec-home-history-bottom.png",
+    ".screenshots/rec-study.png",
+    ".screenshots/rec-adjust.png",
+    ".screenshots/rec-exit.png",
+    ".screenshots/rec-pending-prompt.png",
+    ".screenshots/rec-result.png",
+    ".screenshots/rec-fair-settle.png",
+    ".screenshots/rec-topics.png",
+    ".screenshots/rec-free-sheet.png",
+    ".screenshots/rec-pref.png",
+    ".screenshots/rec-review-picker.png",
+    ".screenshots/rec-home-en.png"
+  ]
+}

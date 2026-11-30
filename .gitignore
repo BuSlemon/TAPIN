@@ -1,15 +1,69 @@
+# dependencies
 node_modules/
-dist/
-dist-ssr/
-*.local
-.env
-.env.*
-!.env.example
-backup/
-.screenshots/
-.DS_Store
-*.log
 
-# W0 local assets
+# server runtime (密钥 / SQLite / 运行数据)
+apps/server/.env
+apps/server/data/
+
+# web 本地环境变量（Supabase 等，仅本地存在，不入库）
+apps/web/.env.local
+apps/web/.env.*.local
+.pnp/
+
+# build & test output
+dist/
+coverage/
+*.log
+playwright-report/
+test-results/
+
+# android
+apps/android/.gradle/
+apps/android/build/
+apps/android/app/build/
+apps/android/local.properties
+apps/android/.idea/
+apps/android/captures/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+# 发布签名口令文件（仅本地存在；格式见 docs/release/RELEASE_RUNBOOK.md）
+apps/android/keystore.properties
+# Capacitor 生成物：每次 cap sync 重建，不纳入版本库
+apps/android/app/src/main/assets/public/
+apps/android/app/src/main/assets/capacitor.config.json
+apps/android/app/src/main/assets/capacitor.plugins.json
+apps/android/app/capacitor.build.gradle
+apps/android/capacitor.settings.gradle
+apps/android/capacitor-cordova-android-plugins/
+apps/android/app/src/main/res/xml/config.xml
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# temp
+tmp/
+*.tmp
+
+# Agent Hooks 运行产物（日志与状态，不入库）
+.trae/hooks/logs/
+.trae/hooks/state/
+
+# 语料工具：既有的源语料/原始资料已入库并保留（见 TD-15），仅排除后续新增的未跟踪下载与测试输出
+tools/import/.cache/
+tools/jlpt/.cache/
+
+# 本地临时调试数据库
+/.tmp*
+
+# 自动生成的 HTML 分享包
+/.trae-html-share-packages/
+
+# 本地备份与用户上传（不入库）
 .backup-pre-w0/
 .uploads/

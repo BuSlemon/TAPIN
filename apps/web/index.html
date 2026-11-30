@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>TAPIN</title>
+    <script>
+      /* 首帧前确定主题：读取本地偏好，避免深色用户先看到浅色再切换。 */
+      (function () {
+        var mode = 'light';
+        try {
+          var saved = window.localStorage.getItem('tapin-theme');
+          var dark =
+            saved === 'dark' ||
+            (saved === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var light = saved === 'light';
+          mode = dark ? 'dark' : light ? 'light' : 'light';
+        } catch (error) {
+          mode = 'light';
+        }
+        var root = document.documentElement;
+        root.dataset.theme = mode;
+        root.style.colorScheme = mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', mode === 'dark' ? '#101216' : '#ffffff');
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48x48.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/css/tapin-tokens.css" />
+    <style>
+      /* 首帧底色：与开屏 LOGO 一致，跟随已保存主题，避免启动页覆盖层之前闪色 */
+      html,
+      body {
+        background: var(--boot-bg, #ffffff);
+      }
+      /* 首帧 LOGO：纯静态、无动画/过渡，JS 未执行时就能看到与覆盖层完全一致的首帧；
+         SplashIntro 挂载时会在同一帧内移除本节点，由 React 覆盖层无缝接管。 */
+      #tapin-boot-logo {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        z-index: 2147483000;
+        background: var(--boot-bg, #ffffff);
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #tapin-boot-logo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      /* 系统要求减少动效：直接隐藏静态首帧，页面本身立即可见 */
+      @media (prefers-reduced-motion: reduce) {
+        #tapin-boot-logo {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 静态首帧（紧凑 T 标，几何与 SplashIntro 首帧一致）：左横杠段 + 右横杠段 + 竖笔 + 48px 斜切缝。
+         整体外接框 269×263 居中于 1440×1024 画布中心，配合 slice 在任意窗口比例下都居中。 -->
+    <div id="tapin-boot-logo" aria-hidden="true">
+      <svg viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <clipPath id="tapin-boot-clip-left" clipPathUnits="userSpaceOnUse">
+            <rect x="585.5" y="380.5" width="854.5" height="44" />
+          </clipPath>
+          <clipPath id="tapin-boot-clip-right" clipPathUnits="userSpaceOnUse">
+            <rect x="0" y="380.5" width="854.5" height="44" />
+          </clipPath>
+        </defs>
+        <path
+          d="M0 0 H822.5 L504.189 1024 H0 Z"
+          fill="#FFE600"
+          clip-path="url(#tapin-boot-clip-left)"
+        />
+        <path
+          d="M870.5 0 H1440 V1024 H552.189 Z"
+          fill="#FFE600"
+          clip-path="url(#tapin-boot-clip-right)"
+        />
+        <path d="M734.5 424.5 V643.5 H690.5 V576.5 L734.5 432.5 Z" fill="#FFE600" />
+        <path d="M822.5 0 H870.5 L552.189 1024 H504.189 Z" fill="var(--boot-bg, #ffffff)" />
+      </svg>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

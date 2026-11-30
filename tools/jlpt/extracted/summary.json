@@ -1,0 +1,49 @@
+{
+ "generated_at": "2026-11-20T04:55:19+00:00",
+ "materials": 33,
+ "questions": 433,
+ "questions_with_answer": 433,
+ "by_level": {
+  "N1": 83,
+  "N2": 86,
+  "N3": 89,
+  "N4": 90,
+  "N5": 85
+ },
+ "by_type": {
+  "grammar_fill": 66,
+  "sentence_order": 25,
+  "text_grammar": 25,
+  "listening": 78,
+  "reading": 78,
+  "kanji_reading": 39,
+  "context_fill": 64,
+  "paraphrase": 26,
+  "usage": 21,
+  "orthography": 11
+ },
+ "roles": {
+  "stem": 331,
+  "option": 1071,
+  "answer": 354
+ },
+ "skipped": {
+  "listening-image-options": 77,
+  "stem-truncated": 3
+ },
+ "unique_words": 2456,
+ "existing_words": 1888,
+ "new_words": 567,
+ "new_words_with_zh": 355,
+ "missing_rate": 0.2313,
+ "confidence": {
+  "B": 1036,
+  "A": 1208,
+  "C": 212
+ },
+ "grammar_bank": 37,
+ "grammar_matched": 19,
+ "grammar_candidates": 46,
+ "collocations": 22,
+ "jmdict_version": "3.6.2"
+}

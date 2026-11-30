@@ -1,9 +1,0 @@
-/* TAPIN UI 入口：唯一表现层样式聚合。
- * 旧 app.css 已退役，禁止在此重新引入或叠加覆盖。
- */
-@import "./ui/base.css";
-@import "./ui/layout.css";
-@import "./ui/components.css";
-@import "./ui/pages-core.css";
-@import "./ui/pages-data.css";
-@import "./ui/responsive.css";

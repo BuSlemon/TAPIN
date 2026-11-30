@@ -1,0 +1,570 @@
+{
+  "source_id": "jlpt-official-2018-n1-l",
+  "material_id": "jlpt-official-2018-n1-l",
+  "level": "N1",
+  "year": 2018,
+  "section": "l",
+  "parsed_at": "2026-11-20T04:37:37+00:00",
+  "pages": 15,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n1-l-p1-1",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 1,
+      "number": 1,
+      "page": 3,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "企画書を見せる",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p1-2",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 1,
+      "number": 2,
+      "page": 3,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "製品の説明を書き直す",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p1-3",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 1,
+      "number": 3,
+      "page": 3,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "データを新しくする",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p1-4",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 1,
+      "number": 4,
+      "page": 3,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "パソコンを準備するばん",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p1-5",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 1,
+      "number": 5,
+      "page": 4,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "番",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p1-6",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 1,
+      "number": 6,
+      "page": 4,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "商品を補充するばんばんばんばんばんもんだい",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-1",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 1,
+      "page": 7,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "昨日までに資料を渡さなかったから",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-2",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 2,
+      "page": 7,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "飲み会で飲みすぎて寝てしまったから",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-3",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 3,
+      "page": 7,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "飲み会に資料を持っていったから",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-4",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 4,
+      "page": 7,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "資料をなくしてしまったからばん",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-5",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 5,
+      "page": 8,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "番",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-6",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 6,
+      "page": 8,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "料理が冷めにくいから",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-l-p2-7",
+      "material_id": "jlpt-official-2018-n1-l",
+      "level": "N1",
+      "section": "l",
+      "problem": 2,
+      "number": 7,
+      "page": 8,
+      "passage_id": null,
+      "type": "listening",
+      "type_zh": "听力理解",
+      "stem": "丈夫で長持ちするからばんばんばんばんばんばんもんだい",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "options-incomplete"
+      ]
+    }
+  ],
+  "passages": [],
+  "warnings": [
+    "第3页 問題1 题目 1 未收齐 4 个选项即遇到新题号",
+    "第3页 問題1 题目 2 未收齐 4 个选项即遇到新题号",
+    "第3页 問題1 题目 3 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 题目 4 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 题目 5 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第4页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第4页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第5页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第5页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第6页 問題1 题目 6 未收齐 4 个选项即遇到新题号",
+    "第6页 問題1 出现多余题号（正答表题号已用尽）",
+    "第7页 問題2 题目 1 未收齐 4 个选项即遇到新题号",
+    "第7页 問題2 题目 2 未收齐 4 个选项即遇到新题号",
+    "第7页 問題2 题目 3 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 题目 4 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 题目 5 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 题目 6 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第8页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第8页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第9页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第9页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第10页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第10页 問題2 出现多余题号（正答表题号已用尽）",
+    "第11页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第11页 問題2 出现多余题号（正答表题号已用尽）",
+    "第11页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第11页 問題2 出现多余题号（正答表题号已用尽）",
+    "第11页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第11页 問題2 出现多余题号（正答表题号已用尽）",
+    "第11页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第11页 問題2 出现多余题号（正答表题号已用尽）",
+    "第11页 問題2 题目 7 未收齐 4 个选项即遇到新题号",
+    "第11页 問題2 出现多余题号（正答表题号已用尽）",
+    "第14页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）",
+    "第15页 問題5 出现多余题号（正答表题号已用尽）"
+  ],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 21,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 0,
+      "has_text": false
+    },
+    {
+      "page": 3,
+      "rows": 10,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 7,
+      "rows": 11,
+      "has_text": true
+    },
+    {
+      "page": 8,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 9,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 10,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 11,
+      "rows": 6,
+      "has_text": true
+    },
+    {
+      "page": 12,
+      "rows": 6,
+      "has_text": true
+    },
+    {
+      "page": 13,
+      "rows": 5,
+      "has_text": true
+    },
+    {
+      "page": 14,
+      "rows": 9,
+      "has_text": true
+    },
+    {
+      "page": 15,
+      "rows": 16,
+      "has_text": true
+    }
+  ]
+}

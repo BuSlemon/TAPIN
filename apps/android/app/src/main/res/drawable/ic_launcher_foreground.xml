@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- TAPIN 紧凑 T 标：#FFE600，居中并收进 66/108 安全区，背景透明。 -->
+    <path
+        android:fillColor="#FFE600"
+        android:pathData="M21 21.72 L49.75 21.72 L46.32 32.75 L21 32.75 Z M61.35 21.72 L87 21.72 L87 32.75 L57.8 32.75 Z M57.67 33.28 L57.67 86.28 L46.66 86.28 L46.66 68.69 Z" />
+</vector>

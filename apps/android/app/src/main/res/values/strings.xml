@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TAPIN</string>
+    <string name="notif_channel_reminder">TAPIN 提醒</string>
+    <string name="notif_channel_reminder_desc">学习、复习与自定义提醒，点击可直接进入对应页面</string>
+
+    <!-- 原生通知学习模块（Native Learning Notification） -->
+    <string name="notif_learning_title">TAPIN · 学习提醒</string>
+    <string name="notif_learning_brand">TAPIN · 学习提醒</string>
+    <string name="notif_learning_expand_hint">下拉展开，直接作答</string>
+    <string name="notif_learning_progress_remaining">第 %1$d/%2$d 题 · 剩余约 %3$d 分钟</string>
+    <string name="notif_learning_correct">回答正确</string>
+    <string name="notif_learning_wrong">回答错误</string>
+    <string name="notif_learning_your_answer">你的答案 %1$s · %2$s</string>
+    <string name="notif_learning_correct_answer">正确答案 %1$s · %2$s</string>
+    <string name="notif_learning_definition">释义：%1$s</string>
+    <string name="notif_learning_next">下一题</string>
+    <string name="notif_learning_see_result">查看结果</string>
+    <string name="notif_learning_end">结束本轮</string>
+    <string name="notif_learning_skip">跳过</string>
+    <string name="notif_learning_snooze">稍后</string>
+    <string name="notif_learning_complete">完成</string>
+    <string name="notif_learning_completed">本轮学习完成</string>
+    <string name="notif_learning_summary">答对 %1$d / %2$d</string>
+    <string name="notif_learning_saved">答题结果已保存，打开 TAPIN 可查看学习记录</string>
+    <!-- Android 16 Live Updates 展示层（标准样式，不使用 RemoteViews） -->
+    <string name="notif_live_channel_name">学习进行中</string>
+    <string name="notif_live_channel_desc">在通知栏持续展示本轮学习进度（Android 16 Live Updates）</string>
+    <string name="notif_live_title">TAPIN 学习进行中</string>
+    <string name="notif_live_progress">第 %1$d/%2$d 题</string>
+    <string name="notif_live_short_progress">%1$d/%2$d</string>
+    <string name="notif_live_remaining">剩余约 %1$d 分钟</string>
+    <string name="notif_live_hint">下拉展开学习卡可直接点选 A/B/C/D 完成答题</string>
+    <string name="notif_live_your_answer">你的答案 %1$s</string>
+    <string name="notif_live_correct_answer">正确答案 %1$s</string>
+</resources>

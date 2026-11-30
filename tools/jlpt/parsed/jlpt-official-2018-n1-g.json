@@ -1,0 +1,542 @@
+{
+  "source_id": "jlpt-official-2018-n1-g",
+  "material_id": "jlpt-official-2018-n1-g",
+  "level": "N1",
+  "year": 2018,
+  "section": "g",
+  "parsed_at": "2026-11-20T04:37:36+00:00",
+  "pages": 6,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-26",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 26,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "朝の満員電車。車内の混雑を（）、私の目の前に座っている学生風の男は、平然とノートパソコンを広げて、作業に没頭していた。",
+      "options": [
+        "含めて",
+        "もとに",
+        "除いて",
+        "よそに"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-27",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 27,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私の父は、（）もしないで漫画を批判するから、本当に嫌になる。",
+      "options": [
+        "読まない",
+        "読み",
+        "読もう",
+        "読んで"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-28",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 28,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（卒業生へのインタビューで）聞き手「学生時代にやったことで、今の仕事に役立っていることは何でしょうか。」田中「ラグビー部での経験ですね。チームワークの大切さを痛感しました。（ ）、それは去年企画チームのリーダーになって初めて気づいたことですが。」",
+      "options": [
+        "要するに",
+        "あるいは",
+        "もっとも",
+        "ついては"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-29",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 29,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "村の郷土史をまとめるにあたり、今年９０歳になる元村長の東山さんにお話を伺った。村に初めて汽車が走ったときのことを鮮明に覚えて（ ）、その記憶力に驚いた。",
+      "options": [
+        "おいでになり",
+        "差し上げ",
+        "まいり",
+        "申し上げ"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-30",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 30,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（求人サイトの「よくある質問」で）Ｑ : インテリアに関する知識がないのですが、働けますか。Ａ : 研修があるので大丈夫です。知識はある（ ）が、それよりも人柄や仕事に取り組む姿勢を重視しています。",
+      "options": [
+        "にすぎません",
+        "ことは否めません",
+        "に越したことはありません",
+        "といっても過言ではありません"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-31",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 31,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（お知らせで）水道管破裂による断水のため、８月１２日まで市民プールの営業を休止します。復旧状況（ ）、営業再開が遅れる可能性がありますので、ご了承ください。",
+      "options": [
+        "次第には",
+        "次第に",
+        "次第では",
+        "次第"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-32",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 32,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "クレジットカードの番号等、他人に（）困る情報は、電子メールには書かないほうがいいそうだ。",
+      "options": [
+        "知っていても",
+        "知っていなくても",
+        "知らなくては",
+        "知られては"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-33",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 33,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "仕事は、決められた時間内に、いかに成果を上げるかが大切であり、単に時間をかけて（ ）と私は思う。",
+      "options": [
+        "がんばることだといってもおかしくない",
+        "がんばればいいというものではない",
+        "がんばることでしかない",
+        "がんばりようがない"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-34",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 34,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "現在、潜水調査船を用いた調査研究が進展中であり、いずれ近いうちに海底のより詳細な地質構造が明らかに（ ）。",
+      "options": [
+        "なるものと思われる",
+        "するという思いがある",
+        "なったかに思える",
+        "するだろうと思う"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p5-35",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 5,
+      "number": 35,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "山下「あのう、西村先輩。私、今日でこのサークルを（）。」西村「ええ？ 辞める？ 急にどうして？」",
+      "options": [
+        "辞めてしまわれたのでしょうか",
+        "辞めてしまったのかと思って",
+        "辞めさせたらどうでしょうか",
+        "辞めさせてもらおうかと思って"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p6-36",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 6,
+      "number": 36,
+      "page": 3,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "「アセビ」という、白い花を咲かせる樹木を漢字で「馬酔木」と書くのは、アセビには ★ そうです。",
+      "options": [
+        "由来する",
+        "有毒成分があり",
+        "状態になることに",
+        "馬が食べると酔ったような"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p6-37",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 6,
+      "number": 37,
+      "page": 3,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "家族の時間を大切にする夫は、つい★ありがたい存在です。",
+      "options": [
+        "本当に大切なものは何なのか",
+        "私に",
+        "仕事に夢中になりすぎる",
+        "気づかせてくれる"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p6-38",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 6,
+      "number": 38,
+      "page": 4,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "Ｚ県知事の林和夫氏は、週刊誌で、脱税を行った★異なり、名誉を傷つけられたとして、発行元のＸ社を相手取り訴訟を起こした。",
+      "options": [
+        "事実とは全く",
+        "疑いがあるなどと",
+        "報じられた",
+        "ことに対し"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p6-39",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 6,
+      "number": 39,
+      "page": 4,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "Ｑ鉄道が１０年ぶりに運賃値上げに踏み切った。安全対策や原油の高騰で支出が増え、経営努力だけでは対応しきれないと判断 ★ 。",
+      "options": [
+        "という",
+        "の",
+        "ことだ",
+        "して"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p6-40",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 6,
+      "number": 40,
+      "page": 4,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "世の中にはさまざまな資格があふれているが、資格を取った★ 世間は甘くないらしい。",
+      "options": [
+        "だけ",
+        "ほど",
+        "で",
+        "希望の職につける"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p7-41",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 7,
+      "number": 41,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n1-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "こちらにはいえないこともない",
+        "こちらにいえるとは限らない",
+        "こちらにもいえるとは思わなかった",
+        "こちらにはいえないと思うのか"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p7-42",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 7,
+      "number": 42,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n1-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "そういう",
+        "する",
+        "あの",
+        "やろうという"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p7-43",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 7,
+      "number": 43,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n1-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "トイレのことだ",
+        "トイレのことであるに違いない",
+        "トイレだからである",
+        "トイレだと聞いている"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p7-44",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 7,
+      "number": 44,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n1-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "もっともである",
+        "当然である",
+        "ところがである",
+        "例えばである"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n1-g-p7-45",
+      "material_id": "jlpt-official-2018-n1-g",
+      "level": "N1",
+      "section": "g",
+      "problem": 7,
+      "number": 45,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n1-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "認識させられたことがある",
+        "認識させられたおかげだ",
+        "認識させられる話があった",
+        "認識させられる出来事だった"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "psg-jlpt-official-2018-n1-g-001",
+      "text": "入る最もよいものを、１・２・３・４から一つ選びなさい。以下は、小説家が書いたエッセイである。十人十色マニュアルというものが、この世には存在する。機械を買った場合には、これを読む。書かれてある通りに動かないと困る。ビデオの再生ボタンを押したのに、録画が始まってはたまらない。ところが、生き物はそうはいかない。あちらに通用したことが、 。うちで、ねこを飼い始めた当座は、何も分からなかった。吐いたりすると、それだけでびっくりしてしまった。あわてて、ねこを飼っている人に電話した。一番にかけたところが留守だと、ますます、動揺する。結局、関西の知り合いにまでかけて、「心配ありませんよ。ねこは吐くものですよ」という言葉をいただき、やっと安心。こんな具合だった。さて、 時に、当然のことながら「ねこの飼い方」の本も読んだ。マニュアルである。なるほど と思えることが書いてある。中でも納得したのが、 。「動物にとって、 用足ししている時は、最も 無防備な状態です。襲われたら大ピンチ。その最中、人に近づかれることを、ねこはとても嫌います。飼い主は、離れるようにし、のびのびとした気分でさせてやりましょう」これは頷ける。そこで、ゆずが うちのねこの名前はゆずという そうする時は遠慮していた。。朝、 ねこトイレの砂をかきまわし、汚れ物を取り始めると、「ご苦労」というように、ゆずがやって来る。そして、まだトイレに手を入れているのに、「どけどけ」というように中に入ってくる。そして、足を踏ん張り、 行うのだ。 これ見よがしに。あの説得力のあるマニュアルは、一体全体、何だったのか。なるほど、生きている物には個性があると、あらためて 。（北村薫『書かずにはいられない 北村薫のエッセイ』新潮社による）（注１）用足ししている : 大便や小便をしている（注２）無防備な状態 : 危険に備えていない様子（注３）ねこトイレ : 箱の底に砂などを敷いた、ねこ用のトイレ（注４）これ見よがしに : 自慢げに見せつけるように",
+      "page": 6,
+      "problem": 7
+    }
+  ],
+  "warnings": [],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 25,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 3,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 11,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 29,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 16,
+      "has_text": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <!-- TAPIN 紧凑 T 标：由 300x300 原始 PNG 的 50% 覆盖轮廓亚像素直线拟合得到。
+       白色底 + #FFE600；右横杠与竖笔为同一 path 的两个子路径。 -->
+  <rect width="300" height="300" fill="#FFFFFF"/>
+  <path d="M46.74 52.53 L139.05 52.53 L128.04 87.95 L46.74 87.95 Z" fill="#FFE600"/>
+  <path d="M176.3 52.53 L258.68 52.53 L258.68 87.95 L164.92 87.95 Z M164.5 89.66 L164.5 259.85 L129.15 259.85 L129.15 203.35 Z" fill="#FFE600"/>
+</svg>

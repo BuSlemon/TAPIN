@@ -1,0 +1,345 @@
+{
+  "generatedAt": "2026-11-20T03:44:32.168717+00:00",
+  "sources": {
+    "jmdict": {
+      "repo": "scriptin/jmdict-simplified",
+      "release": "3.6.2+20261116213322",
+      "path": "jmdict-eng-3.6.2.json (tools/import/.cache/jmdict_full.bin)",
+      "license": "CC BY-SA 4.0 (EDRDG)",
+      "usage": "日语专题分类依据 field/misc 标签、词头关键词与英文释义"
+    },
+    "jmdict_examples": {
+      "repo": "scriptin/jmdict-simplified",
+      "release": "3.6.2+20261116213322",
+      "path": "jmdict-examples-eng-3.6.2.json (tools/import/.cache/jmdict_examples.bin)",
+      "license": "CC BY-SA 4.0 (JMdict examples, Tatoeba-derived)"
+    },
+    "ecdict": {
+      "repo": "skywind3000/ECDICT",
+      "release": "1.0.28",
+      "path": "ecdict-sqlite-28.zip → stardict 表（word/phonetic/translation/pos/frq/tag）",
+      "license": "MIT",
+      "usage": "英语考试标签 gk/cet4/cet6/ky/ielts/toefl；释义/音标/词频"
+    },
+    "kylebing": {
+      "repo": "KyleBing/english-vocabulary",
+      "path": "full_line_jsonl/full/正序/专四.jsonl、专八.jsonl",
+      "commit": "731240a848dca14e2cf17510f384312b788863c1",
+      "license": "BSD-3-Clause",
+      "usage": "TEM-4 / TEM-8 词表、音标、例句"
+    }
+  },
+  "jaTopics": {
+    "ja-biz": {
+      "name": "商务日语",
+      "rule": "JMdict field ∈ {bus, econ, finc, stockm}",
+      "matched": 744,
+      "fromBase": 33,
+      "newEntries": 198,
+      "linkedExisting": 0,
+      "skippedNoZh": 513,
+      "skippedHomograph": 0,
+      "capped": false,
+      "total": 231,
+      "samples": [
+        "フォワード",
+        "フロー",
+        "フロート"
+      ]
+    },
+    "ja-trade": {
+      "name": "外贸日语",
+      "rule": "JMdict 词头关键词或英文释义含贸易/通关/结算/订单语义（派生规则，非官方考纲）",
+      "matched": 439,
+      "fromBase": 19,
+      "newEntries": 73,
+      "linkedExisting": 2,
+      "skippedNoZh": 344,
+      "skippedHomograph": 1,
+      "capped": false,
+      "total": 94,
+      "samples": [
+        "トレード",
+        "稼業",
+        "逆輸入"
+      ]
+    },
+    "ja-travel": {
+      "name": "旅游日语",
+      "rule": "JMdict 词头含旅行/观光/住宿/交通枢纽等关键词",
+      "matched": 326,
+      "fromBase": 16,
+      "newEntries": 69,
+      "linkedExisting": 0,
+      "skippedNoZh": 240,
+      "skippedHomograph": 1,
+      "capped": false,
+      "total": 85,
+      "samples": [
+        "ビザ",
+        "観光客",
+        "修学旅行"
+      ]
+    },
+    "ja-food": {
+      "name": "餐饮服务",
+      "rule": "JMdict field=food 或词头含餐饮服务关键词",
+      "matched": 2081,
+      "fromBase": 82,
+      "newEntries": 513,
+      "linkedExisting": 2,
+      "skippedNoZh": 1476,
+      "skippedHomograph": 8,
+      "capped": false,
+      "total": 597,
+      "samples": [
+        "ドレッシング",
+        "ヌードル",
+        "ハム"
+      ]
+    },
+    "ja-work": {
+      "name": "职场日语",
+      "rule": "JMdict 词头含职场/人事/会议等关键词",
+      "matched": 485,
+      "fromBase": 17,
+      "newEntries": 74,
+      "linkedExisting": 0,
+      "skippedNoZh": 394,
+      "skippedHomograph": 0,
+      "capped": false,
+      "total": 91,
+      "samples": [
+        "株式会社",
+        "給料日",
+        "残業"
+      ]
+    },
+    "ja-daily": {
+      "name": "日常会话",
+      "rule": "JMdict misc ∈ {col, fam}（口语/亲近语体标签）",
+      "matched": 2437,
+      "fromBase": 188,
+      "newEntries": 1037,
+      "linkedExisting": 7,
+      "skippedNoZh": 1179,
+      "skippedHomograph": 26,
+      "capped": true,
+      "total": 1200,
+      "samples": [
+        "バーコード",
+        "バタバタ",
+        "パパ"
+      ]
+    },
+    "ja-shop": {
+      "name": "购物与生活",
+      "rule": "JMdict 词头含购物/店铺/结算等关键词",
+      "matched": 489,
+      "fromBase": 28,
+      "newEntries": 97,
+      "linkedExisting": 4,
+      "skippedNoZh": 359,
+      "skippedHomograph": 1,
+      "capped": false,
+      "total": 129,
+      "samples": [
+        "レシート",
+        "レジスター",
+        "会計士"
+      ]
+    },
+    "ja-transit": {
+      "name": "交通与出行",
+      "rule": "JMdict field ∈ {rail, aviat, motor} 或词头含交通出行关键词（^ 为整词匹配）",
+      "matched": 593,
+      "fromBase": 25,
+      "newEntries": 114,
+      "linkedExisting": 2,
+      "skippedNoZh": 448,
+      "skippedHomograph": 4,
+      "capped": false,
+      "total": 141,
+      "samples": [
+        "バンク",
+        "ピット",
+        "フラップ"
+      ]
+    },
+    "ja-it": {
+      "name": "IT 与计算机",
+      "rule": "JMdict field ∈ {comp, internet, telec}",
+      "matched": 11063,
+      "fromBase": 131,
+      "newEntries": 2618,
+      "linkedExisting": 45,
+      "skippedNoZh": 8261,
+      "skippedHomograph": 8,
+      "capped": false,
+      "total": 2794,
+      "samples": [
+        "トリップ",
+        "ドキュメント",
+        "ドット"
+      ]
+    },
+    "ja-acad": {
+      "name": "学术与专业表达",
+      "rule": "JMdict field ∈ {ling, math, physics, chem, biol, phil, stat, geol, astron, law}",
+      "matched": 6460,
+      "fromBase": 206,
+      "newEntries": 2652,
+      "linkedExisting": 67,
+      "skippedNoZh": 3498,
+      "skippedHomograph": 37,
+      "capped": false,
+      "total": 2925,
+      "samples": [
+        "トルク",
+        "トレース",
+        "ニコチン"
+      ]
+    }
+  },
+  "enExams": {
+    "gk": {
+      "name": "高考英语",
+      "source": "ECDICT 1.0.28 考试标签 gk",
+      "license": "MIT (ECDICT)",
+      "rawTagged": 3671,
+      "total": 3671,
+      "fromBase": 3364,
+      "newEntries": 307,
+      "samples": [
+        "abandon",
+        "ability",
+        "able",
+        "abnormal",
+        "aboard"
+      ]
+    },
+    "cet4": {
+      "name": "CET-4 四级",
+      "source": "ECDICT 1.0.28 考试标签 cet4",
+      "license": "MIT (ECDICT)",
+      "rawTagged": 3846,
+      "total": 3846,
+      "fromBase": 3440,
+      "newEntries": 406,
+      "samples": [
+        "abandon",
+        "ability",
+        "abnormal",
+        "aboard",
+        "absence"
+      ]
+    },
+    "cet6": {
+      "name": "CET-6 六级",
+      "source": "ECDICT 1.0.28 考试标签 cet6",
+      "license": "MIT (ECDICT)",
+      "rawTagged": 5406,
+      "total": 5406,
+      "fromBase": 4166,
+      "newEntries": 1240,
+      "samples": [
+        "abandon",
+        "abnormal",
+        "abolish",
+        "abrupt",
+        "absence"
+      ]
+    },
+    "tem4": {
+      "name": "TEM-4 专四",
+      "source": "KyleBing/english-vocabulary 专四词表",
+      "license": "BSD-3-Clause",
+      "rawTagged": 4620,
+      "total": 4340,
+      "fromBase": 2739,
+      "newEntries": 1601,
+      "samples": [
+        "abandon",
+        "abnormal",
+        "abolish",
+        "abrupt",
+        "absolute"
+      ]
+    },
+    "tem8": {
+      "name": "TEM-8 专八",
+      "source": "KyleBing/english-vocabulary 专八词表",
+      "license": "BSD-3-Clause",
+      "rawTagged": 12879,
+      "total": 12408,
+      "fromBase": 6821,
+      "newEntries": 5587,
+      "samples": [
+        "abandon",
+        "ability",
+        "able",
+        "abnormal",
+        "aboard"
+      ]
+    },
+    "ky": {
+      "name": "考研英语",
+      "source": "ECDICT 1.0.28 考试标签 ky",
+      "license": "MIT (ECDICT)",
+      "rawTagged": 4801,
+      "total": 4801,
+      "fromBase": 4016,
+      "newEntries": 785,
+      "samples": [
+        "abandon",
+        "ability",
+        "abnormal",
+        "aboard",
+        "abolish"
+      ]
+    },
+    "ielts": {
+      "name": "IELTS 雅思",
+      "source": "ECDICT 1.0.28 考试标签 ielts",
+      "license": "MIT (ECDICT)",
+      "rawTagged": 5038,
+      "total": 5038,
+      "fromBase": 3447,
+      "newEntries": 1591,
+      "samples": [
+        "ability",
+        "abnormal",
+        "abolish",
+        "abortion",
+        "abrupt"
+      ]
+    },
+    "toefl": {
+      "name": "TOEFL 托福",
+      "source": "ECDICT 1.0.28 考试标签 toefl",
+      "license": "MIT (ECDICT)",
+      "rawTagged": 6970,
+      "total": 6970,
+      "fromBase": 3742,
+      "newEntries": 3228,
+      "samples": [
+        "abandon",
+        "ability",
+        "abnormal",
+        "aboard",
+        "abolish"
+      ]
+    }
+  },
+  "validation": {
+    "jsBytes": 5509444,
+    "jaTopicCorpus": 7445,
+    "enExamCorpus": 7746,
+    "duplicateIds": 0,
+    "duplicateSpellings": 0,
+    "jaMissingZh": 0,
+    "enMissingZh": 0,
+    "uniqueEnExamWords": 15333,
+    "uniqueJaTopicWords": 8123
+  }
+}

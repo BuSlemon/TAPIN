@@ -1,0 +1,65 @@
+{
+ "generated_at": "2026-11-20T05:41:26+00:00",
+ "materials": 22,
+ "levels": {
+  "N1": 5,
+  "N2": 5,
+  "N3": 4,
+  "N4": 4,
+  "N5": 4
+ },
+ "types": {
+  "grammar_fill": 66,
+  "sentence_order": 25,
+  "text_grammar": 25,
+  "listening": 78,
+  "reading": 78,
+  "kanji_reading": 39,
+  "context_fill": 64,
+  "paraphrase": 26,
+  "usage": 21,
+  "orthography": 11
+ },
+ "answers": {
+  "total": 433,
+  "verified": 355,
+  "image-options": 78
+ },
+ "answer_conflicts": [],
+ "duplicate_question_ids": [],
+ "new_words": {
+  "total": 567,
+  "auto_import": 355,
+  "pending_review": 212,
+  "linked_existing": 0,
+  "duplicates": [],
+  "homographs": 0,
+  "orthographic_variants": 88,
+  "without_zh": 212
+ },
+ "grammar": {
+  "bank": 37,
+  "matched": 19,
+  "candidates": 46,
+  "collocations": 22
+ },
+ "issues": [],
+ "policy": {
+  "answer_priority": [
+   "official-answer-table",
+   "licensed-material",
+   "trusted-analysis",
+   "ai",
+   "human"
+  ],
+  "auto_import_grades": [
+   "A",
+   "B"
+  ],
+  "blocked_grades": [
+   "C",
+   "D"
+  ],
+  "note": "重复导入幂等；现有词条释义与读音不被覆盖；来源不明或答案冲突一律阻断自动导入。"
+ }
+}

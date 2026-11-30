@@ -1,0 +1,20 @@
+﻿== お袋 | id 1002370 | text: お袋お母御袋おふくろオフクロ
+   fields: [] | misc: ['col', 'uk']
+   -> ja-daily misc:col
+   -> ja-shop kw:袋
+   gloss: (one's) mother
+== コロコロ | id 1004840 | text: コロコロころころころんころんコロンコロン
+   fields: ['tradem'] | misc: ['on-mim']
+   -> ja-trade field:tradem
+   gloss: (rolling) along, (rolling) over and over, with a bright, ringing sound (e.g. of a bell), (laughing) in a bright, high-pitched tone
+== アンドロイド | id 1020500 | text: アンドロイド
+   fields: ['tradem'] | misc: []
+   -> ja-trade field:tradem
+   gloss: android, Android (mobile operating system)
+== サルバルサン | id 1058080 | text: サルバルサン
+   fields: ['pharm', 'tradem'] | misc: []
+   -> ja-trade field:tradem
+   gloss: Salvarsan (brand of arsphenamine)
+== コロコロ | id 2696360 | text: コロコロ
+   fields: [] | misc: []
+   gloss: colocolo (Leopardus colocolo), pampas cat

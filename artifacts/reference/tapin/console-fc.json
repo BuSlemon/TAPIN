@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "steps": [
+    "shot F01-home.png",
+    "shot F02-home-hover.png",
+    "shot F03-home-pressed.png",
+    "shot F04-dict.png",
+    "shot F05-dict-words.png",
+    "shot F06-dict-detail.png",
+    "shot F07-study-question.png",
+    "shot F08-option-pressed.png",
+    "shot F09-explain.png",
+    "shot F10-combo-3.png",
+    "shot F10-combo-5.png",
+    "shot F10-combo-7.png",
+    "shot F11-result-reveal.png",
+    "shot F12-result.png",
+    "result text: SSS | FULL COMBO! | 正确率 | 100% | 连击 | 10 | 分数 | 1,000,000 | PERFECT | 10 | GREAT | 0 | GOOD | 0 | MISS | 0 | 第一局正式成绩，下次显示进步幅度 | 本次 10 词 · 新词 10（对 10） · +170 EXP | 再来一次 | 返回首页",
+    "shot F13-profile.png",
+    "shot F14-ai.png",
+    "video F:\\Documents\\Trae-CN\\temp_20261119_02\\artifacts\\reference\\video\\tapin-fullcombo.webm"
+  ]
+}

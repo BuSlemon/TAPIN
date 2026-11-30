@@ -1,0 +1,67 @@
+{
+ "source_id": "jlpt-official-2012-n5-v",
+ "pages_total": 10,
+ "pages_ocr": 3,
+ "mean_confidence": 75.1,
+ "chars": 1711,
+ "low_confidence_pages": 0,
+ "pages_detail": [
+  {
+   "text": "い に コ\nLanguage Knowledge (vocabulary) も ん プ 送 い よ フ う し\nけ ん ご ち し\nゃ レ d\n⑦ ん こ ( も じ ・ ご い )\ny\n②⑤ ふ ん\nち ゅ う い\nNotes\n①: も け ん が ば も ま る ま で こ の 志 ん ん だ い よ う デ し た し を お あ お サ な い で で だ さ い\nDo not open this question booklet until the test begins.\n② ) も 忠 だ い よ う れ も れ を ぞ る る で み そ る さ と は で き ま 巻 ん 。\nDo not take this question booklet with you after the test.\n③. じ ゅ け ん ば ん た ご う と な ま え を し た の ら ち ら ん に 、 じ ゅ け ん び ょ う と\nお な じ よ う に , か い で て で て さ だ ざ い \\\nWrite your examinee registration nunber and name clearly in each box below as written on your\ntest voucher.\n④. ご の も ん だ い よ う し は ぜ ん ぶ ぷ ぶ で ⑧ ペ ー ジ あ り ま す 。\nThis question booklet has ⑧ pages.\n⑤. も ん だ い に は か い と う ば ん ご う の [L①J」、[②」、 [⑨」 … が あ り ま す 。\nか い と ど う は 。 か い ど う よ う し に _ あ る お な じ ば ぼ ば ん ご う の と こ る ろ に\nマ ー タ に て で : な だ ざ ん い \\。\nOne of the row numbers ⑪[ ② ①[ ③ ] … is given for each question. Mark your answer in the\nsame row of the answer sheet.\nじ ゅ け ん ば ん ご う Examinee Registration Number ー\nー\n③",
+   "chars": 981,
+   "words": 339,
+   "mean_confidence": 80.9,
+   "low_confidence_words": 40,
+   "sample_low": [
+    "プ",
+    "送",
+    "う",
+    "ゃ",
+    "d",
+    "y",
+    "ば",
+    "で"
+   ],
+   "page": 1
+  },
+  {
+   "text": "み タ ペ タ ペ ス ペ ペ ペ ベペ ペ ペ ペ ペ ペ ペ ペ ベペ ペ ペ ペ ス ベペ ペ ベ ペ ペ ペ ベ ペ ペ ペ ペ ペ ペ ペ ペ ベ ペ ペ ペ ペ ペ ベ ペ ペ ペ ペ ン",
+   "chars": 100,
+   "words": 49,
+   "mean_confidence": 63.3,
+   "low_confidence_words": 21,
+   "sample_low": [
+    "み",
+    "タ",
+    "ペ",
+    "タ",
+    "ス",
+    "ペ",
+    "ベペ",
+    "ペ"
+   ],
+   "page": 2
+  },
+  {
+   "text": "言 語 知 識 ( 文 字 ・ 語 彙 ) - ①\nも ん だ い ① の こ と ば は ひ ら が な で ど う か き ま す か 。\n① ・② ・③ ・④ か ら い ち ば ん い い も の を ひ と つ え ら ん で\ncmal\n( れ い ) 大 き な え が あ り ま す 。 武\n①] ` お お き 参 み お き な を な き だ い き な ④ た い ぎ き な\nの い o ょ ぅ 0 ol e g ⑨\n① 先 通 デ パ ー ト に _ か い も の に い き ま し た 。\n① せ ん し ゅ ② せ ん し ゅ う\n③ ぜ ん し ゅ ④ ぜ ん し ゅ う\n[②] ご は ん の 後 で さ ん ぼ ぽ し ま す 。\n① ぎ ② う し ろ ③ ま え ぇ ④ あ と\n[ 刈 も う \\ ち ど 言 っ て 《 て だ さ き ぃ 。\n{ s て ② を っ で き ま っ て ④ あ っ て\n[④] ち か く に 山 が あ り ま す 。\n① か わ ② や ま ③ ぃ け ④ う み\n`⑤ こ の ホ テ ル は へ や が 多 い で す 。\n① す く な い ② お お ぃ ③ せ ま ぃ ④ ひ ろ い\n[⑥] と も だ ち と い っ し に ょ に 学 秤 に に い き ま す 。\n① が こ う ぅ ② が こ お ぉ ③ が っ こ う ④ が っ こ お ぉ\n⑤",
+   "chars": 630,
+   "words": 308,
+   "mean_confidence": 81.1,
+   "low_confidence_words": 40,
+   "sample_low": [
+    "①",
+    "・②",
+    "cmal",
+    "武",
+    "参",
+    "み",
+    "な",
+    "き"
+   ],
+   "page": 3
+  }
+ ],
+ "engine": "tesseract 5 / jpn / psm 6",
+ "ocr_at": "2026-11-20T05:24:49+00:00",
+ "note": "扫描件 OCR 结果仅保存在本地，用于内部学习分析；置信度 < 60 的页面需人工复核。"
+}

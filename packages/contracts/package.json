@@ -1,0 +1,10 @@
+{
+  "name": "@tapin/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TAPIN 跨端冻结契约：领域规则与本地数据模型（纯 JSON，不含运行时代码）",
+  "exports": {
+    "./domain-contract.v1.json": "./domain-contract.v1.json",
+    "./data-contract.v1.json": "./data-contract.v1.json"
+  }
+}

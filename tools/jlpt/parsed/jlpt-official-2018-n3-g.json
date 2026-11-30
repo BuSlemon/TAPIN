@@ -1,0 +1,629 @@
+{
+  "source_id": "jlpt-official-2018-n3-g",
+  "material_id": "jlpt-official-2018-n3-g",
+  "level": "N3",
+  "year": 2018,
+  "section": "g",
+  "parsed_at": "2026-11-20T04:37:37+00:00",
+  "pages": 9,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-1",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 1,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "彼は小説家（）有名になったが、普段は小さな病院で働く医者だ。",
+      "options": [
+        "について",
+        "として",
+        "にしたがって",
+        "と比べて"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-2",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 2,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "先週、会社の面接で「もし自分を色で表す（）、何色ですか。」と聞かれ、オレンジ色と答えた。「元気」や「健康」のイメージがあるからだ。",
+      "options": [
+        "ことから",
+        "という点で",
+        "ように",
+        "としたら"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-3",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 3,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "昨日の夜、寝る前に（）ヨーグルトが食べたくなって、夜中なのにコンビニに買いに行ってしまった。",
+      "options": [
+        "どうか",
+        "せっかく",
+        "どうしても",
+        "きっと"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-4",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 4,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "このケーキは材料を混ぜて焼く（）から、誰でも失敗せずにおいしく作れる。",
+      "options": [
+        "だけだ",
+        "ことだ",
+        "せいだ",
+        "ときだ"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-5",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 5,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私の町では毎年８月最後の日曜日に夏祭りが（）。",
+      "options": [
+        "行います",
+        "行わせます",
+        "行っています",
+        "行われます"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-6",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 6,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（靴屋で）客「すみません。この靴のもう一つ大きいサイズはありますか。」店員「あ、はい、確認しますので、少々（ ）。」",
+      "options": [
+        "お待ちしております",
+        "お待ちください",
+        "お待ちできます",
+        "お待ちしましょう"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-7",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 7,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（電話で）Ｘ建設の社員「はい、Ｘ建設営業部です。」中田 「あ、私、ABC 銀行の中田と（ ）が、山石さんをお願いします。」",
+      "options": [
+        "ございます",
+        "いたします",
+        "申します",
+        "申し上げます"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-8",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 8,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "息子が通う高校では、お昼にパンや飲み物が買える場所もあるが、基本的には全員がお弁当を（ ）。",
+      "options": [
+        "持っていったばかりだ",
+        "持っていくことになっている",
+        "持っていきたい",
+        "持っていくつもりだ"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-9",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 9,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "昼寝をするのは気持ちがいいが、夜（）困るので、いつも１５分ぐらいで起きる。",
+      "options": [
+        "寝なくて",
+        "寝られると思って",
+        "寝られないと",
+        "寝ると思うと"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-10",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 10,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "Ａ市は、保育園の数が少なく、保育園を（）利用できない人がいることが問題になっている。",
+      "options": [
+        "利用したくても",
+        "利用しそうになって",
+        "利用しているのに",
+        "利用できたら"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-11",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 11,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "妻「ねえ、ちょっと買い物に行ってくるから、今夜行くレストランの予約をお願いできる？」夫「うん、わかった。（ ）。１９時からで大丈夫？」妻「ええ、ありがとう。」",
+      "options": [
+        "予約してね",
+        "予約しておくよ",
+        "予約しようよ",
+        "予約してあるね"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-12",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 12,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（畑で）子「ねえ、このトマト、もう食べられる？ 赤くなっているよ。」父「うん。そろそろ（ ）ね。」",
+      "options": [
+        "食べやすいそうだ",
+        "食べていそうだ",
+        "食べたがるそうだ",
+        "食べてもよさそうだ"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p1-13",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 1,
+      "number": 13,
+      "page": 5,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（改札で）南「山下さん、来ませんね。携帯に電話をしても出ないし、どうしますか。」中川「これ以上待つと私たちも間に合わないから、先に（ ）。」南「そうですね。行きますか。」",
+      "options": [
+        "行ってしまいましょうか",
+        "行ってしまうのでしょう",
+        "行ってしまいましたか",
+        "行ってしまっていました"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p2-14",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 2,
+      "number": 14,
+      "page": 6,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "この写真の鳥はとても珍しくて、この鳥の★そうだ。",
+      "options": [
+        "見る機会がない",
+        "専門家でも",
+        "なかなか",
+        "研究をしている"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p2-15",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 2,
+      "number": 15,
+      "page": 6,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "春から大学生になる娘には、★できない経験をいろいろしてほしい。",
+      "options": [
+        "にも",
+        "にしか",
+        "勉強以外",
+        "大学時代"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p2-16",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 2,
+      "number": 16,
+      "page": 6,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "土曜日は買い物をしたり友人と食事をしたりし、日曜日は★ 私の好きな週末の過ごし方だ。",
+      "options": [
+        "のが",
+        "という",
+        "家で過ごす",
+        "どこにも出かけずに"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p2-17",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 2,
+      "number": 17,
+      "page": 7,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "（レストランで）客「すみません。１５分ぐらい前に案内をお願いして、しばらくここで待てって★ 。まだですか。」店員「大変申し訳ありません。」",
+      "options": [
+        "待っているんです",
+        "言われた",
+        "から",
+        "けど"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p2-18",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 2,
+      "number": 18,
+      "page": 7,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "歴史を★進学を決めた。",
+      "options": [
+        "勉強すればするほど",
+        "歴史学科への",
+        "と思うようになって",
+        "もっと学びたい"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p3-19",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 3,
+      "number": 19,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n3-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "そのうえ",
+        "つまり",
+        "けれども",
+        "すると"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p3-20",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 3,
+      "number": 20,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n3-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "言われていました",
+        "言ってもらいました",
+        "言わせてみました",
+        "言ってしまいました"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p3-21",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 3,
+      "number": 21,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n3-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "広がって",
+        "広がるより",
+        "広がるように",
+        "広がったそうで"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p3-22",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 3,
+      "number": 22,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n3-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "持ったはずがありません",
+        "持ちたがりません",
+        "持つのかもしれません",
+        "持とうとしません"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-g-p3-23",
+      "material_id": "jlpt-official-2018-n3-g",
+      "level": "N3",
+      "section": "g",
+      "problem": 3,
+      "number": 23,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n3-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "どれ",
+        "これ",
+        "あれら",
+        "それら"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "psg-jlpt-official-2018-n3-g-001",
+      "text": "入る最もよいものを、１・２・３・４から一つえらびなさい。下の文章は、留学生が書いた作文です。日本人の天気の話アルティカ ミラ日本へ来て、多くの人が天気の話をすることに気がつきました。アパートの管理人さんは朝会うと、「おはよう。」の後に「今日は暑いね。」とか「いい天気だね。」と言います。あちこちで、多くの人があいさつに続けて天気の話をしているのを聞きました。 、私の国では天気の話をあまりしないので、なぜ天気の話をするのかわかりませんでした。私はしてもしなくてもいいと考え、自分からはしていませんでした。ところが、ある冬の寒い朝、日本人の友達に会ったとき、「おはよう。」の後で自然に「寒いね。」と 。友達は「本当だね。」と答え、その後、寒い冬に食べるとおいしい食べ物や冬の服の話になりました。天気の話が天気に関係した話に 、おもしろいと思いました。私の国は一年中暑いですが、日本は四季があって気温の変化が大きいし、天気もよく変わります。そのため、多くの日本人が天気に関心を 。最近は管理人さんともよく天気の話をするようになって、天気の話は誰とでもしやすいことに気づきました。 も天気の話をする人が多い理由の一つだと思います。",
+      "page": 9,
+      "problem": 3
+    }
+  ],
+  "warnings": [],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 27,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 0,
+      "has_text": false
+    },
+    {
+      "page": 3,
+      "rows": 23,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 22,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 6,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 21,
+      "has_text": true
+    },
+    {
+      "page": 7,
+      "rows": 9,
+      "has_text": true
+    },
+    {
+      "page": 8,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 9,
+      "rows": 12,
+      "has_text": true
+    }
+  ]
+}

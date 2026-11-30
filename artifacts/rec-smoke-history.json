@@ -1,0 +1,240 @@
+{
+  "steps": [
+    {
+      "name": "seed",
+      "data": {
+        "words": 40,
+        "events": 120
+      }
+    },
+    {
+      "name": "deck",
+      "data": {
+        "primary": "遗忘风险复习",
+        "reason": "有 34 个词已经超过各自的复习间隔",
+        "count": 14,
+        "comp": {
+          "new": 0,
+          "review": 14,
+          "wrong": 0
+        },
+        "forecast": {
+          "total": 13,
+          "newCount": 5,
+          "reviewCount": 5,
+          "wrongCount": 3,
+          "eta": 2,
+          "basis": [
+            "最近几天平均每天答 13 题",
+            "当前有 34 个词需要复习",
+            "今日状态：状态不错"
+          ],
+          "mood": "good",
+          "base": 13
+        },
+        "all": [
+          {
+            "id": "forgetting",
+            "title": "遗忘风险复习",
+            "score": 85,
+            "count": 14
+          },
+          {
+            "id": "mixed",
+            "title": "混合训练",
+            "score": 72,
+            "count": 13
+          },
+          {
+            "id": "topic",
+            "title": "主题学习 · 旅游日语",
+            "score": 69,
+            "count": 13
+          },
+          {
+            "id": "consolidate",
+            "title": "记忆巩固",
+            "score": 66,
+            "count": 13
+          },
+          {
+            "id": "wrong",
+            "title": "错词专项",
+            "score": 64,
+            "count": 10
+          },
+          {
+            "id": "new",
+            "title": "新词探索",
+            "score": 48,
+            "count": 5
+          },
+          {
+            "id": "easy",
+            "title": "轻松学习",
+            "score": 46,
+            "count": 8
+          },
+          {
+            "id": "scene",
+            "title": "情景学习",
+            "score": 34,
+            "count": 13
+          },
+          {
+            "id": "spelling",
+            "title": "拼写专项",
+            "score": 33,
+            "count": 13
+          },
+          {
+            "id": "relation",
+            "title": "词义辨析",
+            "score": 32,
+            "count": 10
+          },
+          {
+            "id": "random",
+            "title": "随机学习",
+            "score": 32,
+            "count": 13
+          },
+          {
+            "id": "challenge",
+            "title": "难度挑战",
+            "score": 28,
+            "count": 14
+          },
+          {
+            "id": "explore",
+            "title": "自由探索",
+            "score": 26,
+            "count": 8
+          },
+          {
+            "id": "extreme",
+            "title": "极限挑战",
+            "score": 24,
+            "count": 18
+          }
+        ],
+        "ctx": {
+          "learned": 40,
+          "due": 34,
+          "wrong": 30,
+          "acc": 0.7978723404255319,
+          "types": [
+            {
+              "bucket": "meaning",
+              "total": 24,
+              "correct": 0,
+              "accuracy": 0
+            },
+            {
+              "bucket": "listening",
+              "total": 24,
+              "correct": 24,
+              "accuracy": 1
+            },
+            {
+              "bucket": "spelling",
+              "total": 24,
+              "correct": 24,
+              "accuracy": 1
+            },
+            {
+              "bucket": "relation",
+              "total": 24,
+              "correct": 24,
+              "accuracy": 1
+            },
+            {
+              "bucket": "cloze",
+              "total": 24,
+              "correct": 24,
+              "accuracy": 1
+            }
+          ],
+          "interest": {
+            "ja-travel": 6,
+            "ja-food": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "stepper",
+      "data": {
+        "before": "14",
+        "after": "15"
+      }
+    },
+    {
+      "name": "topics",
+      "data": [
+        "商务日语新 231 · 已学 0",
+        "外贸日语新 94 · 已学 0",
+        "旅游日语新 84 · 已学 0",
+        "餐饮服务新 596 · 已学 0",
+        "职场日语新 91 · 已学 0",
+        "日常会话新 1193 · 已学 7",
+        "购物与生活新 129 · 已学 0",
+        "交通与出行新 141 · 已学 0",
+        "IT 与计算机新 2794 · 已学 0",
+        "学术与专业表达新 2925 · 已学 0"
+      ]
+    },
+    {
+      "name": "topic-session",
+      "data": {
+        "path": "study",
+        "title": "主题学习 · 旅游日语",
+        "dictId": "ja-travel",
+        "scope": "topic",
+        "total": 13,
+        "kinds": [
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "free-review",
+      "data": {
+        "path": "study",
+        "total": 13,
+        "allReview": true
+      }
+    },
+    {
+      "name": "notif",
+      "data": {
+        "n": 8,
+        "first": [
+          "お手洗い",
+          "其処",
+          "此方"
+        ]
+      }
+    },
+    {
+      "name": "copy",
+      "data": {
+        "debt": false
+      }
+    }
+  ],
+  "errors": [],
+  "shots": []
+}

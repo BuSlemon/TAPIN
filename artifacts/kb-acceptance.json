@@ -1,0 +1,458 @@
+{
+  "at": "2026-11-20T11:14:38.269Z",
+  "base": "http://127.0.0.1:8777/index.html",
+  "passed": 34,
+  "total": 34,
+  "errors": [],
+  "results": [
+    {
+      "name": "0.1 模块装配",
+      "pass": true,
+      "detail": {
+        "kb": true,
+        "syn": true,
+        "gen": true,
+        "tasks": true,
+        "overview": {
+          "total": 30,
+          "stored": 0,
+          "synonyms": 30,
+          "verified": 30,
+          "pending": 0,
+          "ai": 0,
+          "deprecated": 0,
+          "types": {},
+          "materials": 0,
+          "questions": 0,
+          "materialsBySource": {},
+          "lastUpdate": 0,
+          "enabledSources": 9
+        }
+      }
+    },
+    {
+      "name": "0.2 知识库概览可渲染",
+      "pass": true,
+      "detail": "‹\n语言知识库\n概览\n内容\n待审核\n来源\n任务\n当前语言\n日本語\n知识库内容独立于每日学习任务\n30\n已验证知识\n条可学习\n0\n待审核\n仅后台可见\n0\nAI 辅助\n明确标注\n30\n近义辨析\n68 个词\n0\n素材\n条授权语料\n0\n练习题\n尚未练习\n自动更新\n定时增量更新\n每天 03:00 后自动采集与出题\n执行时刻\n仅在"
+    },
+    {
+      "name": "1.1 采集产生真实素材",
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "mats": [
+          "aozora",
+          "cefrj",
+          "jmdict",
+          "jmdict"
+        ]
+      }
+    },
+    {
+      "name": "1.2 素材保留来源/链接/授权/采集时间",
+      "pass": true,
+      "detail": [
+        {
+          "id": "mat-1m86n9o",
+          "sourceId": "aozora",
+          "title": "授权素材导入测试",
+          "url": "https://example.org/authorized-text",
+          "license": "公有领域（作者逝世满 70 年）",
+          "acquiredAt": 1795173265794,
+          "excerptAllowed": true
+        },
+        {
+          "id": "mat-117dqh4",
+          "sourceId": "cefrj",
+          "title": "CEFR-J 例句语料 · excellent / excited",
+          "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
+          "license": "CC BY-SA 4.0",
+          "acquiredAt": 1795173263672,
+          "excerptAllowed": true
+        },
+        {
+          "id": "mat-1jfos2j",
+          "sourceId": "jmdict",
+          "title": "JMdict 例句语料 · お茶 / お父さん",
+          "url": "https://www.edrdg.org/jmdict/j_jmdict.html",
+          "license": "CC BY-SA 4.0",
+          "acquiredAt": 1795173256489,
+          "excerptAllowed": true
+        }
+      ]
+    },
+    {
+      "name": "1.3 人工导入素材可追溯",
+      "pass": true,
+      "detail": {
+        "id": "mat-1m86n9o",
+        "sourceId": "aozora",
+        "title": "授权素材导入测试",
+        "url": "https://example.org/authorized-text",
+        "license": "公有领域（作者逝世满 70 年）",
+        "acquiredAt": 1795173265794,
+        "excerptAllowed": true
+      }
+    },
+    {
+      "name": "2.1 日语知识提取",
+      "pass": true,
+      "detail": {
+        "ja": 42,
+        "sample": {
+          "type": "vocab",
+          "status": "verified",
+          "origin": "corpus",
+          "generatedByAI": false,
+          "payloadKeys": [
+            "wordId",
+            "spelling",
+            "kana",
+            "pos",
+            "def",
+            "defEn",
+            "level",
+            "excerpt"
+          ],
+          "checks": 8,
+          "checksOk": 8,
+          "provenance": [
+            "aozora"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2.2 英语知识提取",
+      "pass": true,
+      "detail": {
+        "en": 22
+      }
+    },
+    {
+      "name": "3.1 条目带质量检查项",
+      "pass": true,
+      "detail": 8
+    },
+    {
+      "name": "3.2 条目保留来源",
+      "pass": true,
+      "detail": [
+        "aozora"
+      ]
+    },
+    {
+      "name": "1.4 入库新词进入 kb-ja 辞书",
+      "pass": true,
+      "detail": {
+        "count": 17,
+        "sample": [
+          {
+            "id": "ja-jmdict-1001830",
+            "spelling": "お兄さん",
+            "kbItemId": "kb-vocab-kfad84",
+            "reviewStatus": "reviewed"
+          },
+          {
+            "id": "ja-jmdict-1001990",
+            "spelling": "お姉さん",
+            "kbItemId": "kb-vocab-n2ev05",
+            "reviewStatus": "reviewed"
+          },
+          {
+            "id": "ja-jmdict-1219560",
+            "spelling": "寄せる",
+            "kbItemId": "kb-vocab-1hytwz",
+            "reviewStatus": "reviewed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "7.1 AI 生成属性明确记录",
+      "pass": true,
+      "detail": {
+        "type": "vocab",
+        "status": "verified",
+        "origin": "corpus",
+        "generatedByAI": false,
+        "payloadKeys": [
+          "wordId",
+          "spelling",
+          "kana",
+          "pos",
+          "def",
+          "defEn",
+          "level",
+          "excerpt"
+        ],
+        "checks": 8,
+        "checksOk": 8,
+        "provenance": [
+          "aozora"
+        ]
+      }
+    },
+    {
+      "name": "3.3 条目详情展示来源追溯与检查",
+      "pass": true,
+      "detail": "‹\n知识条目\n親切 · 形容动词\n已验证\n单词\nN4\n真实语料提取\n出现 1 次\nwordId\nja-jmdict-1365250\nspelling\n親切\nkana\nしんせつ\npos\n形容动词\ndef\n种类\ndefEn\nkind; gentle; considerate\nlevel\nN4\nexcerpt\n先生はとても親切で、授業は分かりやすいです。\n来源追溯"
+    },
+    {
+      "name": "4.1 近义词库非空且有双语",
+      "pass": true,
+      "detail": {
+        "entries": 30
+      }
+    },
+    {
+      "name": "4.2 big 展示 1~3 个近义词",
+      "pass": true,
+      "detail": [
+        "large",
+        "great"
+      ]
+    },
+    {
+      "name": "4.3 每个近义词有核心区别/场景/语域",
+      "pass": true,
+      "detail": [
+        {
+          "w": "large",
+          "core": "偏正式，多用于尺寸、数量和规模，常与抽象名词搭配。",
+          "scene": "新闻、报告、数据描述",
+          "register": "中性偏正式",
+          "wordId": "en-large"
+        },
+        {
+          "w": "great",
+          "core": "主要表示程度高、重要性或优秀，不是单纯的尺寸大。",
+          "scene": "评价、抽象程度",
+          "register": "中性 / 书面",
+          "wordId": "en-great"
+        }
+      ]
+    },
+    {
+      "name": "4.4 对比例句与不可互换说明",
+      "pass": true,
+      "detail": {
+        "ex": 3,
+        "contrasts": 2
+      }
+    },
+    {
+      "name": "5.1 找到无常用近义词的词",
+      "pass": true,
+      "detail": {
+        "id": "en-apple",
+        "spelling": "apple"
+      }
+    },
+    {
+      "name": "5.2 无近义词时完全隐藏辨析区域",
+      "pass": true,
+      "detail": {
+        "hideCount": 0
+      }
+    },
+    {
+      "name": "4.5 释义页辨析区结构完整",
+      "pass": true,
+      "detail": {
+        "rows": 2,
+        "examples": 3,
+        "label": "编辑示例（非真实语料）· 条目由知识库校验后展示",
+        "hasFav": true,
+        "hasQuiz": true
+      }
+    },
+    {
+      "name": "7.2 辨析例句标注非真实语料",
+      "pass": true,
+      "detail": "编辑示例（非真实语料）· 条目由知识库校验后展示"
+    },
+    {
+      "name": "6.1 点击近义词跳转到该词释义",
+      "pass": true,
+      "detail": {
+        "screen": "dict-detail",
+        "title": "large"
+      }
+    },
+    {
+      "name": "6.2 可生成近义词辨析题并作答",
+      "pass": true,
+      "detail": {
+        "en-big-large-great": {
+          "views": 1,
+          "attempts": 2,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "name": "12.1 辨析练习不写每日任务",
+      "pass": true,
+      "detail": {
+        "same": true
+      }
+    },
+    {
+      "name": "8.1 重复素材不重复入库",
+      "pass": true,
+      "detail": {
+        "before": 4,
+        "mid": 5,
+        "after": 5,
+        "first": true,
+        "second": false,
+        "dupReason": "duplicate"
+      }
+    },
+    {
+      "name": "8.2 重复任务被识别",
+      "pass": true,
+      "detail": {
+        "before": 4,
+        "mid": 5,
+        "after": 5,
+        "first": true,
+        "second": false,
+        "dupReason": "duplicate"
+      }
+    },
+    {
+      "name": "9.1 错误知识进入待审核",
+      "pass": true,
+      "detail": {
+        "badStatus": "pending",
+        "gate": "checks-failed",
+        "fixedStatus": "verified",
+        "approveOk": true,
+        "versions": 4,
+        "depStatus": "deprecated",
+        "rbOk": true,
+        "finalStatus": "verified",
+        "finalDef": "种类"
+      }
+    },
+    {
+      "name": "9.2 校验不通过不能入库",
+      "pass": true,
+      "detail": {
+        "badStatus": "pending",
+        "gate": "checks-failed",
+        "fixedStatus": "verified",
+        "approveOk": true,
+        "versions": 4,
+        "depStatus": "deprecated",
+        "rbOk": true,
+        "finalStatus": "verified",
+        "finalDef": "种类"
+      }
+    },
+    {
+      "name": "9.3 支持历史回滚",
+      "pass": true,
+      "detail": {
+        "badStatus": "pending",
+        "gate": "checks-failed",
+        "fixedStatus": "verified",
+        "approveOk": true,
+        "versions": 4,
+        "depStatus": "deprecated",
+        "rbOk": true,
+        "finalStatus": "verified",
+        "finalDef": "种类"
+      }
+    },
+    {
+      "name": "10.1 失败任务记录错误",
+      "pass": true,
+      "detail": {
+        "id": "task-102-1juro5s",
+        "error": "来源不存在",
+        "retryOk": true
+      }
+    },
+    {
+      "name": "10.2 失败任务可重试",
+      "pass": true,
+      "detail": {
+        "id": "task-102-1juro5s",
+        "error": "来源不存在",
+        "retryOk": true
+      }
+    },
+    {
+      "name": "11.1 知识库知识进入推荐候选池",
+      "pass": true,
+      "detail": {
+        "ids": [
+          "new",
+          "mixed",
+          "explore",
+          "kb-new",
+          "spelling",
+          "random",
+          "easy",
+          "topic",
+          "kb-syn",
+          "kb-quiz",
+          "challenge",
+          "extreme"
+        ],
+        "kb": [
+          {
+            "id": "kb-new",
+            "title": "知识库新词 · 英语知识库新词",
+            "score": 42,
+            "cfg": {
+              "mix": "mix",
+              "scope": "topic",
+              "dictId": "kb-en",
+              "count": 6
+            }
+          },
+          {
+            "id": "kb-syn",
+            "title": "近义词辨析 · big",
+            "score": 33,
+            "cfg": {
+              "kbQuiz": "en-big-large-great",
+              "count": 2
+            }
+          },
+          {
+            "id": "kb-quiz",
+            "title": "知识库配套练习",
+            "score": 31,
+            "cfg": {
+              "kbQuizSet": true,
+              "count": 6
+            }
+          }
+        ],
+        "untouched": true
+      }
+    },
+    {
+      "name": "11.2 推荐不写入每日任务",
+      "pass": true,
+      "detail": {
+        "untouched": true
+      }
+    },
+    {
+      "name": "12.2 学习首页正常渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "12.3 无控制台错误",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

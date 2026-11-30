@@ -1,0 +1,208 @@
+{
+  "schema": "tapin.component-contract.v1",
+  "version": "1.1.0",
+  "status": "approved",
+  "date": "2026-11-28",
+  "registry": "docs/components/COMPONENT_REGISTRY.md",
+  "layers": {
+    "L0": "基础视觉原语，不读 store、不调 domain、不发请求",
+    "L1": "复合交互单元，受控状态，不直接读写存储",
+    "L2": "业务组件，通过 hooks 取数，不重实现领域规则",
+    "L3": "页面，只组装与编排"
+  },
+  "rules": {
+    "singleImplementationPerResponsibility": true,
+    "noPrivateButtonCardOption": true,
+    "noBusinessRulesInComponents": true,
+    "noAny": true,
+    "noInlineColorOverrides": true,
+    "tokenOnlyColors": "颜色/阴影/切角/字号一律引用 tapin-tokens.css；组件 CSS 不得出现品牌/中性私有色值",
+    "alphaRule": "半透明用 rgba(var(--t-*-rgb), α)；纯白文字用 --text-on-accent",
+    "radiiRule": "7px 以下统一 --t-cut-sm（5px）；弹窗与大面板才允许 --t-cut 及以上",
+    "requiredStates": ["default", "hover", "pressed", "focus-visible", "disabled", "loading", "error"],
+    "requiredStatesForLists": ["selected", "empty"],
+    "minTouchTargetPx": 44,
+    "focusVisibleToken": "--t-focus"
+  },
+  "components": [
+    { "id": "C-01", "name": "AppShell", "layer": "L2", "batch": "B0" },
+    { "id": "C-03", "name": "BottomNav", "layer": "L2", "batch": "B0" },
+    { "id": "C-04", "name": "PageHead", "layer": "L1", "batch": "B0" },
+    { "id": "C-05", "name": "BrandHead", "layer": "L1", "batch": "B3" },
+    { "id": "C-06", "name": "ScrollViewport", "layer": "L1", "batch": "B0" },
+    { "id": "C-07", "name": "BottomActions", "layer": "L1", "batch": "B1" },
+    { "id": "C-08", "name": "BackButton", "layer": "L0", "batch": "B0" },
+    { "id": "C-10", "name": "Card", "layer": "L0", "batch": "B0" },
+    { "id": "C-11", "name": "SectionTitle", "layer": "L0", "batch": "B0" },
+    { "id": "C-12", "name": "ChipGroup", "layer": "L1", "batch": "B0" },
+    { "id": "C-13", "name": "Button", "layer": "L0", "batch": "B0" },
+    { "id": "C-14", "name": "ListRow", "layer": "L1", "batch": "B0" },
+    { "id": "C-15", "name": "EmptyState", "layer": "L0", "batch": "B0" },
+    { "id": "C-16", "name": "StatBlock", "layer": "L1", "batch": "B3" },
+    { "id": "C-17", "name": "Meter", "layer": "L0", "batch": "B0" },
+    { "id": "C-18", "name": "BarChart", "layer": "L1", "batch": "B4" },
+    { "id": "C-19", "name": "GradeBadge", "layer": "L1", "batch": "B1" },
+    { "id": "C-20", "name": "MetaRow", "layer": "L0", "batch": "B0" },
+    { "id": "C-30", "name": "SessionTopBar", "layer": "L1", "batch": "B1" },
+    { "id": "C-31", "name": "SessionProgress", "layer": "L1", "batch": "B1" },
+    { "id": "C-32", "name": "PromptBlock", "layer": "L1", "batch": "B1" },
+    { "id": "C-33", "name": "WordStage", "layer": "L1", "batch": "B1" },
+    { "id": "C-34", "name": "AnswerOption", "layer": "L1", "batch": "B1" },
+    { "id": "C-35", "name": "AnswerInput", "layer": "L1", "batch": "B1" },
+    { "id": "C-36", "name": "AnswerFeedback", "layer": "L1", "batch": "B1" },
+    { "id": "C-37", "name": "ComboIndicator", "layer": "L1", "batch": "B1" },
+    { "id": "C-38", "name": "ResultPanel", "layer": "L2", "batch": "B1" },
+    { "id": "C-39", "name": "ExtraStagePanel", "layer": "L2", "batch": "B1" },
+    { "id": "C-40", "name": "WordHero", "layer": "L2", "batch": "B3" },
+    { "id": "C-41", "name": "SenseList", "layer": "L1", "batch": "B3" },
+    { "id": "C-42", "name": "ExampleBlock", "layer": "L1", "batch": "B3" },
+    { "id": "C-43", "name": "WordMeta", "layer": "L1", "batch": "B3" },
+    { "id": "C-44", "name": "GrammarCard", "layer": "L1", "batch": "B3" },
+    { "id": "C-45", "name": "ParticleCard", "layer": "L1", "batch": "B3" },
+    { "id": "C-46", "name": "AudioControl", "layer": "L2", "batch": "B3" },
+    { "id": "C-47", "name": "TokenizedSentence", "layer": "L2", "batch": "B3" },
+    { "id": "C-53", "name": "NotificationCapabilityFacts", "layer": "L2", "batch": "B2" },
+    { "id": "C-55", "name": "Sheet", "layer": "L1", "batch": "B0" },
+    { "id": "C-56", "name": "Toast", "layer": "L1", "batch": "B0" },
+    { "id": "C-60", "name": "SettingRow", "layer": "L1", "batch": "B4" },
+    { "id": "C-61", "name": "Switch", "layer": "L0", "batch": "B4" },
+    { "id": "C-62", "name": "Stepper", "layer": "L0", "batch": "B4" },
+    { "id": "C-63", "name": "Range", "layer": "L0", "batch": "B4" },
+    { "id": "C-64", "name": "SearchField", "layer": "L1", "batch": "B3" },
+    { "id": "C-65", "name": "ReviewStats", "layer": "L2", "batch": "B1" },
+    { "id": "C-66", "name": "ReviewFilter", "layer": "L1", "batch": "B1" },
+    { "id": "C-67", "name": "ReviewRow", "layer": "L2", "batch": "B1" },
+    { "id": "C-68", "name": "PlanHero", "layer": "L2", "batch": "B4" },
+    { "id": "C-69", "name": "PlanStepper", "layer": "L1", "batch": "B4" },
+    { "id": "C-70", "name": "WeekdayPicker", "layer": "L1", "batch": "B4" },
+    { "id": "C-71", "name": "TextSetting", "layer": "L1", "batch": "B4" },
+    { "id": "C-72", "name": "LanguageSwitch", "layer": "L1", "batch": "B4" },
+    { "id": "C-73", "name": "PlanRecordRow", "layer": "L1", "batch": "B4" },
+    { "id": "C-74", "name": "ReviewDock", "layer": "L1", "batch": "B1" }
+  ],
+  "newComponents": [
+    {
+      "id": "C-75",
+      "name": "PageShell",
+      "layer": "L2",
+      "batch": "B0",
+      "props": ["skeleton", "head", "children", "footer"],
+      "states": [],
+      "forbidden": ["页面自建 padding", "页面自建导航"]
+    },
+    {
+      "id": "C-76",
+      "name": "PageTransition",
+      "layer": "L1",
+      "batch": "B0",
+      "props": ["direction", "children"],
+      "states": ["active", "exit", "enter-start", "enter"],
+      "direction": ["tab", "forward", "up", "back", "swap"],
+      "forbidden": ["同时渲染新旧两层页面", "以删除动画规避重影"]
+    },
+    {
+      "id": "C-77",
+      "name": "ListViewport",
+      "layer": "L2",
+      "batch": "B1",
+      "props": ["items", "criteria", "renderRow", "onSelect"],
+      "states": ["loading", "empty", "error", "ready"],
+      "forbidden": ["页面自写 filter/sort"]
+    },
+    {
+      "id": "C-78",
+      "name": "FilterBar",
+      "layer": "L1",
+      "batch": "B1",
+      "props": ["criteria", "onChange", "sortOptions", "groupOptions"],
+      "states": ["default", "filtered", "empty"]
+    },
+    {
+      "id": "C-79",
+      "name": "ContextMenu",
+      "layer": "L1",
+      "batch": "B3",
+      "props": ["items", "open", "onClose"],
+      "states": ["closed", "open"]
+    },
+    {
+      "id": "C-80",
+      "name": "AccuracyRing",
+      "layer": "L1",
+      "batch": "B1",
+      "props": ["value", "delay", "duration"],
+      "states": ["idle", "animating", "done"],
+      "forbidden": ["自行计算准确率"]
+    },
+    {
+      "id": "C-81",
+      "name": "GradeReveal",
+      "layer": "L1",
+      "batch": "B1",
+      "props": ["grade", "tone", "delay"],
+      "states": ["hidden", "revealing", "shown"],
+      "forbidden": ["修改评级"]
+    },
+    {
+      "id": "C-82",
+      "name": "OverlayHost",
+      "layer": "L2",
+      "batch": "B0",
+      "props": [],
+      "api": ["open(id)", "close()"],
+      "states": ["closed", "opening", "open", "closing"],
+      "forbidden": ["同时存在多个互斥层"]
+    },
+    {
+      "id": "C-83",
+      "name": "ShortcutHint",
+      "layer": "L0",
+      "batch": "B1",
+      "props": ["keys", "label"],
+      "states": []
+    },
+    {
+      "id": "C-84",
+      "name": "NotifySurface",
+      "layer": "L2",
+      "batch": "B2",
+      "props": ["mode", "open", "onClose"],
+      "states": ["placeholder"],
+      "forbidden": ["定时器", "假题目", "假历史", "请求通知权限"]
+    },
+    {
+      "id": "C-85",
+      "name": "WordPreview",
+      "layer": "L2",
+      "batch": "B3",
+      "props": ["wordId", "open", "onClose"],
+      "states": ["loading", "ready", "error"],
+      "forbidden": ["预览内直接提交学习记录"]
+    }
+  ],
+  "a11y": {
+    "iconButtonLabelRequired": true,
+    "dialog": {
+      "role": "dialog",
+      "ariaModal": true,
+      "focusTrap": true,
+      "restoreFocus": true
+    },
+    "liveRegions": {
+      "feedback": "polite",
+      "submitError": "assertive"
+    },
+    "keyboard": {
+      "list": ["ArrowUp", "ArrowDown", "Enter"],
+      "global": ["Escape", "Tab", "Slash"],
+      "study": ["1", "2", "3", "4", "Enter"]
+    }
+  },
+  "testing": {
+    "coverage": {
+      "L0L1": 0.7,
+      "L2Critical": 1.0
+    },
+    "perComponent": ["render-default", "render-empty-or-error", "one-interaction", "one-keyboard-path"]
+  }
+}

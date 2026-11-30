@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"F:\\Documents\\Trae-CN\\temp_20261119_02\\.trae\\hooks\\scripts\\session-start.ps1\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"F:\\Documents\\Trae-CN\\temp_20261119_02\\.trae\\hooks\\scripts\\task-intake.ps1\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|DeleteFile|RunCommand|Shell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"F:\\Documents\\Trae-CN\\temp_20261119_02\\.trae\\hooks\\scripts\\pre-change.ps1\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|DeleteFile|RunCommand|Shell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"F:\\Documents\\Trae-CN\\temp_20261119_02\\.trae\\hooks\\scripts\\post-change.ps1\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "loop_limit": 1,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"F:\\Documents\\Trae-CN\\temp_20261119_02\\.trae\\hooks\\scripts\\stop-check.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"F:\\Documents\\Trae-CN\\temp_20261119_02\\.trae\\hooks\\scripts\\notification-log.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

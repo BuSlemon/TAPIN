@@ -1,0 +1,355 @@
+{
+  "schema": "tapin.page-layout.v1",
+  "version": "1.0.0",
+  "status": "approved",
+  "date": "2026-11-21",
+  "owner": "C4.2",
+  "sourceOfTruth": "apps/web/public/css/tapin-tokens.css",
+  "designDoc": "docs/phase4/TAPIN_PAGE_MAP.md",
+  "visualDoc": "docs/phase4/TAPIN_VISUAL_SPEC.md",
+  "viewport": {
+    "base": { "width": 390, "height": 844 },
+    "minWidth": 320,
+    "contentMaxToken": "--t-content-max",
+    "contentMax": 430
+  },
+  "chrome": {
+    "navHeight": { "token": "--t-nav-h", "value": 68, "note": "原型文档 66px 已退役" },
+    "pageX": { "token": "--t-page-x", "value": 18 },
+    "pageXBare": { "token": "--t-page-x-bare", "value": 16, "use": "学习/复习/结算/EXTRA 沉浸页" },
+    "safeAreaTop": "--t-sat",
+    "safeAreaBottom": "--t-sab",
+    "zIndex": {
+      "bg": 0,
+      "content": 10,
+      "header": 20,
+      "nav": 40,
+      "fx": 70,
+      "sheet": 80,
+      "toast": 95
+    }
+  },
+  "breakpoints": [
+    { "min": 0, "max": 767, "columns": 1, "contentMax": 430, "note": "单列，内容居中，间距用基准 Token" },
+    { "min": 768, "max": 1023, "columns": 1, "contentMax": 560, "note": "单列加宽，区块间距升一级" },
+    { "min": 1024, "max": null, "columns": 2, "contentMax": null, "note": "词书/复习可列表+详情双栏（左 380px）；P2，不阻塞 C4 出口" }
+  ],
+  "shells": {
+    "S1": {
+      "name": "标准页",
+      "structure": ["PageHead（标题 + 最多 1 个主操作）", "滚动内容", "BottomNav"],
+      "pages": ["P-01", "P-02", "P-05", "P-06", "P-13", "P-14", "P-15", "P-16", "P-17", "P-18", "P-20", "P-21"],
+      "rule": "内容区可滚动，页面头不随内容消失（吸顶），底部导航常驻。"
+    },
+    "S2": {
+      "name": "沉浸页",
+      "structure": ["顶栏（进度或返回）", "主内容", "底部操作区（无 BottomNav）"],
+      "pages": ["P-07", "P-08", "P-09", "P-10", "P-11", "P-12"],
+      "rule": "使用 --t-page-x-bare；答题/结算期间禁止意外离开，返回需确认或有明确出口。"
+    },
+    "S3": {
+      "name": "详情页",
+      "structure": ["返回 + 标题", "滚动详情", "可选底部操作"],
+      "pages": ["P-03", "P-04", "P-19"],
+      "rule": "标题随滚动可收缩，但返回入口始终可见；不显示 BottomNav。"
+    }
+  },
+  "navigation": {
+    "items": [
+      { "id": "home", "label": "首页", "route": "/home" },
+      { "id": "dict", "label": "词书", "route": "/dictionary" },
+      { "id": "study", "label": "学习", "route": "/study", "emphasis": "center" },
+      { "id": "ai", "label": "AI", "route": "/ai" },
+      { "id": "profile", "label": "我的", "route": "/profile" }
+    ],
+    "secondary": ["/settings", "/plan", "/stats", "/dictionary/hidden", "/dictionary/custom", "/notifications", "/status"],
+    "rule": "五项导航固定，不因页面新增而扩张；二级页面从所属一级页面进入。"
+  },
+  "redirects": [
+    { "from": "/", "to": "/home", "type": "permanent" },
+    { "from": "/overview", "to": "/home", "type": "compat", "note": "保留兼容，不再作为主入口" }
+  ],
+  "pages": [
+    {
+      "id": "P-01",
+      "route": "/home",
+      "name": "首页",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B3",
+      "decision": "functional",
+      "pageAccent": "home",
+      "regions": ["品牌头（连续天数/问候）", "今日进度", "学习入口", "复习入口", "通知状态条", "次要入口"],
+      "data": ["progress", "settlements", "plans", "settings"],
+      "domain": ["scoring", "srs", "schedule"],
+      "acceptance": ["入口均可达", "今日数据与统计同口径", "通知状态条与通知面一致"]
+    },
+    {
+      "id": "P-02",
+      "route": "/dictionary",
+      "name": "词书",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B3",
+      "decision": "functional",
+      "pageAccent": "dict",
+      "regions": ["语言切换", "搜索", "进度筛选（全部/未开始/进行中/已完成）", "分类", "词书列表"],
+      "data": ["dictionaries", "plans", "progress"],
+      "domain": [],
+      "acceptance": ["日/英不混用", "搜索跨全部词书", "筛选结果数量真实"]
+    },
+    {
+      "id": "P-03",
+      "route": "/dictionary/:dictId",
+      "name": "词表",
+      "shell": "S3",
+      "priority": "P1",
+      "batch": "B3",
+      "decision": "functional",
+      "pageAccent": "dict",
+      "regions": ["返回 + 词书名", "进度摘要", "单词列表（读音/中文/掌握度/到期）", "排序与筛选"],
+      "data": ["dictionaries", "progress"],
+      "domain": ["srs"],
+      "acceptance": ["掌握度来自 progress", "到期时间来自 domain/srs", "长列表虚拟化或分批渲染"]
+    },
+    {
+      "id": "P-04",
+      "route": "/word/:wordId",
+      "name": "词条详情",
+      "shell": "S3",
+      "priority": "P1",
+      "batch": "B3",
+      "decision": "functional",
+      "pageAccent": "dict",
+      "regions": ["拼写/读音/词性", "中文释义", "例句与翻译", "整句朗读", "逐词高亮", "语法与助词分组", "近义词区别", "隐藏/收藏"],
+      "data": ["词库", "zh-overrides", "ai-grammar", "progress.hidden"],
+      "domain": [],
+      "acceptance": ["朗读保留汉字与标点", "助词归入语法而非拆字", "释义/例句/翻译一一对应", "隐藏后列表同步"]
+    },
+    {
+      "id": "P-05",
+      "route": "/dictionary/hidden",
+      "name": "隐藏词",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B3",
+      "decision": "functional",
+      "pageAccent": "dict",
+      "regions": ["隐藏列表", "恢复操作", "空状态"],
+      "data": ["progress.hidden"],
+      "domain": [],
+      "acceptance": ["恢复后回到原词书", "空状态有出口", "操作可撤销"]
+    },
+    {
+      "id": "P-06",
+      "route": "/dictionary/custom",
+      "name": "自定义词库",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B3",
+      "decision": "functional",
+      "pageAccent": "dict",
+      "regions": ["自定义词书列表", "自定义词增删", "校验提示"],
+      "data": ["customWords", "customDicts"],
+      "domain": [],
+      "acceptance": ["必填校验", "删除需确认", "不污染内置词库"]
+    },
+    {
+      "id": "P-07",
+      "route": "/study",
+      "name": "学习",
+      "shell": "S2",
+      "priority": "P0",
+      "batch": "B1",
+      "decision": "functional",
+      "pageAccent": "study",
+      "regions": ["顶部进度与退出", "题型区", "题干/选项/输入/听力", "提示", "Combo", "反馈与释义"],
+      "data": ["currentSession", "events", "progress"],
+      "domain": ["questions", "scoring"],
+      "acceptance": ["10 种题型与三类机制", "判分单一来源", "提示计数与 0.6 系数", "Combo 清零与升调", "退出不丢已答记录"]
+    },
+    {
+      "id": "P-08",
+      "route": "/review",
+      "name": "复习",
+      "shell": "S2",
+      "priority": "P0",
+      "batch": "B1",
+      "decision": "functional",
+      "pageAccent": "review",
+      "regions": ["待复习总数", "到期/逾期/易错/重点分类", "掌握度分布", "开始复习"],
+      "data": ["progress"],
+      "domain": ["srs"],
+      "acceptance": ["分类计数真实", "开始复习复用学习会话", "无到期时明确空状态"]
+    },
+    {
+      "id": "P-09",
+      "route": "/result/:id",
+      "name": "结算",
+      "shell": "S2",
+      "priority": "P0",
+      "batch": "B1",
+      "decision": "functional",
+      "pageAccent": "result",
+      "regions": ["评级与分数", "正确率/正确数/最大连击/用时", "判定分布", "错词列表", "EXTRA 入口", "再学/返回"],
+      "data": ["settlements", "events"],
+      "domain": ["scoring", "settle"],
+      "acceptance": ["13 档评级不在 UI 重算", "REVIEW 标签正确", "错词可进入复习", "时间轴 ≤1200ms 且可跳过"]
+    },
+    {
+      "id": "P-10",
+      "route": "/extra",
+      "name": "EXTRA STAGE",
+      "shell": "S2",
+      "priority": "P0",
+      "batch": "B1",
+      "decision": "functional",
+      "pageAccent": "extra",
+      "regions": ["资格说明", "追加题", "SSS+ 目标", "完成/失败结算"],
+      "data": ["settlement.extra", "currentSession"],
+      "domain": ["scoring.extraEligible", "scoring.pickExtraWord"],
+      "dependency": "D-01 pickExtraWord 先补契约向量再迁移",
+      "acceptance": ["仅正式会话且零错/零跳过/零提示可进入", "追加题不改变正式成绩", "REVIEW 会话不可进入"]
+    },
+    {
+      "id": "P-11",
+      "route": "/ai",
+      "name": "AI 情景训练",
+      "shell": "S2",
+      "priority": "P0",
+      "batch": "B2",
+      "decision": "functional",
+      "pageAccent": "ai",
+      "regions": ["情景选择", "例句与翻译", "朗读", "逐词/语法", "作答与反馈", "正确率"],
+      "data": ["本地语料", "events(source:'ai_training')"],
+      "domain": [],
+      "acceptance": ["不写 SRS", "统计计入 events", "在线 Provider 明确标注后续阶段"]
+    },
+    {
+      "id": "P-12",
+      "route": "/notifications",
+      "name": "通知中心",
+      "shell": "S2",
+      "priority": "P0",
+      "batch": "B2",
+      "decision": "placeholder",
+      "pageAccent": "settings",
+      "regions": ["铃铛入口", "浮卡/抽屉", "关闭与返回"],
+      "data": [],
+      "domain": [],
+      "placeholderRules": ["可开合、可 Esc 关闭", "明示“调度与推送将在后续阶段开放”", "不注册定时器/系统通知/网络请求", "不显示假题与假统计"],
+      "acceptance": ["表现层交互完整", "无假数据", "不计入功能已迁移"]
+    },
+    {
+      "id": "P-13",
+      "route": "/stats",
+      "name": "统计",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B4",
+      "decision": "functional",
+      "pageAccent": "stats",
+      "regions": ["今日题量/词量/时长", "正确率", "趋势", "热力", "评级分布", "掌握分布", "通知转化"],
+      "data": ["events", "settlements", "progress", "notifStats"],
+      "domain": ["scoring"],
+      "acceptance": ["与旧应用同口径", "空数据不伪造", "图表不使用私有色"]
+    },
+    {
+      "id": "P-14",
+      "route": "/plan",
+      "name": "学习计划",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B4",
+      "decision": "functional",
+      "pageAccent": "plan",
+      "regions": ["词书偏好", "每日目标/周期/学习日", "词量", "复习安排", "今日/本周进度", "最近记录"],
+      "data": ["plans", "events", "settlements"],
+      "domain": ["schedule", "schedule.recommend"],
+      "dependency": "D-02 recommend 六维模型先补契约向量再迁移",
+      "acceptance": ["保存不覆盖历史", "重置需确认", "推荐结果只读域层"]
+    },
+    {
+      "id": "P-15",
+      "route": "/profile",
+      "name": "我的",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B4",
+      "decision": "functional",
+      "pageAccent": "profile",
+      "regions": ["头像/昵称", "等级/EXP", "连续天数", "已学词数", "正确率", "二级入口"],
+      "data": ["settings.profile", "progress", "settlements"],
+      "domain": [],
+      "acceptance": ["昵称本地持久化", "入口可达", "不重复实现设置页功能"]
+    },
+    {
+      "id": "P-16",
+      "route": "/settings",
+      "name": "设置",
+      "shell": "S1",
+      "priority": "P1",
+      "batch": "B4",
+      "decision": "functional",
+      "pageAccent": "settings",
+      "regions": ["资料", "学习", "视觉/动效", "音效", "通知", "数据", "关于"],
+      "data": ["settings"],
+      "domain": [],
+      "acceptance": ["全部项可读写", "导入导出有校验与回滚", "音效试听为占位", "减少动画即时生效"]
+    },
+    {
+      "id": "P-22",
+      "route": "/status",
+      "name": "状态页",
+      "shell": "S1",
+      "priority": "P2",
+      "batch": "B0",
+      "decision": "retained",
+      "pageAccent": "settings",
+      "regions": ["诊断信息"],
+      "data": ["运行时状态"],
+      "domain": [],
+      "acceptance": ["保留现有诊断能力", "不纳入导航"]
+    }
+  ],
+  "batches": [
+    { "id": "B0", "name": "表现层基础设施", "pages": ["P-22"], "decision": "functional", "gate": "typecheck + build + 组件测试；现有 4 路由视觉不回退" },
+    { "id": "B1", "name": "学习闭环", "pages": ["P-07", "P-08", "P-09", "P-10"], "decision": "functional", "gate": "组卷/判分/Combo/13 档/EXTRA 资格/错词复习逐项对照旧应用" },
+    { "id": "B2", "name": "AI 与通知面", "pages": ["P-11", "P-12"], "decision": "mixed", "gate": "AI 不写 SRS；通知占位无假数据" },
+    { "id": "B3", "name": "首页与词库", "pages": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"], "decision": "functional", "gate": "搜索/筛选/朗读/语法/收藏/隐藏与旧应用一致" },
+    { "id": "B4", "name": "数据与设置", "pages": ["P-13", "P-14", "P-15", "P-16"], "decision": "functional", "gate": "统计同口径；计划不覆盖历史；设置项可读写" },
+    { "id": "B5", "name": "专项与知识库", "pages": ["P-17", "P-18", "P-19", "P-20", "P-21"], "decision": "placeholder", "gate": "入口可达、明确未开放、无假数据" },
+    { "id": "B6", "name": "全站验收", "pages": [], "decision": "verify", "gate": "逐页对照 + E2E + 无 pageerror + 回归 67/67" }
+  ],
+  "counts": {
+    "total": 22,
+    "functional": 15,
+    "placeholder": 6,
+    "retained": 1,
+    "p0": 6,
+    "p1": 10,
+    "note": "P0 6 页含 1 个通知占位；P0+P1 共 16 页，其中 15 页带功能"
+  },
+  "rules": {
+    "placeholder": [
+      "保留真实入口与标题",
+      "明示后续开放",
+      "不显示假数据/假进度/假通知",
+      "不注册定时器、系统通知、网络请求",
+      "不计入功能已迁移"
+    ],
+    "migration": [
+      "C4 期间旧应用不删除、不改业务，作为对照",
+      "迁移功能与信息，不复制 DOM",
+      "新增功能先登记 FEATURE_REGISTRY",
+      "每页逐项验收后才可标记完成"
+    ],
+    "forbidden": [
+      "页面私有布局宽度",
+      "自建底部导航",
+      "占位页伪装成已实现",
+      "用页面内实现替代领域层规则",
+      "在页面内重算评级或 SRS"
+    ]
+  }
+}

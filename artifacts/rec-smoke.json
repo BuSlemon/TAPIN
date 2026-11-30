@@ -1,0 +1,119 @@
+{
+  "steps": [
+    {
+      "name": "home",
+      "data": {
+        "lang": "ja",
+        "mood": "",
+        "primary": {
+          "id": "new",
+          "title": "新词探索",
+          "count": 8,
+          "comp": {
+            "new": 8,
+            "review": 0,
+            "wrong": 0
+          },
+          "why": "难度沿着当前词书顺序，不会突然跳到更高级"
+        },
+        "alternates": [
+          "混合训练",
+          "自由探索",
+          "拼写专项",
+          "随机学习",
+          "轻松学习"
+        ],
+        "allCount": 9,
+        "forecast": {
+          "total": 8,
+          "newCount": 8,
+          "reviewCount": 0,
+          "wrongCount": 0,
+          "eta": 2,
+          "basis": [
+            "还没有固定习惯，先从少量开始"
+          ],
+          "mood": "",
+          "base": 8
+        },
+        "learned": 0
+      }
+    },
+    {
+      "name": "mood-light",
+      "data": {
+        "mood": {
+          "day": "2026-11-20",
+          "mood": "light",
+          "at": 1795169760237
+        },
+        "title": "轻松学习",
+        "count": "3"
+      }
+    },
+    {
+      "name": "study",
+      "data": {
+        "id": "free-mwotq4hj-huo1ln",
+        "kind": "free",
+        "title": "轻松学习",
+        "type": "easy",
+        "total": 3,
+        "answered": 0
+      }
+    },
+    {
+      "name": "extend",
+      "data": {
+        "total": 8,
+        "progress": "1 / 8"
+      }
+    },
+    {
+      "name": "answered",
+      "data": {
+        "submitted": 1,
+        "total": 8
+      }
+    },
+    {
+      "name": "paused-home",
+      "data": {
+        "resume": true,
+        "path": "home"
+      }
+    },
+    {
+      "name": "resumed",
+      "data": {
+        "total": 8,
+        "submitted": 1
+      }
+    },
+    {
+      "name": "settled",
+      "data": {
+        "path": "result",
+        "resultText": "第一局自由练习成绩，下次显示进步幅度",
+        "tag": "自由学习"
+      }
+    },
+    {
+      "name": "again",
+      "data": {
+        "path": "study",
+        "total": 8,
+        "type": "easy"
+      }
+    },
+    {
+      "name": "copy",
+      "data": {
+        "hasDebt": false,
+        "hasDone": false
+      }
+    }
+  ],
+  "errors": [],
+  "shots": []
+}
