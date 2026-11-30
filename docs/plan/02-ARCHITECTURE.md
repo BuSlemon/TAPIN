@@ -1,6 +1,6 @@
 # TAPIN 技术架构（重建版）
 
-- 版本：v0.1-draft
+- 版本：v0.3（单包结构、前端先行顺序、API 契约边界）
 - 日期：2026-12-01
 - 状态：W0 架构评审前草案
 - 约束：不继承旧代码、旧迁移、旧测试结论；保留已确认的技术决策与视觉约束
@@ -14,6 +14,7 @@
 5. **同源 AI**：浏览器只访问同源 `/api`，不直连模型供应商。
 6. **双端一致**：PC Web 与 Android 共享业务代码；平台差异隔离在适配层。
 7. **可验证**：每个阶段必须有可重复的构建、测试、备份、恢复与下载校验。
+8. **前端先行**：W1–W4 完成设计系统、全部页面、交互与前端验收，并冻结 API 契约；W4 未签字不得开始 W5 后端建设与部署。
 
 ## 2. 系统上下文
 
@@ -61,31 +62,35 @@
 ### 3.2 分层
 
 ```text
-apps/web
-  src/app        路由、AppFrame、会话与主题 Provider、错误边界
-  src/pages      路由级页面（只做编排）
-  src/features   领域功能（study、review、dictionary、notes、ai、rooms、notifications）
-  src/components 业务组件
-packages/ui      设计系统原语与布局组件
-packages/engine  学习引擎、评级、队列、题型生成（纯函数）
-packages/dictionary 辞书内容索引与查询
-packages/local-db Dexie schema、仓储、outbox、同步引擎
-packages/shared  类型、Zod schema、常量、工具
+src/app        AppFrame、会话与主题 Provider、启动引导、错误边界
+src/router     路由表与路由守卫
+src/pages      路由级页面（只做编排）
+src/features   领域功能（study、review、dictionary、notes、ai、rooms、notifications）
+src/components 业务组件与设计系统原语
+src/domain     学习引擎、评级、队列、题型生成、词书查询（纯函数）
+src/data       Dexie schema、仓储接口、Mock 实现、outbox、同步引擎、远程适配
+src/ai         提示词、上下文组装、输出过滤、AI 调用封装
+src/platform   Web / Android 能力适配（通知、TTS、分享、文件）
+src/contracts  API 契约类型、错误码、DTO 映射
+src/styles     设计 Token、全局样式、主题
+src/motion     动效 Token 与预设
+src/lib        通用工具、常量、诊断
 ```
 
 规则：
 
-- 页面不得直接调用 `supabase-js`；统一通过 `packages/local-db` 的仓储与服务适配层。
-- 学习算法只存在于 `packages/engine`，UI 不得复制评分或间隔逻辑。
-- 设计 Token 只存在于 `packages/ui`，业务组件不得写私有色值。
-- 平台差异通过 `platform/` 适配层隔离（Web / Android）。
+- 页面不得直接调用 `supabase-js`；统一通过 `src/data` 的仓储与服务适配层。
+- 学习算法只存在于 `src/domain`，UI 不得复制评分或间隔逻辑。
+- 设计 Token 只存在于 `src/styles` 与 `src/motion`，业务组件不得写私有色值。
+- 平台差异通过 `src/platform` 适配层隔离（Web / Android）。
+- W2/W3 只使用 `src/data/mock`，不得发起真实 Supabase 请求；W6 起替换为远程仓储。
 
 ### 3.3 数据流
 
 ```text
 UI 事件
   → feature action
-  → local-db 事务（业务表 + outbox）
+  → src/data 事务（业务表 + outbox）
   → UI 通过 liveQuery 立即更新
   → sync engine 异步推送
   → Supabase RPC / REST
@@ -118,6 +123,13 @@ UI 事件
 
 - 路由级 Error Boundary；错误上报仅包含错误码、路由、版本，不含密钥与完整用户内容。
 - `/status` 展示连接、配置、数据集与构建版本，供开发与运维使用。
+
+### 3.8 API 契约与 Mock 边界
+
+- W2/W3 的页面与交互只依赖 `src/data` 仓储接口和 `src/contracts` 类型，不感知 Supabase。
+- W4 冻结 `docs/api/openapi.yaml`、错误信封、分页、幂等键、认证头、同步协议与 `src/contracts`。
+- W5 后端只按冻结契约实现；契约变更必须新增版本并登记，不得静默改动。
+- W6 用远程仓储替换 Mock 仓储，页面与领域层代码不应因切换后端而重写。
 
 ## 4. 后端架构
 
@@ -202,7 +214,7 @@ UI 事件
 | 房间 | `rooms`、`room_members`、`room_messages`、`room_topics`、`room_memory`、`room_context_snapshots`、`room_ai_configs`、`room_ai_runs`、`room_ai_secrets` | 共学与房间 AI |
 | 通知 | `notification_preferences`、`push_subscriptions`、`push_outbox`、`push_deliveries`、`notifications` | 偏好、订阅、投递、站内通知 |
 
-表名为逻辑设计，最终以 W2 迁移评审为准。不得直接复制旧迁移 SQL。
+表名为逻辑设计，最终以 W5 迁移评审为准。不得直接复制旧迁移 SQL。
 
 ### 5.2 同步信封
 
@@ -249,8 +261,8 @@ server_seq bigint
 ### 5.5 删除与保留
 
 - 注销账号触发服务端级联清理；清理任务需可审计。
-- 房间消息、AI 运行记录的保留期在 W2/W6 冻结。
-- 本地退出登录是否清空本地数据在 W5 冻结；默认不得在未提示的情况下丢失游客数据。
+- 房间消息、AI 运行记录的保留期在 W5/W6 冻结。
+- 本地退出登录是否清空本地数据在 W6 冻结；默认不得在未提示的情况下丢失游客数据。
 
 ## 6. Local-first 与同步架构
 
@@ -434,7 +446,7 @@ PC 端优先 Chrome / Edge；Firefox、Safari 的支持范围在 W0 冻结。Web
 
 ### 10.1 Token 单一来源
 
-- `packages/ui` 提供 `tokens.css` 与 TypeScript Token 镜像。
+- `src/styles` 提供 `tokens.css`，`src/motion` 提供 TypeScript Token 镜像。
 - 页面与组件只允许引用语义 Token。
 - 禁止组件私有色值、魔法间距、私有阴影。
 - 深色主题通过 Token 覆盖，不复制组件样式。
@@ -568,24 +580,24 @@ AppFrame、Nav、Page、PageHeader、Card、Section、Grid、Button、IconButton
 | 编号 | 风险/依赖 | 影响 | 缓解 | 阶段 |
 | --- | --- | --- | --- | --- |
 | A1 | `/api` 代理承载未定 | AI 无法上线 | W0 选定方案并做最小验证 | W0/W6 |
-| A2 | 生产 Supabase 与开发环境未隔离 | 污染真实数据 | 新建 dev 项目；生产只读对比 | W0/W2 |
-| A3 | 语料版权与来源缺失 | 辞书无法交付 | 用户提供授权与数据集 | W0/W4 |
+| A2 | 生产 Supabase 与开发环境未隔离 | 污染真实数据 | 新建 dev 项目；生产只读对比 | W0/W5 |
+| A3 | 语料版权与来源缺失 | 辞书无法交付 | 用户提供授权与数据集 | W0/W2/W5 |
 | A4 | 学习算法参数未冻结 | 引擎行为不可验收 | W0 逐项签字，契约测试固化 | W0/W3 |
 | A5 | 设计源文件/断点/字体未确认 | UI 偏差 | W0 确认 Sketch 权威版本 | W0/W1 |
 | A6 | Android 签名/分发/FCM 未定 | 无法发布 | W7 前完成发布方案 | W7 |
 | A7 | 备份仓公开且真实推送未验证 | 源码暴露/备份失败 | 改私有并确认；首任务推送即验证；失败即停 | W0 |
 | A15 | 任务级保存被跳过或只做本地提交 | 沙盒重置丢失单任务成果 | 每任务九步保存卡；阶段门禁核对标签清单 | 全程 |
 | A8 | 旧代码污染 | 重建失真 | 新目录、新迁移、代码审查禁止复制旧实现 | 全程 |
-| A9 | 同步冲突复杂 | 数据丢失 | 冲突矩阵测试、服务端权威、演练 | W5 |
+| A9 | 同步冲突复杂 | 数据丢失 | 冲突矩阵测试、服务端权威、演练 | W6 |
 | A10 | AI 成本与滥用 | 费用失控 | 配额、限流、告警、Provider 白名单 | W6 |
 | A11 | Web Push 浏览器差异 | 通知不可达 | W0 冻结矩阵；降级站内通知 | W7 |
 | A12 | Android 后台限制 | 通知不准时 | WorkManager 降级、厂商适配测试 | W7 |
-| A13 | 19MB 语料首载 | 体验差 | 分片、懒加载、版本缓存 | W4 |
+| A13 | 19MB 语料首载 | 体验差 | 分片、懒加载、版本缓存 | W2 |
 | A14 | 生产切换与旧数据策略未定 | 交付阻塞 | W8 前单独评审迁移/切换 | W8 |
 
 ## 14. W0 需要形成的 ADR
 
-1. ADR-001：Monorepo 与包管理器（建议 npm workspaces）。
+1. ADR-001：单包项目结构与包管理器（npm + 根目录 `package.json`，不采用 workspaces；已裁定）。
 2. ADR-002：前端栈与路由（React + Vite + TS）。
 3. ADR-003：设计 Token 单一来源与主题机制。
 4. ADR-004：本地数据库与同步信封。

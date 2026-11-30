@@ -1,13 +1,15 @@
 # TAPIN 项目结构、任务级持续备份、阶段归档与完整下载交付制度
 
-- 版本：v0.2（由“阶段结束后统一备份”升级为三级保存）
+- 版本：v0.3（单包结构、前端先行、三级保存）
 - 适用范围：W0–W8 全部阶段与阶段内全部任务
 - 关联：[03-ROADMAP.md](./03-ROADMAP.md)、[04-W0-EXECUTION.md](./04-W0-EXECUTION.md)
 - 核心目标：即使沙盒重置、会话中断或环境丢失，也能从最近一次“远端已验证”的任务保存点恢复
+- 结构裁定：单包项目，根目录 `package.json`；不使用 npm workspaces / Monorepo；根目录 `tsconfig.json`、`.prettierrc.json`
+- 顺序裁定：W4 前端验收与 API 契约冻结完成后，才允许 W5 后端建设与部署
 
 | 级别 | 触发 | 保存位置 | 标签 |
 | --- | --- | --- | --- |
-| 任务级 | 每个任务完成 | `W<n>/tasks/T<m>/project` | `backup-w<n>-t<m>-verified` |
+| 任务级 | 每个任务完成 | `W<n>/tasks/T<m>.<k>/project` | `backup-w<n>-t<m>.<k>-verified` |
 | 阶段级 | 阶段全部任务完成 | `W<n>/project` | `backup-w<n>-verified` |
 | 用户本地 | 阶段交付 | 用户 Windows 本地 | — |
 
@@ -34,6 +36,7 @@ TAPIN/
 ├── vite.config.ts
 ├── tsconfig.json
 ├── eslint.config.js
+├── .prettierrc.json
 ├── public/
 │   ├── manifest.webmanifest
 │   └── icons/                      # W1
@@ -42,33 +45,37 @@ TAPIN/
 │   ├── App.tsx
 │   ├── router/                     # 路由表与守卫
 │   ├── app/                        # providers、启动引导、错误边界
+│   ├── pages/                      # 路由级页面（W2）
 │   ├── features/
-│   │   ├── auth/                   # W2
-│   │   ├── home/                   # W2
-│   │   ├── plan/                   # W3
-│   │   ├── study/                  # W3
-│   │   ├── stats/                  # W3
-│   │   ├── dictionary/             # W4
-│   │   ├── notes/                  # W4
-│   │   ├── custom-words/           # W4
-│   │   ├── ai-chat/                # W6
-│   │   ├── rooms/                  # W6
-│   │   ├── notifications/          # W7
-│   │   └── settings/               # W2
-│   ├── domain/                     # 纯领域模型与规则（无 React、无 IO）
+│   │   ├── auth/                   # W2/W3
+│   │   ├── home/                   # W2/W3
+│   │   ├── plan/                   # W2/W3
+│   │   ├── study/                  # W2/W3
+│   │   ├── review/                 # W2/W3
+│   │   ├── stats/                  # W2/W3
+│   │   ├── dictionary/             # W2/W3
+│   │   ├── notes/                  # W2/W3
+│   │   ├── custom-words/           # W2/W3
+│   │   ├── ai-chat/                # W2/W3 Mock；W6 实接
+│   │   ├── rooms/                  # W2/W3 Mock；W6 实接
+│   │   ├── notifications/          # W2/W7
+│   │   └── settings/               # W2/W7
+│   ├── domain/                     # 纯领域模型与规则（无 React、无 IO；W3）
 │   ├── data/
-│   │   ├── db/                     # Dexie schema（W3/W5）
-│   │   ├── repositories/           # 本地仓储
-│   │   ├── sync/                   # outbox、拉取、冲突
-│   │   └── remote/                 # supabase 客户端
+│   │   ├── mock/                   # Mock 仓储（W2/W3）
+│   │   ├── db/                     # Dexie schema（W6）
+│   │   ├── repositories/           # 仓储接口 + 本地/远程实现（W2 接口，W6 远程）
+│   │   ├── sync/                   # outbox、拉取、冲突（W6）
+│   │   └── remote/                 # supabase 客户端（W6）
+│   ├── contracts/                  # API 契约类型（W2 草案，W4 冻结）
 │   ├── ai/                         # 提示词、安全过滤、调用封装（W6）
-│   ├── platform/                   # web / android 适配层
-│   ├── components/                 # 跨模块通用组件
+│   ├── platform/                   # web（W1）/ android（W7）适配层
+│   ├── components/                 # 设计系统与跨模块组件（W1 起）
 │   ├── styles/                     # tokens.css、global.css
 │   ├── motion/                     # tokens、presets
 │   ├── lib/                        # env、logger、时间、id
 │   └── test/                       # 测试工具与冒烟
-├── supabase/
+├── supabase/                       # W5 起建设
 │   ├── config.toml
 │   ├── migrations/
 │   └── functions/
@@ -76,9 +83,11 @@ TAPIN/
 │       ├── chat-ai-config/
 │       ├── room-ai-worker/
 │       └── push-tick/
-├── android/                        # W7 Capacitor 工程
+├── android/                        # W7 首次建立 Capacitor Android 工程
 ├── docs/
 │   ├── plan/                       # 01–05 + FREEZE.md
+│   ├── standards/                  # 结构、命名、提交、备份模板
+│   ├── api/                        # OpenAPI 契约与冻结记录（W4）
 │   ├── adr/
 │   ├── product/
 │   ├── design/
@@ -100,14 +109,14 @@ TAPIN/
 | --- | --- | --- |
 | 阶段目录（备份仓） | `W0`–`W8` | `W5/` |
 | 阶段快照内项目目录 | 固定 `project` | `W5/project/` |
-| 任务目录（备份仓） | `W<n>/tasks/T<m>` | `W5/tasks/T2/` |
-| 任务快照内项目目录 | 固定 `project` | `W5/tasks/T2/project/` |
-| 任务标签（备份仓） | `backup-w<n>-t<m>-verified` | `backup-w5-t2-verified` |
+| 任务目录（备份仓） | `W<n>/tasks/T<m>.<k>` | `W5/tasks/T5.2/` |
+| 任务快照内项目目录 | 固定 `project` | `W5/tasks/T5.2/project/` |
+| 任务标签（备份仓） | `backup-w<n>-t<m>.<k>-verified` | `backup-w5-t5.2-verified` |
 | 阶段标签（备份仓） | `backup-w<n>-verified` | `backup-w5-verified` |
 | 阶段标签（主仓） | `w<n>-baseline` | `w5-baseline` |
-| 阶段分支 | `w<n>/<scope>` | `w5/sync-engine` |
-| 任务提交（主仓） | `<type>(w<n>-t<m>): <summary>` | `feat(w5-t2): implement outbox` |
-| 任务备份提交 | `backup(w<n>-t<m>): full snapshot @ <sha7>` | `backup(w5-t2): full snapshot @ a1b2c3d` |
+| 阶段分支 | `w<n>/<scope>` | `w6/sync-engine` |
+| 任务提交（主仓） | `<type>(w<n>-t<m>.<k>): <summary>` | `feat(w6-t6.3): implement outbox` |
+| 任务备份提交 | `backup(w<n>-t<m>.<k>): full snapshot @ <sha7>` | `backup(w5-t5.2): full snapshot @ a1b2c3d` |
 | 阶段备份提交 | `backup(w<n>): full stage snapshot @ <sha7>` | `backup(w5): full stage snapshot @ a1b2c3d` |
 | 迁移文件 | `YYYYMMDDHHMMSS_slug.sql` | `20260301120000_init_domain.sql` |
 | Edge Function | kebab-case | `room-ai-worker` |
@@ -126,7 +135,7 @@ TAPIN/
 - `package-lock.json`（保证可复现安装）。
 - `supabase/migrations/**`、`supabase/functions/**`。
 - `.env.example`（仅键名）。
-- 任务报告（放在 `W<n>/tasks/T<m>/`，不放进 `project/`）。
+- 任务报告（放在 `W<n>/tasks/T<m>.<k>/`，不放进 `project/`）。
 - 阶段报告与测试报告（放在 `W<n>/` 根，不放进 `project/`）。
 
 ### 3.2 必须排除
@@ -157,6 +166,24 @@ sk- / xoxb-           # 第三方 API key
 ```
 
 允许例外：`docs/**` 中的说明性占位（必须为 `***` 形式），需在 `preflight.sh` 中按路径白名单显式声明。
+
+### 3.4 大文件与备份仓容量管理
+
+| 阈值 | 规则 |
+| --- | --- |
+| 单文件 > 50MB | 告警，必须在任务报告中列出并说明用途 |
+| 单文件 > 100MB | 禁止入库；GitHub 单文件硬限制，必须分片或压缩 |
+| 备份仓 > 2GB | 容量告警，评估压缩/分片/清理无关产物 |
+| 备份仓 > 5GB | 暂停新增快照，提交容量评审；未获用户同意不得继续 |
+| 单任务快照 > 500MB | 告警，检查是否误带缓存、构建产物或未压缩语料 |
+
+处理规则：
+
+1. 语料、音频、图片等大资源按 ≤20MB 分片并压缩后入库，附 `ASSETS.sha256` 与来源说明。
+2. `preflight.sh` 输出最大的 20 个文件及总容量；`snapshot.sh` 对超阈值文件直接告警。
+3. 不得用 Git LFS 指针、submodule、gitlink、符号链接或外部下载链接替代快照中的实际文件。
+4. 不得因为容量压力把完整快照改为差异备份；容量不足时由用户决定压缩、分片、扩容或调整保留策略。
+5. 任何被排除的大文件都必须在任务报告中登记“未纳入原因 + 恢复方式”，不得静默丢失。
 
 ---
 
@@ -190,12 +217,12 @@ TAPIN-SAVE/
 
 规则：
 
-1. **每个 `Wn/tasks/Tm/project` 必须是该任务完成时的完整项目**，不是增量、不是补丁、不是子模块。
+1. **每个 `Wn/tasks/T<m>.<k>/project` 必须是该任务完成时的完整项目**，不是增量、不是补丁、不是子模块。
 2. **每个 `Wn/project` 必须是该阶段结束时的完整项目**，不是任务快照的拼接或差异。
 3. 不使用 git submodule / gitlink / 符号链接指向外部目录。
-4. `Wn/tasks/Tm/` 一经 `backup-w<n>-t<m>-verified` 标签固化，禁止修改、删除、重命名。
+4. `Wn/tasks/T<m>.<k>/` 一经 `backup-w<n>-t<m>.<k>-verified` 标签固化，禁止修改、删除、重命名。
 5. `Wn/` 一经 `backup-w<n>-verified` 标签固化，禁止修改、删除、重命名。
-6. 同一阶段若需返工：只在**未验证**状态下修订；已验证后发现问题，新增 `Wn-r2/`、`Wn/tasks/Tm-r2/` 及对应标签，并在报告中记录原因。
+6. 同一阶段若需返工：只在**未验证**状态下修订；已验证后发现问题，新增 `Wn-r2/`、`Wn/tasks/T<m>.<k>-r2/` 及对应标签，并在报告中记录原因。
 7. 备份仓不承载开发：除 `tools/backup/` 自动化写入外，人工改动必须在报告中登记。
 8. 任务级快照必须可由 `MANIFEST.sha256` 单独恢复，不依赖阶段级目录或其他任务目录。
 
@@ -207,7 +234,7 @@ TAPIN-SAVE/
 | --- | --- |
 | 提交粒度 | 每任务一个快照提交；每阶段一个归档提交；提交信息含来源主仓 SHA |
 | 标签生成 | 先推送提交，按 SHA 独立克隆验证；通过后才打 `verified` 标签并推送 |
-| 任务标签 | `backup-w<n>-t<m>-verified`，每任务一个，不允许复用或改写 |
+| 任务标签 | `backup-w<n>-t<m>.<k>-verified`，每任务一个，不允许复用或改写 |
 | 阶段标签 | `backup-w<n>-verified`，每阶段一个 |
 | 不可变性 | 任一 `verified` 标签创建后禁止移动、覆盖、删除 |
 | 禁止操作 | `git push --force`、`--force-with-lease`、`git tag -d`（对 verified）、`git rebase` 已推送历史 |
@@ -246,12 +273,12 @@ TAPIN-SAVE/
 | --- | --- | --- |
 | 1 | 任务测试通过；`git status` 无遗漏；密钥扫描 0 命中 | 停止，修复后重跑 |
 | 2 | 独立提交，信息含 `w<n>-t<m>`；推送 `origin` 开发分支 | 停止；不进入快照 |
-| 3 | `preflight.sh --stage W<n> --task T<m>`：分支/远端/标签/密钥检查 | 修正后重跑 |
-| 4 | `snapshot.sh` 导出 `W<n>/tasks/T<m>/project`，生成 `FILELIST` / `MANIFEST` / `SNAPSHOT.json` | 中止，清理未提交目录 |
+| 3 | `preflight.sh --stage W<n> --task T<m>.<k>`：分支/远端/标签/密钥检查 | 修正后重跑 |
+| 4 | `snapshot.sh` 导出 `W<n>/tasks/T<m>.<k>/project`，生成 `FILELIST` / `MANIFEST` / `SNAPSHOT.json` | 中止，清理未提交目录 |
 | 5 | 备份仓提交并 `git push backup HEAD:main` | 中止；禁止强推；检查权限 |
 | 6 | 按提交 SHA 在全新临时目录克隆 | 中止；检查仓库可达性 |
 | 7 | `sha256sum -c` + 文件清单 diff + `npm ci && npm run verify` | 中止；定位差异；不打标签 |
-| 8 | 验证通过后打 `backup-w<n>-t<m>-verified` 并推送 | 中止；保留无标签提交供排查 |
+| 8 | 验证通过后打 `backup-w<n>-t<m>.<k>-verified` 并推送 | 中止；保留无标签提交供排查 |
 | 9 | 写 `TASK-REPORT.md` 与 `TASK-INDEX.md`，记录 SHA/标签/文件数/哈希/测试 | 未记录视为未完成 |
 
 **任务门禁**：第 9 步未完成，不得开始下一个任务；保存失败时整个阶段暂停。
@@ -272,6 +299,19 @@ TAPIN-SAVE/
 | 10 | 独立解压 ZIP、复核清单与哈希、构建；提供下载；用户确认 | 不关闭阶段，不进入 W(n+1) |
 
 **阶段门禁**：第 10 步未获用户确认，W(n+1) 不得开始；任务级保存不得跳过。
+
+### 6.3 四维验证记录
+
+每个任务与阶段的 `BACKUP-VERIFY.md` 必须分四节记录，缺一不得标记 `verified`：
+
+| 维度 | 命令/证据 | 记录字段 |
+| --- | --- | --- |
+| 1. 文件清单与 SHA-256 | `sha256sum -c MANIFEST.sha256`、`diff FILELIST` | 文件数、失败文件、缺失/多余数 |
+| 2. Git 提交、标签与远端历史 | `git ls-remote`、`git cat-file -t`、`git merge-base` | 提交 SHA、标签 SHA、远端 ref、祖先关系 |
+| 3. 独立克隆恢复 | `git clone --branch <tag>` 到全新目录 | 克隆路径、标签、恢复文件数 |
+| 4. 构建、类型检查与测试 | `npm ci && npm run verify` | 命令、退出码、测试通过数、构建产物 |
+
+任何一项失败：不得创建 `verified` 标签；已存在的失败记录保留，修复后重新生成快照，不复用失败产物。
 
 ---
 
@@ -384,7 +424,7 @@ releases/W0/
 └── W0-TASK-INDEX.md           # 本阶段任务保存点索引
 ```
 
-任务级快照不额外打包 ZIP，但必须保留在备份仓 `W0/tasks/T0.x/` 中，保证任一任务可独立恢复；阶段下载包以阶段归档为准。
+任务级快照不额外打包 ZIP，但必须保留在备份仓 `W0/tasks/T0.<k>/` 中，保证任一任务可独立恢复；阶段下载包以阶段归档为准。
 
 ZIP 规则：
 - 顶层唯一目录 `TAPIN-W0/`，解压即项目根，不含 `project/` 中间层。
@@ -451,7 +491,7 @@ Bundle 规则：
 | SHA-256 校验失败 | 停止；重新生成快照；旧快照保留不删 |
 | 发现真实密钥/敏感数据 | 停止；移除并轮换；报告中登记，不得静默删除 |
 | 快照无法独立恢复 | 停止；视为保存失败；不得进入下一任务 |
-| 任务快照生成中断 | 删除未提交的 `Wn/tasks/Tm/`，重跑；不得部分提交 |
+| 任务快照生成中断 | 删除未提交的 `Wn/tasks/T<m>.<k>/`，重跑；不得部分提交 |
 | 阶段归档生成中断 | 删除未提交的 `Wn/project/` 与阶段清单，重跑 |
 | 推送被拒（non-fast-forward） | 停止；比对远端历史；禁止强推；必要时新建 `Wn-r2` |
 | 构建失败 | 阶段不通过；修复后重新生成快照，不复用失败产物 |
@@ -479,16 +519,23 @@ Bundle 规则：
 
 ---
 
-## 13. 文档交叉检查与冲突登记
+## 13. 文档交叉检查与冲突关闭
 
-本次修订对五份文档做了交叉检查。以下冲突**未被擅自裁决**，保留原描述，待用户确认后统一：
+### 13.1 v0.3 已裁定并关闭
 
-| 编号 | 冲突内容 | 涉及文档 | 影响 |
+| 编号 | 原冲突 | 裁定 | 已同步文档 |
 | --- | --- | --- | --- |
-| C1 | 目录结构：03 采用 npm workspaces Monorepo（`apps/web` + `packages/*`），04/05 采用单包 `src/` 结构 | 03 vs 04/05 | W0-T0.2、T0.5、T0.6 的文件路径与验收清单需按最终结构重写 |
-| C2 | 响应式验收宽度：03 要求 390px，04 要求 320/768/1440 | 03 vs 04 | 验收标准不一致 |
-| C3 | W0 配置文件命名：03 为 `tsconfig.base.json` / `prettier.config.cjs`，04 为 `tsconfig.json` / `.prettierrc.json` | 03 vs 04 | 交付物清单不一致 |
+| C1 | Monorepo（`apps/web` + `packages/*`）vs 单包 `src/` | **单包**：根目录 `package.json` 管理 React + Vite + TS，不使用 npm workspaces | 02、03、04、05 |
+| C2 | 390px vs 320/768/1440 | **统一四档**：320 / 390 / 768 / 1440 | 03、04、05 |
+| C3 | `tsconfig.base.json` / `prettier.config.cjs` vs 根配置 | **统一根目录** `tsconfig.json`、`.prettierrc.json`，删除冲突要求 | 03、04、05 |
 
-处置原则：C1 为架构结构选择，属用户确认事项；在裁决前不启动 W0 编码。C2/C3 随 C1 一并统一，不单独改动产品需求。
+### 13.2 当前检查结果
 
-已在本版对齐、不再冲突的项：备份脚本路径统一为 `tools/backup/`；阶段交付包统一为 `TAPIN-W0-full.zip`；验证报告统一为 `W0-BACKUP-VERIFY.md`；标签体系统一为任务级 + 阶段级 `verified`，不再使用 `candidate`。
+- 五份文档已统一为单包结构与四档断点。
+- 前端先行顺序已写入 01 页面阶段列、02 原则 8、03 全阶段、04 W0 门禁、05 结构注释。
+- 未发现新的目录、配置、验收标准或阶段依赖冲突。
+- 若后续发现冲突，登记在此表并报告用户，不擅自修改已确认产品需求。
+
+### 13.3 已对齐项
+
+备份脚本统一为 `tools/backup/`；阶段交付包统一为 `TAPIN-W<n>-full.zip`；验证报告统一为 `W<n>-BACKUP-VERIFY.md`；标签体系统一为任务级 + 阶段级 `verified`，不使用 `candidate`；W2/W3 仅 Mock，W5 后端依据 W4 契约，W6 才联调。

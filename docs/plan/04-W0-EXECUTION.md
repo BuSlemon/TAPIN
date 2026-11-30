@@ -1,7 +1,7 @@
 # TAPIN W0 详细实施方案
 
-> 阶段：W0 — 全新项目初始化与需求冻结
-> 状态：规划稿 v0.2（含任务级持续备份，未执行）
+> 阶段：W0 — 统一规范模板、工程基线、备份体系
+> 状态：规划稿 v0.3（单包结构、前端先行、任务级持续备份，未执行）
 > 上游文档：[01-PRD.md](./01-PRD.md)、[02-ARCHITECTURE.md](./02-ARCHITECTURE.md)、[03-ROADMAP.md](./03-ROADMAP.md)
 
 ---
@@ -20,12 +20,13 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 
 ## 1. 目标
 
-1. 建立全新 Git 基线：干净的提交链、明确的 `.gitignore`、无历史实现残留。
-2. 建立前端工程骨架：React 18 + Vite + TypeScript 可 `dev` / `build` / `lint` / `test`。
-3. 建立后端占位：Supabase 本地配置模板（不含真实密钥）、迁移目录空壳、Edge Functions 目录空壳。
-4. 冻结需求与设计基线：PRD、架构、路线图、Token、页面清单纳入版本控制并打基线标签。
-5. 建立备份与交付工具链：`tools/backup/` 四个脚本可执行、可自检。
-6. 完成 T0.1–T0.7 每个任务的“远端已验证保存”，并在阶段末完成一次完整归档与恢复演练。
+1. 先建立统一规范模板：单包目录、根配置、命名与提交规范，再搭建任何工程骨架。
+2. 建立全新 Git 基线：干净的提交链、明确的 `.gitignore`、无历史实现残留。
+3. 建立前端工程骨架：React 18 + Vite + TypeScript 可 `dev` / `build` / `lint` / `test`。
+4. 建立后端占位：Supabase 本地配置模板（不含真实密钥）、迁移目录空壳、Edge Functions 目录空壳、契约目录占位。
+5. 冻结需求与设计基线：PRD、架构、路线图、Token、页面清单纳入版本控制并打基线标签。
+6. 建立备份与交付工具链：`tools/backup/` 四个脚本可执行、可自检。
+7. 完成 T0.1–T0.7 每个任务的“远端已验证保存”，并在阶段末完成一次完整归档与恢复演练。
 
 **退出定义**：W0 验收清单（§12）全部通过，且用户已在 Windows 本地保存 W0 交付包并明确确认。
 
@@ -66,7 +67,7 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 | P1 | 备份仓库可见性 | `TAPIN-SAVE` 为 **public** | 用户决定是否改为 private；阶段快照含全量源码 |
 | P2 | 备份推送权限 | API 显示 `admin=true`，但**未实际 push 验证** | 用户授权后由 W0 首次推送验证，或以只读方式确认 |
 | P3 | 主仓库推送目标 | 当前分支 `trae/agent-OsnrdV`，`main` 仍为 `070541f` | 确认 W0 基线提交落在 `main` 并推送 `origin` |
-| P4 | 新 Supabase 项目 | 尚未创建；旧 `cafe` 项目含真实用户数据，禁止复用 | W2 前创建 dev / prod 两个项目；W0 只需目录占位 |
+| P4 | 新 Supabase 项目 | 尚未创建；旧 `cafe` 项目含真实用户数据，禁止复用 | W5 前创建 dev / staging 项目；W0 只需目录占位 |
 | P5 | 产品待确认项 Q1–Q10 | 见 PRD §11 | W0 冻结前逐项确认或明确标注"按候选基线执行" |
 | P6 | 视觉 Token 终审 | v5 已提取，来源为旧实现 | 用户确认作为 W1 唯一基线 |
 
@@ -80,34 +81,37 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 
 ## 4. 任务分解
 
-### T0.1 仓库基线（0.5 天）
+### T0.1 统一规范模板与仓库基线（0.5 天）
 
 - 从 `main`（`070541f`）建立 W0 工作分支 `w0/baseline`。
 - 确认工作区无旧实现文件；`docs/plan/` 为唯一新增规划内容。
+- 建立单包根配置：`package.json`（`private: true`，无 `workspaces`）、`tsconfig.json`、`.prettierrc.json`、`eslint.config.js`。
+- 建立规范模板：`docs/standards/structure.md`（单包目录）、`naming.md`（文件/组件/路由命名）、`commits.md`（Conventional Commits + 任务号）、`backup.md`（三级保存摘要）。
 - 写入 `.gitattributes`（`* text=auto eol=lf`，二进制白名单）。
 - 建立 `CHANGELOG.md`（Keep a Changelog 格式，首条 `[W0]`）。
-- 建立 `docs/adr/0001-fresh-baseline.md`，记录"不继承旧代码"的决策与理由。
+- 建立 `docs/adr/0001-fresh-baseline.md`，记录“不继承旧代码、采用单包结构”的决策与理由。
 
-**验收**：`git log --oneline` 中 W0 提交的父提交为 `070541f`，树中无旧业务代码。
+**验收**：`git log --oneline` 中 W0 提交的父提交为 `070541f`，树中无旧业务代码；根目录无 `apps/`、`packages/`、`tsconfig.base.json`、`prettier.config.cjs`、`workspaces` 字段。
 
 ### T0.2 前端工程骨架（1 天）
 
-- `package.json`：脚本 `dev` / `build` / `preview` / `lint` / `format:check` / `typecheck` / `test` / `verify`。
+- 在 T0.1 根配置基础上补齐 `package.json` 脚本：`dev` / `build` / `preview` / `lint` / `format:check` / `typecheck` / `test` / `verify`。
 - `vite.config.ts`：`@` 别名、PWA 插件占位、构建目标 `es2020`。
-- `tsconfig.json` + `tsconfig.node.json`：`strict: true`、`noUncheckedIndexedAccess`。
-- `index.html`、`src/main.tsx`、`src/App.tsx`、`src/router/`（仅 `/` 与 404）。
+- `tsconfig.json` + `tsconfig.node.json`：`strict: true`、`noUncheckedIndexedAccess`（根配置已在 T0.1 建立，此处只补 Vite 相关项）。
+- `index.html`、`src/main.tsx`、`src/App.tsx`、`src/router/index.tsx`（仅 `/` 与 404）。
 - `src/styles/tokens.css`、`src/styles/global.css`、`src/motion/tokens.ts`、`src/motion/presets.ts`。
 - `src/components/AppErrorBoundary.tsx`、`src/lib/env.ts`（读取并校验 `VITE_*`，缺失时给出可读错误）。
 - `public/manifest.webmanifest` 占位（名称、主题色、图标占位说明，不含生成图片）。
 
-**验收**：`npm run build` 成功；首页在 320px / 768px / 1440px 下无横向滚动；`npm run typecheck` 0 错误。
+**验收**：`npm run build` 成功；首页在 320px / 390px / 768px / 1440px 下无横向滚动；`npm run typecheck` 0 错误。
 
 ### T0.3 后端占位（0.5 天）
 
 - `supabase/config.toml`（本地 CLI 模板，`project_id = "tapin-local"`）。
 - `supabase/migrations/.gitkeep`、`supabase/functions/.gitkeep`。
+- `src/contracts/.gitkeep`、`docs/api/CONVENTIONS.md`（错误信封、分页、幂等、版本号草案；W4 冻结）。
 - `docs/backend/conventions.md`：迁移命名 `YYYYMMDDHHMMSS_slug.sql`、禁止在迁移中写密钥、RLS 默认拒绝。
-- 不创建任何远程资源。
+- 不创建任何远程资源，不部署函数。
 
 **验收**：目录结构存在；`supabase/` 下无密钥；文档说明可执行。
 
@@ -127,9 +131,22 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 | 脚本 | 职责 |
 | --- | --- |
 | `preflight.sh` | 校验工作区干净、当前分支、远端存在、`backup` 未被改写、无密钥文件被跟踪 |
-| `snapshot.sh` | `git archive` 导出指定提交到 `TAPIN-SAVE/W<n>/project`，生成 `FILELIST.txt` 与 `MANIFEST.sha256` |
-| `verify.sh` | 在临时目录独立克隆标签，逐文件比对哈希与清单，输出 `BACKUP-VERIFY.md` |
+| `snapshot.sh` | `git archive` 导出指定提交到 `TAPIN-SAVE/W<n>/tasks/T<m>/project`（阶段归档时导出到 `W<n>/project`），生成 `FILELIST.txt` 与 `MANIFEST.sha256` |
+| `verify.sh` | 在临时目录独立克隆标签，完成四维验证：文件哈希、Git 历史、独立恢复、构建测试，输出 `BACKUP-VERIFY.md` |
 | `package.sh` | 生成 ZIP、`git bundle --all`、`SHA256SUMS`、阶段报告模板填充 |
+
+四维验证必须分别记录，缺一不可：
+
+1. 文件清单与 SHA-256 完整性。
+2. Git 提交、标签和远端历史验证。
+3. 独立克隆后的项目恢复验证。
+4. 构建、类型检查和测试验证。
+
+大文件与容量约束：
+- 单文件超过 50MB 告警，超过 100MB 禁止入库；`snapshot.sh` 必须检测并列出。
+- 语料/音频按 ≤20MB 分片、压缩后入库；不得用 submodule、LFS 指针或外部链接替代快照内容。
+- 备份仓超过 2GB 告警、超过 5GB 停止新增快照并提交容量评审；**不得改为差异备份**。
+- 大型二进制若无法压缩，须先取得用户书面同意调整存储方案，再继续。
 
 约束：
 - 任一脚本检测到 `--force` 语义、远端非快进、标签已存在时**直接失败退出**。
@@ -229,6 +246,7 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 │   ├── router/index.tsx
 │   ├── components/AppErrorBoundary.tsx
 │   ├── lib/env.ts
+│   ├── contracts/.gitkeep
 │   ├── motion/tokens.ts
 │   ├── motion/presets.ts
 │   ├── styles/tokens.css
@@ -241,6 +259,8 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 ├── docs/
 │   ├── plan/01-PRD.md … 05-STRUCTURE-BACKUP-DELIVERY.md
 │   ├── plan/FREEZE.md
+│   ├── standards/{structure,naming,commits,backup}.md
+│   ├── api/CONVENTIONS.md
 │   ├── adr/0001-fresh-baseline.md
 │   ├── backend/conventions.md
 │   ├── design/tokens-reference.md
@@ -330,7 +350,7 @@ W0 只建立**可复现的工程基线**与**可验证的备份体系**，不实
 | 结构 | 目录与文件清单核对 | 与 §6 一致 |
 | 安全 | 密钥模式扫描 | 0 命中 |
 | 备份 | 快照 → 克隆 → 哈希 → 构建 | 全部一致 |
-| 响应式 | 320 / 768 / 1440 | 无横向滚动、无遮挡 |
+| 响应式 | 320 / 390 / 768 / 1440 | 无横向滚动、无遮挡 |
 
 W0 不进行业务功能测试；任何"学习/词典/AI/通知可用"的结论均不得出现在 W0 报告中。
 
@@ -338,6 +358,9 @@ W0 不进行业务功能测试；任何"学习/词典/AI/通知可用"的结论�
 
 ## 12. 验收清单
 
+- [ ] 根目录仅 `package.json`、`tsconfig.json`、`.prettierrc.json`；无 `workspaces`、`apps/`、`packages/`、`tsconfig.base.json`、`prettier.config.cjs`
+- [ ] 未创建远程 Supabase 资源、未部署任何 Edge Function
+- [ ] T0.1–T0.7 每个任务的 `TASK-REPORT.md` 均记录四维验证结果
 - [ ] `main` 基线提交父节点为 `070541f`，树中无旧业务代码
 - [ ] T0.1–T0.7 每个任务均存在 `W0/tasks/T0.x/project`、`MANIFEST.sha256`、`TASK-REPORT.md`
 - [ ] T0.1–T0.7 对应标签 `backup-w0-t0.x-verified` 均存在，且独立克隆校验通过
