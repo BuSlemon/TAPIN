@@ -1,7 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Page } from '../components/AppShell';
-import { Progress, Stat } from '../components/ui';
+import {
+  Badge,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Grid,
+  Icon,
+  Inline,
+  List,
+  ListRow,
+  Meter,
+  Notice,
+  Page,
+  Section,
+  Stack,
+  StatTile,
+} from '../ui';
 import { useAuth } from '../lib/auth';
 import { loadDictionary } from '../lib/dict';
 import { supabase } from '../lib/supabase';
@@ -74,179 +89,215 @@ export function HomePage() {
   const name = profile?.display_name ?? '学习者';
   const todayDone = today.newLearned + today.reviewed;
   const goal = plan ? plan.daily_new + plan.daily_review : 40;
+  const accuracy = today.correct + today.wrong > 0 ? percent(today.correct, today.correct + today.wrong) : null;
   const dateText = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }).format(new Date());
 
   return (
-    <Page>
-      <section className="hero home-hero">
-        <div className="row">
-          <div>
-            <div className="hero-kicker">{dateText}</div>
-            <h1>
-              {greeting()}，{name}
+    <Page className="tp-home">
+      <Stack gap="lg">
+        <section className="tp-hero">
+          <div className="tp-hero__main">
+            <div className="tp-hero__kicker">{dateText}</div>
+            <h1 className="tp-hero__title">
+              {greeting()}，<b>{name}</b>
             </h1>
-            <p className="hero-sub">今天已学习 {todayDone} 个词，连续 {today.streak} 天。</p>
-          </div>
-          <div className="spacer" />
-          <Link className="btn btn-dark" to="/study">
-            开始学习
-          </Link>
-        </div>
-        <div className="hero-progress">
-          <Progress label="今日目标" value={todayDone} max={goal} />
-        </div>
-      </section>
-
-      {error ? <div className="notice notice-error">{error}</div> : null}
-
-      <section className="activity-grid">
-        <Stat label="待复习" value={loading ? '…' : due} hint="按记忆曲线到期" accent="violet" />
-        <Stat label="今日新学" value={today.newLearned} hint={`计划 ${plan?.daily_new ?? 10} 词`} accent="cyan" />
-        <Stat label="连续天数" value={`${today.streak} 天`} hint="完成一次学习会话即记一天" accent="brand" />
-        <Stat label="累计掌握" value={learned} hint={`辞书共 ${totalWords} 词`} accent="mint" />
-      </section>
-
-      <div className="home-columns">
-        <section className="card">
-          <div className="row">
-            <h2 className="card-title">今日学习</h2>
-            <span className="spacer" />
-            <span className="badge badge-brand">{plan ? `${plan.daily_new} 新 / ${plan.daily_review} 复习` : '计划加载中'}</span>
-          </div>
-          <div className="quick-actions">
-            <Link className="quick-action quick-new" to="/study?mode=new">
-              <div className="quick-icon">新</div>
-              <div>
-                <strong>学习新词</strong>
-                <span className="small muted">剩余 {newAvailable} 个新词额度</span>
-              </div>
-            </Link>
-            <Link className="quick-action quick-review" to="/study?mode=review">
-              <div className="quick-icon">复</div>
-              <div>
-                <strong>复习到期</strong>
-                <span className="small muted">{due} 个词等待巩固</span>
-              </div>
-            </Link>
-            <Link className="quick-action quick-mixed" to="/study?mode=mixed">
-              <div className="quick-icon">混</div>
-              <div>
-                <strong>混合学习</strong>
-                <span className="small muted">新词与复习交替进行</span>
-              </div>
-            </Link>
-          </div>
-          <div className="divider" />
-          <div className="row">
-            <h3 className="small muted">最近到期</h3>
-            <span className="spacer" />
-            <Link className="small link" to="/review">
-              查看全部
-            </Link>
-          </div>
-          {preview.length === 0 ? (
-            <div className="empty empty-compact">
-              <div className="card-title">暂无到期词条</div>
-              <div className="small">去学习一些新词，或者稍后再来复习。</div>
+            <p className="tp-hero__sub">
+              今天已学习 {todayDone} 个词，连续 {today.streak} 天。按自己的节奏，把每一天的词都留下来。
+            </p>
+            <div className="tp-hero__actions">
+              <ButtonLink to="/study" variant="ink" size="lg">
+                开始学习
+                <Icon name="arrow" size={16} />
+              </ButtonLink>
+              <ButtonLink to="/plan" variant="outline" size="lg">
+                查看计划
+              </ButtonLink>
             </div>
-          ) : (
-            <ul className="compact-list">
-              {preview.map((card) => (
-                <li key={card.item.id}>
-                  <Link to={`/word/${card.entry.id}`} className="list-row">
-                    <span className="term-cell">
-                      <span className="jp">{card.entry.term}</span>
-                      <span className="small muted">{card.entry.reading}</span>
-                    </span>
-                    <span className="spacer" />
-                    <span className="small muted">{card.entry.meanings.slice(0, 2).join('；')}</span>
-                    <span className={`badge ${card.mode === 'new' ? 'badge-brand' : 'badge-warn'}`}>
-                      {card.mode === 'new' ? '新' : '复习'}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+            <div style={{ maxWidth: 420, marginTop: 22 }}>
+              <Meter value={todayDone} max={goal} label="今日目标" hint={`${todayDone} / ${goal}`} tone="mint" />
+            </div>
+          </div>
+          <aside className="tp-hero__side">
+            <div className="tp-hero__side-label">连续学习</div>
+            <div>
+              <div className="tp-hero__streak">
+                {today.streak}
+                <span> 天</span>
+              </div>
+              <div className="tp-hero__side-foot">
+                <Icon name="flame" size={14} />
+                完成一次学习会话即记一天
+              </div>
+            </div>
+          </aside>
         </section>
 
-        <div className="stack">
-          <section className="card">
-            <div className="row">
-              <h2 className="card-title">快捷入口</h2>
-              <span className="spacer" />
-              <Link className="small link" to="/overview">
-                总览
-              </Link>
-            </div>
-            <div className="shortcut-grid">
-              <Link to="/dictionary" className="shortcut">
-                <span className="shortcut-dot dot-cyan" />
-                查辞书
-              </Link>
-              <Link to="/ai" className="shortcut">
-                <span className="shortcut-dot dot-lemon" />
-                AI 助手
-              </Link>
-              <Link to="/community" className="shortcut">
-                <span className="shortcut-dot dot-pink" />
-                学习社区
-              </Link>
-              <Link to="/notes" className="shortcut">
-                <span className="shortcut-dot dot-mint" />
-                写笔记
-              </Link>
-              <Link to="/plan" className="shortcut">
-                <span className="shortcut-dot dot-violet" />
-                学习计划
-              </Link>
-              <Link to="/stats" className="shortcut">
-                <span className="shortcut-dot dot-brand" />
-                学习统计
-              </Link>
-            </div>
-          </section>
+        {error ? <Notice tone="error" title="数据加载失败">{error}</Notice> : null}
 
-          <section className="card">
-            <div className="row">
-              <h2 className="card-title">最近笔记</h2>
-              <span className="spacer" />
-              <Link className="small link" to="/notes">
-                全部
-              </Link>
-            </div>
-            {notes.length === 0 ? (
-              <div className="empty empty-compact">
-                <div className="small">还没有笔记，记录第一个语法点吧。</div>
+        <Grid cols={4}>
+          <StatTile label="待复习" value={loading ? '…' : due} hint="按记忆曲线到期" tone="violet" />
+          <StatTile label="今日新学" value={today.newLearned} unit="词" hint={`计划 ${plan?.daily_new ?? 10} 词`} tone="cyan" />
+          <StatTile label="今日复习" value={today.reviewed} unit="词" hint={`计划 ${plan?.daily_review ?? 30} 词`} tone="brand" />
+          <StatTile label="累计掌握" value={learned} unit="词" hint={`辞书共 ${totalWords} 词`} tone="mint" />
+        </Grid>
+
+        <div className="tp-home-split">
+          <Section
+            title="今日学习"
+            meta={plan ? `每日 ${plan.daily_new} 新词 / ${plan.daily_review} 复习` : '计划加载中'}
+            action={<Badge tone="brand">{todayDone} / {goal}</Badge>}
+          >
+            <Stack gap="md">
+              <div className="tp-quick">
+                <Link className="tp-quick__item" to="/study?mode=new">
+                  <span className="tp-quick__icon">
+                    <Icon name="plus" size={18} />
+                  </span>
+                  <span className="tp-quick__title">学习新词</span>
+                  <span className="tp-quick__hint">剩余 {newAvailable} 个额度</span>
+                </Link>
+                <Link className="tp-quick__item" to="/study?mode=review">
+                  <span className="tp-quick__icon">
+                    <Icon name="refresh" size={18} />
+                  </span>
+                  <span className="tp-quick__title">复习到期</span>
+                  <span className="tp-quick__hint">{due} 个词待巩固</span>
+                </Link>
+                <Link className="tp-quick__item" to="/study?mode=mixed">
+                  <span className="tp-quick__icon">
+                    <Icon name="layers" size={18} />
+                  </span>
+                  <span className="tp-quick__title">混合学习</span>
+                  <span className="tp-quick__hint">新词与复习交替</span>
+                </Link>
+                <Link className="tp-quick__item" to="/review">
+                  <span className="tp-quick__icon">
+                    <Icon name="calendar" size={18} />
+                  </span>
+                  <span className="tp-quick__title">复习队列</span>
+                  <span className="tp-quick__hint">查看全部到期</span>
+                </Link>
               </div>
-            ) : (
-              <ul className="compact-list">
-                {notes.map((note) => (
-                  <li key={note.id}>
-                    <Link to="/notes" className="list-row">
-                      <div className="stack-sm" style={{ gap: 2 }}>
-                        <span>{note.title || '无标题笔记'}</span>
-                        <span className="tiny muted">{note.body_text.slice(0, 36) || '空白笔记'}</span>
-                      </div>
-                      <span className="spacer" />
-                      <span className="tiny muted">{relativeTime(note.updated_at)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
 
-          <section className="card card-flat">
-            <div className="small muted">今日学习时长</div>
-            <div className="stat-num">{formatDuration(today.studyMs)}</div>
-            <div className="small muted">
-              正确率{' '}
-              {today.correct + today.wrong > 0 ? `${percent(today.correct, today.correct + today.wrong)}%` : '—'}
-            </div>
-          </section>
+              <div>
+                <Inline justify="between" align="center">
+                  <span className="tp-caption">最近到期</span>
+                  <Link className="tp-link tp-small" to="/review">
+                    查看全部
+                  </Link>
+                </Inline>
+                {preview.length === 0 ? (
+                  <EmptyState
+                    title="暂无到期词条"
+                    hint="去学习一些新词，或者稍后再来复习。"
+                    icon="layers"
+                    action={
+                      <ButtonLink to="/study" variant="primary" size="sm">
+                        去学习
+                      </ButtonLink>
+                    }
+                  />
+                ) : (
+                  <div>
+                    {preview.map((card) => (
+                      <Link key={card.item.id} to={`/word/${card.entry.id}`} className="tp-word-chip">
+                        <span className="tp-word-chip__term">{card.entry.term}</span>
+                        <span className="tp-word-chip__reading">{card.entry.reading}</span>
+                        <span className="tp-word-chip__meaning">{card.entry.meanings.slice(0, 2).join('；')}</span>
+                        <Badge tone={card.mode === 'new' ? 'brand' : 'warning'}>{card.mode === 'new' ? '新' : '复习'}</Badge>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Stack>
+          </Section>
+
+          <Stack gap="md">
+            <Card className="tp-card--padded">
+              <div className="tp-today">
+                <div>
+                  <div className="tp-today__value">{formatDuration(today.studyMs)}</div>
+                  <div className="tp-today__label">今日时长</div>
+                </div>
+                <div>
+                  <div className="tp-today__value">{accuracy === null ? '—' : `${accuracy}%`}</div>
+                  <div className="tp-today__label">正确率</div>
+                </div>
+                <div>
+                  <div className="tp-today__value">{todayDone}</div>
+                  <div className="tp-today__label">完成词数</div>
+                </div>
+              </div>
+            </Card>
+
+            <Section
+              title="快捷入口"
+              action={
+                <Link className="tp-link tp-small" to="/overview">
+                  总览
+                </Link>
+              }
+            >
+              <List>
+                <ListRow
+                  to="/dictionary"
+                  title="查辞书"
+                  meta="N5–N4 核心词汇"
+                  lead={<Icon name="book" size={18} />}
+                  trail={<Icon name="arrow" size={14} />}
+                />
+                <ListRow
+                  to="/ai"
+                  title="AI 助手"
+                  meta="日语问答与陪练"
+                  lead={<Icon name="sparkles" size={18} />}
+                  trail={<Icon name="arrow" size={14} />}
+                />
+                <ListRow
+                  to="/community"
+                  title="学习社区"
+                  meta="加入学习房间"
+                  lead={<Icon name="users" size={18} />}
+                  trail={<Icon name="arrow" size={14} />}
+                />
+                <ListRow
+                  to="/notes"
+                  title="写笔记"
+                  meta="记录语法与例句"
+                  lead={<Icon name="note" size={18} />}
+                  trail={<Icon name="arrow" size={14} />}
+                />
+              </List>
+            </Section>
+
+            <Section
+              title="最近笔记"
+              action={
+                <Link className="tp-link tp-small" to="/notes">
+                  全部
+                </Link>
+              }
+            >
+              {notes.length === 0 ? (
+                <p className="tp-small tp-muted">还没有笔记，记录第一个语法点吧。</p>
+              ) : (
+                <List>
+                  {notes.map((note) => (
+                    <ListRow
+                      key={note.id}
+                      to="/notes"
+                      title={note.title || '无标题笔记'}
+                      meta={note.body_text.slice(0, 36) || '空白笔记'}
+                      trail={relativeTime(note.updated_at)}
+                    />
+                  ))}
+                </List>
+              )}
+            </Section>
+          </Stack>
         </div>
-      </div>
+      </Stack>
     </Page>
   );
 }

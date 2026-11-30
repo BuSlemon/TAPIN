@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { AppShell, Empty, Loading, Page } from './components/AppShell';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AppFrame, ButtonLink, EmptyState, LoadingScreen, Page } from './ui';
 import { useAuth } from './lib/auth';
 import { WelcomePage, AuthLinkPage, AuthRecoveryPage, AuthResetPage } from './pages/AuthPages';
 import { HomePage } from './pages/HomePage';
@@ -29,27 +29,28 @@ function ScrollToTop() {
 function RequireAuth({ children }: { children: ReactNode }) {
   const { session, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <Loading />;
+  if (loading) return <LoadingScreen />;
   if (!session) return <Navigate to="/welcome" replace state={{ from: location.pathname + location.search }} />;
   return children;
 }
 
 function RootRedirect() {
   const { session, loading } = useAuth();
-  if (loading) return <Loading />;
+  if (loading) return <LoadingScreen />;
   return <Navigate to={session ? '/home' : '/welcome'} replace />;
 }
 
 function NotFoundPage() {
   return (
-    <Page narrow>
-      <Empty
+    <Page width="narrow">
+      <EmptyState
+        icon="compass"
         title="页面不存在"
-        hint="地址可能已变更，或内容已被移除。"
+        hint="地址可能已变更，或内容已被移除。回到首页继续今天的学习。"
         action={
-          <Link className="btn btn-primary" to="/home">
+          <ButtonLink to="/home" variant="primary">
             回到首页
-          </Link>
+          </ButtonLink>
         }
       />
     </Page>
@@ -70,7 +71,7 @@ export default function App() {
         <Route
           element={
             <RequireAuth>
-              <AppShell />
+              <AppFrame />
             </RequireAuth>
           }
         >

@@ -2,33 +2,62 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { errorMessage } from '../lib/utils';
-import { BookIcon, ChatIcon, StudyIcon } from '../components/icons';
+import {
+  Button,
+  ButtonLink,
+  Field,
+  Icon,
+  Notice,
+  Segmented,
+  Spinner,
+  Stack,
+  TextInput,
+} from '../ui';
 
-function AuthFrame({ children, aside }: { children: React.ReactNode; aside?: boolean }) {
+function AuthFrame({ children, aside = true }: { children: React.ReactNode; aside?: boolean }) {
   return (
-    <div className="auth-shell">
-      {aside !== false ? (
-        <div className="auth-brand">
-          <div className="auth-logo">T</div>
-          <h1 className="auth-slogan">把日语学进日常</h1>
-          <p className="auth-desc">
-            TAPIN 把辞书、间隔复习、AI 对话和学习社区放进同一个入口。每天十分钟，积累看得见。
-          </p>
-          <ul className="auth-points">
-            <li>
-              <BookIcon /> 200 词 N5–N4 核心辞书，随查随学
-            </li>
-            <li>
-              <StudyIcon /> SM-2 间隔复习，按记忆曲线安排
-            </li>
-            <li>
-              <ChatIcon /> AI 助手与学习房间，陪伴式练习
-            </li>
-          </ul>
-          <div className="auth-note">数据经 Supabase 安全托管 · 支持访客体验</div>
+    <div className={`tp-auth${aside ? '' : ' tp-auth--single'}`}>
+      {aside ? (
+        <div className="tp-auth__brand">
+          <div className="tp-auth__logo">
+            <span className="tp-auth__logo-mark">T</span>
+            <span>TAPIN</span>
+          </div>
+          <div className="tp-auth__statement">
+            <div className="tp-auth__kicker">TAPIN STUDY LEDGER · 日语学习</div>
+            <h1 className="tp-auth__title">
+              把日语
+              <br />
+              学进<em>日常</em>
+            </h1>
+            <p className="tp-auth__sub">
+              TAPIN 把辞书、间隔复习、AI 对话和学习社区放进同一个入口。每天十分钟，积累看得见。
+            </p>
+          </div>
+          <div className="tp-auth__features">
+            <div className="tp-auth__feature">
+              <Icon name="book" size={16} />
+              <span>N5–N4 核心辞书，随查随学</span>
+              <span>200 词</span>
+            </div>
+            <div className="tp-auth__feature">
+              <Icon name="layers" size={16} />
+              <span>SM-2 间隔复习，按记忆曲线安排</span>
+              <span>自动排期</span>
+            </div>
+            <div className="tp-auth__feature">
+              <Icon name="sparkles" size={16} />
+              <span>AI 助手与学习房间，陪伴式练习</span>
+              <span>全天候</span>
+            </div>
+          </div>
+          <div className="tp-auth__meta">
+            <span>数据经 Supabase 安全托管</span>
+            <span>支持访客体验</span>
+          </div>
         </div>
       ) : null}
-      <div className="auth-panel">{children}</div>
+      <div className="tp-auth__panel">{children}</div>
     </div>
   );
 }
@@ -45,9 +74,11 @@ export function WelcomePage() {
 
   if (loading) {
     return (
-      <div className="center-screen">
-        <div className="spinner" aria-label="加载中" />
-      </div>
+      <AuthFrame aside={false}>
+        <div className="tp-auth__card" style={{ display: 'grid', placeItems: 'center', minHeight: 220 }}>
+          <Spinner label="正在确认登录状态" />
+        </div>
+      </AuthFrame>
     );
   }
   if (session) return <Navigate to="/home" replace />;
@@ -103,67 +134,66 @@ export function WelcomePage() {
 
   return (
     <AuthFrame>
-      <div className="auth-card">
-        <div className="auth-eyebrow">TAPIN · 日语学习</div>
-        <h2 className="auth-title">登录或创建账号</h2>
-        <p className="small muted">使用邮箱登录，或先以访客身份体验全部学习功能。</p>
-
-        <div className="segmented" role="tablist" aria-label="登录方式">
-          <button type="button" className={mode === 'password' ? 'on' : ''} onClick={() => setMode('password')}>
-            密码登录
-          </button>
-          <button type="button" className={mode === 'magic' ? 'on' : ''} onClick={() => setMode('magic')}>
-            邮件链接
-          </button>
-          <button type="button" className={mode === 'signup' ? 'on' : ''} onClick={() => setMode('signup')}>
-            注册
-          </button>
+      <div className="tp-auth__card">
+        <div className="tp-auth__head">
+          <h2>登录或创建账号</h2>
+          <p>使用邮箱登录，或先以访客身份体验全部学习功能。</p>
         </div>
-
-        <form className="stack-sm" onSubmit={submit}>
-          <label className="label">
-            邮箱
-            <input
-              className="input"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </label>
-          {mode !== 'magic' ? (
-            <label className="label">
-              密码
-              <input
-                className="input"
-                type="password"
-                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                placeholder="至少 6 个字符"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-            </label>
-          ) : null}
-          {error ? <div className="notice notice-error">{error}</div> : null}
-          {message ? <div className="notice notice-success">{message}</div> : null}
-          <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
-            {busy ? '处理中…' : mode === 'signup' ? '创建账号' : mode === 'magic' ? '发送登录链接' : '登录'}
-          </button>
-        </form>
-
-        <div className="auth-divider">
-          <span>或</span>
-        </div>
-
-        <button className="btn btn-block" type="button" onClick={guest} disabled={busy}>
-          以访客身份继续
-        </button>
-
-        <div className="auth-links">
-          <Link to="/auth/recovery">忘记密码？</Link>
-          <span className="muted">访客数据仅保存在当前会话账号下</span>
-        </div>
+        <Stack gap="md">
+          <Segmented
+            label="登录方式"
+            value={mode}
+            onChange={(value) => setMode(value as 'password' | 'magic' | 'signup')}
+            options={[
+              { value: 'password', label: '密码登录' },
+              { value: 'magic', label: '邮件链接' },
+              { value: 'signup', label: '注册' },
+            ]}
+          />
+          <form onSubmit={submit}>
+            <Stack gap="md">
+              <Field label="邮箱" htmlFor="auth-email">
+                <TextInput
+                  id="auth-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </Field>
+              {mode !== 'magic' ? (
+                <Field label="密码" htmlFor="auth-password" hint="至少 6 个字符">
+                  <TextInput
+                    id="auth-password"
+                    type="password"
+                    autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                    placeholder="至少 6 个字符"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                  />
+                </Field>
+              ) : null}
+              {error ? <Notice tone="error">{error}</Notice> : null}
+              {message ? <Notice tone="success">{message}</Notice> : null}
+              <Button type="submit" variant="primary" size="lg" block disabled={busy}>
+                {busy ? '处理中…' : mode === 'signup' ? '创建账号' : mode === 'magic' ? '发送登录链接' : '登录'}
+              </Button>
+            </Stack>
+          </form>
+          <div className="tp-auth__divider">或</div>
+          <Button type="button" variant="outline" block onClick={guest} disabled={busy}>
+            以访客身份继续
+          </Button>
+          <div className="tp-auth__foot">
+            <Stack gap="xs">
+              <span>
+                <Link to="/auth/recovery">忘记密码？</Link>
+              </span>
+              <span>访客数据仅保存在当前会话账号下。</span>
+            </Stack>
+          </div>
+        </Stack>
       </div>
     </AuthFrame>
   );
@@ -187,24 +217,30 @@ export function AuthLinkPage() {
 
   return (
     <AuthFrame aside={false}>
-      <div className="auth-card center-text">
-        <div className="auth-eyebrow">邮箱验证</div>
-        <h2 className="auth-title">{errorText ? '链接已失效' : session ? '验证成功' : '正在验证…'}</h2>
+      <div className="tp-auth__card" style={{ textAlign: 'center' }}>
+        <div className="tp-auth__head">
+          <h2>{errorText ? '链接已失效' : session ? '验证成功' : '正在验证…'}</h2>
+          <p>邮箱验证</p>
+        </div>
         {errorText ? (
-          <>
-            <div className="notice notice-error">{decodeURIComponent(errorText)}</div>
-            <Link className="btn btn-primary btn-block" to="/welcome">
+          <Stack gap="md">
+            <Notice tone="error">{decodeURIComponent(errorText)}</Notice>
+            <ButtonLink to="/welcome" variant="primary" block>
               返回登录
-            </Link>
-          </>
+            </ButtonLink>
+          </Stack>
         ) : (
-          <>
-            <div className="spinner" style={{ margin: '18px auto' }} aria-label="加载中" />
-            <p className="small muted">{session ? '即将进入首页…' : loading ? '正在确认登录状态…' : '如未自动跳转，请点击下方按钮。'}</p>
-            <Link className="btn btn-block" to={session ? '/home' : '/welcome'}>
+          <Stack gap="md">
+            <div>
+              <Spinner label="加载中" />
+            </div>
+            <p className="tp-small tp-muted">
+              {session ? '即将进入首页…' : loading ? '正在确认登录状态…' : '如未自动跳转，请点击下方按钮。'}
+            </p>
+            <ButtonLink to={session ? '/home' : '/welcome'} variant="outline" block>
               {session ? '进入首页' : '返回登录'}
-            </Link>
-          </>
+            </ButtonLink>
+          </Stack>
         )}
       </div>
     </AuthFrame>
@@ -235,29 +271,31 @@ export function AuthRecoveryPage() {
 
   return (
     <AuthFrame aside={false}>
-      <div className="auth-card">
-        <div className="auth-eyebrow">找回密码</div>
-        <h2 className="auth-title">重置密码</h2>
-        <p className="small muted">输入注册邮箱，我们会发送一条重置链接。</p>
-        <form className="stack-sm" onSubmit={submit}>
-          <label className="label">
-            邮箱
-            <input
-              className="input"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-            />
-          </label>
-          {error ? <div className="notice notice-error">{error}</div> : null}
-          {message ? <div className="notice notice-success">{message}</div> : null}
-          <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
-            {busy ? '发送中…' : '发送重置链接'}
-          </button>
+      <div className="tp-auth__card">
+        <div className="tp-auth__head">
+          <h2>重置密码</h2>
+          <p>输入注册邮箱，我们会发送一条重置链接。</p>
+        </div>
+        <form onSubmit={submit}>
+          <Stack gap="md">
+            <Field label="邮箱" htmlFor="recovery-email">
+              <TextInput
+                id="recovery-email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </Field>
+            {error ? <Notice tone="error">{error}</Notice> : null}
+            {message ? <Notice tone="success">{message}</Notice> : null}
+            <Button type="submit" variant="primary" block disabled={busy}>
+              {busy ? '发送中…' : '发送重置链接'}
+            </Button>
+          </Stack>
         </form>
-        <div className="auth-links">
+        <div className="tp-auth__foot">
           <Link to="/welcome">返回登录</Link>
         </div>
       </div>
@@ -299,45 +337,51 @@ export function AuthResetPage() {
 
   return (
     <AuthFrame aside={false}>
-      <div className="auth-card">
-        <div className="auth-eyebrow">安全设置</div>
-        <h2 className="auth-title">设置新密码</h2>
+      <div className="tp-auth__card">
+        <div className="tp-auth__head">
+          <h2>设置新密码</h2>
+          <p>安全设置</p>
+        </div>
         {loading ? (
-          <div className="spinner" style={{ margin: '18px auto' }} aria-label="加载中" />
+          <div style={{ display: 'grid', placeItems: 'center', minHeight: 120 }}>
+            <Spinner label="加载中" />
+          </div>
         ) : !session ? (
-          <>
-            <div className="notice notice-warning">重置链接无效或已过期，请重新发起找回密码。</div>
-            <Link className="btn btn-primary btn-block" to="/auth/recovery">
+          <Stack gap="md">
+            <Notice tone="warning">重置链接无效或已过期，请重新发起找回密码。</Notice>
+            <ButtonLink to="/auth/recovery" variant="primary" block>
               重新发送重置链接
-            </Link>
-          </>
+            </ButtonLink>
+          </Stack>
         ) : (
-          <form className="stack-sm" onSubmit={submit}>
-            <label className="label">
-              新密码
-              <input
-                className="input"
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-            </label>
-            <label className="label">
-              确认新密码
-              <input
-                className="input"
-                type="password"
-                autoComplete="new-password"
-                value={confirm}
-                onChange={(event) => setConfirm(event.target.value)}
-              />
-            </label>
-            {error ? <div className="notice notice-error">{error}</div> : null}
-            {message ? <div className="notice notice-success">{message}</div> : null}
-            <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
-              {busy ? '保存中…' : '保存新密码'}
-            </button>
+          <form onSubmit={submit}>
+            <Stack gap="md">
+              <Field label="新密码" htmlFor="reset-password" hint="至少 6 个字符">
+                <TextInput
+                  id="reset-password"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="至少 6 个字符"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+              </Field>
+              <Field label="确认新密码" htmlFor="reset-confirm">
+                <TextInput
+                  id="reset-confirm"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="再次输入新密码"
+                  value={confirm}
+                  onChange={(event) => setConfirm(event.target.value)}
+                />
+              </Field>
+              {error ? <Notice tone="error">{error}</Notice> : null}
+              {message ? <Notice tone="success">{message}</Notice> : null}
+              <Button type="submit" variant="primary" block disabled={busy}>
+                {busy ? '更新中…' : '更新密码'}
+              </Button>
+            </Stack>
           </form>
         )}
       </div>

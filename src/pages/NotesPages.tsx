@@ -1,7 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Page } from '../components/AppShell';
-import { Notice, PageTitle } from '../components/ui';
+import {
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Field,
+  Grid,
+  Inline,
+  Notice,
+  Page,
+  PageHeader,
+  Section,
+  Spinner,
+  Stack,
+  Switch,
+  TextArea,
+  TextInput,
+} from '../ui';
 import { loadDictionary, posLabel, type DictEntry } from '../lib/dict';
 import { supabase } from '../lib/supabase';
 import { ensureReviewItem } from '../lib/study';
@@ -110,9 +127,7 @@ export function NotesPage() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return notes;
-    return notes.filter((note) =>
-      `${note.title} ${note.body_text} ${note.tags.join(' ')}`.toLowerCase().includes(q),
-    );
+    return notes.filter((note) => `${note.title} ${note.body_text} ${note.tags.join(' ')}`.toLowerCase().includes(q));
   }, [notes, search]);
 
   function open(note: Note) {
@@ -193,156 +208,149 @@ export function NotesPage() {
 
   return (
     <Page>
-      <PageTitle
-        title="笔记"
-        sub="记录语法、例句和易错点，可与词条关联。"
-        action={
-          <button className="btn btn-primary btn-sm" type="button" onClick={() => setDraft(emptyDraft())}>
-            新建笔记
-          </button>
-        }
-      />
-      {error ? <Notice tone="error">{error}</Notice> : null}
-      {message ? <Notice tone="success">{message}</Notice> : null}
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="NOTES"
+          title="笔记"
+          description="记录语法、例句和易错点，可与词条关联。"
+          actions={
+            <Button variant="primary" size="sm" onClick={() => setDraft(emptyDraft())}>
+              新建笔记
+            </Button>
+          }
+        />
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {message ? <Notice tone="success">{message}</Notice> : null}
 
-      <div className="notes-layout">
-        <section className="card card-flush notes-list">
-          <div className="notes-search">
-            <input
-              className="input"
-              placeholder="搜索标题、正文或标签"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-          </div>
-          {loading ? (
-            <div className="empty">
-              <div className="spinner" />
+        <div className="tp-notes-layout">
+          <Card padded={false}>
+            <div style={{ padding: 14 }}>
+              <TextInput
+                aria-label="搜索笔记"
+                placeholder="搜索标题、正文或标签"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
             </div>
-          ) : filtered.length === 0 ? (
-            <div className="empty">
-              <div className="card-title">暂无笔记</div>
-              <div className="small">点击右上角新建，或从词条页写笔记。</div>
-            </div>
-          ) : (
-            <ul className="note-items">
-              {filtered.map((note) => (
-                <li key={note.id}>
+            {loading ? (
+              <div style={{ display: 'grid', placeItems: 'center', padding: 32 }}>
+                <Spinner label="加载笔记" />
+              </div>
+            ) : filtered.length === 0 ? (
+              <div style={{ padding: '8px 16px 18px' }}>
+                <p className="tp-small tp-muted">
+                  {search ? '没有匹配的笔记。' : '暂无笔记，点击右上角新建，或从词条页写笔记。'}
+                </p>
+              </div>
+            ) : (
+              <div className="tp-note-list" style={{ padding: '0 14px 14px' }}>
+                {filtered.map((note) => (
                   <button
+                    key={note.id}
                     type="button"
-                    className={`note-item${draft?.id === note.id ? ' active' : ''}`}
+                    className={`tp-note-card${draft?.id === note.id ? ' is-active' : ''}`}
                     onClick={() => open(note)}
                   >
-                    <div className="row">
-                      {note.pinned ? <span className="pin">置顶</span> : null}
-                      <span className="note-title">{note.title || '无标题笔记'}</span>
-                      <span className="spacer" />
-                      <span className="tiny muted">{relativeTime(note.updated_at)}</span>
+                    <div className="tp-note-card__title">
+                      {note.pinned ? '置顶 · ' : ''}
+                      {note.title || '无标题笔记'}
                     </div>
-                    <div className="note-preview">{note.body_text.slice(0, 60) || '空白笔记'}</div>
-                    <div className="row tiny muted">
-                      {note.entry_key ? <span className="badge">{note.entry_key}</span> : null}
+                    <div className="tp-note-card__excerpt">{note.body_text.slice(0, 60) || '空白笔记'}</div>
+                    <div className="tp-note-card__meta">
+                      <span>{relativeTime(note.updated_at)}</span>
                       {note.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="tag">
-                          #{tag}
-                        </span>
+                        <span key={tag}>#{tag}</span>
                       ))}
                     </div>
                   </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+                ))}
+              </div>
+            )}
+          </Card>
 
-        <section className="card notes-editor">
-          {draft ? (
-            <div className="stack-sm">
-              <div className="row">
-                <h2 className="card-title">{draft.id ? '编辑笔记' : '新建笔记'}</h2>
-                <span className="spacer" />
-                <button className="btn btn-ghost btn-sm" type="button" onClick={() => setDraft(null)}>
-                  关闭
-                </button>
-              </div>
-              <label className="label">
-                标题
-                <input
-                  className="input"
-                  maxLength={200}
-                  placeholder="例如：に 和 で 的区别"
-                  value={draft.title}
-                  onChange={(event) => setDraft({ ...draft, title: event.target.value })}
-                />
-              </label>
-              <label className="label">
-                正文
-                <textarea
-                  className="input textarea"
-                  rows={12}
-                  placeholder="写下你的理解、例句或易错点…"
-                  value={draft.body_text}
-                  onChange={(event) => setDraft({ ...draft, body_text: event.target.value })}
-                />
-              </label>
-              <div className="grid-2">
-                <label className="label">
-                  关联词条 ID（可选）
-                  <input
-                    className="input"
-                    placeholder="tapin-0001"
-                    value={draft.entry_key}
-                    onChange={(event) => setDraft({ ...draft, entry_key: event.target.value })}
+          <Card className="tp-note-editor">
+            {draft ? (
+              <Stack gap="md">
+                <div className="tp-note-editor__toolbar">
+                  <h2 className="tp-card-title">{draft.id ? '编辑笔记' : '新建笔记'}</h2>
+                  <Button variant="ghost" size="sm" onClick={() => setDraft(null)}>
+                    关闭
+                  </Button>
+                </div>
+                <Field label="标题" htmlFor="note-title">
+                  <TextInput
+                    id="note-title"
+                    maxLength={200}
+                    placeholder="例如：に 和 で 的区别"
+                    value={draft.title}
+                    onChange={(event) => setDraft({ ...draft, title: event.target.value })}
                   />
-                </label>
-                <label className="label">
-                  标签（逗号分隔）
-                  <input
-                    className="input"
-                    placeholder="语法, 助词"
-                    value={draft.tags}
-                    onChange={(event) => setDraft({ ...draft, tags: event.target.value })}
+                </Field>
+                <Field label="正文" htmlFor="note-body">
+                  <TextArea
+                    id="note-body"
+                    rows={12}
+                    placeholder="写下你的理解、例句或易错点…"
+                    value={draft.body_text}
+                    onChange={(event) => setDraft({ ...draft, body_text: event.target.value })}
                   />
-                </label>
-              </div>
-              <label className="check-row">
-                <input
-                  type="checkbox"
+                </Field>
+                <Grid cols={2}>
+                  <Field label="关联词条 ID" htmlFor="note-entry" hint="可选，例如 tapin-0001">
+                    <TextInput
+                      id="note-entry"
+                      placeholder="tapin-0001"
+                      value={draft.entry_key}
+                      onChange={(event) => setDraft({ ...draft, entry_key: event.target.value })}
+                    />
+                  </Field>
+                  <Field label="标签" htmlFor="note-tags" hint="用逗号分隔">
+                    <TextInput
+                      id="note-tags"
+                      placeholder="语法, 助词"
+                      value={draft.tags}
+                      onChange={(event) => setDraft({ ...draft, tags: event.target.value })}
+                    />
+                  </Field>
+                </Grid>
+                <Switch
                   checked={draft.pinned}
-                  onChange={(event) => setDraft({ ...draft, pinned: event.target.checked })}
+                  onChange={(checked) => setDraft({ ...draft, pinned: checked })}
+                  label="置顶这条笔记"
+                  description="置顶后会显示在笔记列表顶部"
                 />
-                置顶这条笔记
-              </label>
-              <div className="row">
-                <button className="btn btn-primary" type="button" onClick={() => void save()} disabled={busy}>
-                  {busy ? '保存中…' : '保存笔记'}
-                </button>
-                {draft.id ? (
-                  <button
-                    className="btn btn-danger btn-sm"
-                    type="button"
-                    onClick={() => {
-                      const note = notes.find((item) => item.id === draft.id);
-                      if (note) void remove(note);
-                    }}
-                  >
-                    删除
-                  </button>
-                ) : null}
-              </div>
-            </div>
-          ) : (
-            <div className="empty notes-empty">
-              <div className="empty-icon">记</div>
-              <div className="card-title">选择一条笔记开始编辑</div>
-              <div className="small muted">或者新建一条空白笔记。</div>
-              <button className="btn btn-sm" type="button" onClick={() => setDraft(emptyDraft())}>
-                新建笔记
-              </button>
-            </div>
-          )}
-        </section>
-      </div>
+                <Inline gap="sm">
+                  <Button variant="primary" onClick={() => void save()} disabled={busy}>
+                    {busy ? '保存中…' : '保存笔记'}
+                  </Button>
+                  {draft.id ? (
+                    <Button
+                      variant="danger"
+                      onClick={() => {
+                        const note = notes.find((item) => item.id === draft.id);
+                        if (note) void remove(note);
+                      }}
+                    >
+                      删除
+                    </Button>
+                  ) : null}
+                </Inline>
+              </Stack>
+            ) : (
+              <EmptyState
+                icon="note"
+                title="选择一条笔记开始编辑"
+                hint="或者新建一条空白笔记。"
+                action={
+                  <Button size="sm" onClick={() => setDraft(emptyDraft())}>
+                    新建笔记
+                  </Button>
+                }
+              />
+            )}
+          </Card>
+        </div>
+      </Stack>
     </Page>
   );
 }
@@ -456,114 +464,150 @@ export function CustomPage() {
 
   return (
     <Page>
-      <PageTitle
-        title="自定义词"
-        sub="把辞书之外的词收进自己的词库，支持标签与例句。"
-        action={
-          <button className="btn btn-primary btn-sm" type="button" onClick={startCreate}>
-            新增自定义词
-          </button>
-        }
-      />
-      {error ? <Notice tone="error">{error}</Notice> : null}
-      {message ? <Notice tone="success">{message}</Notice> : null}
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="CUSTOM WORDS"
+          title="自定义词"
+          description="把辞书之外的词收进自己的词库，支持标签与例句。"
+          actions={
+            <Button variant="primary" size="sm" onClick={startCreate}>
+              新增自定义词
+            </Button>
+          }
+        />
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {message ? <Notice tone="success">{message}</Notice> : null}
 
-      {showForm ? (
-        <form className="card stack" onSubmit={save}>
-          <div className="row">
-            <h2 className="card-title">{editing ? '编辑自定义词' : '新增自定义词'}</h2>
-            <span className="spacer" />
-            <button className="btn btn-ghost btn-sm" type="button" onClick={() => setShowForm(false)}>
-              取消
-            </button>
-          </div>
-          <div className="grid-2">
-            <label className="label">
-              词条 *
-              <input className="input" value={form.term} onChange={(event) => setForm({ ...form, term: event.target.value })} />
-            </label>
-            <label className="label">
-              读音
-              <input className="input" value={form.reading} onChange={(event) => setForm({ ...form, reading: event.target.value })} />
-            </label>
-          </div>
-          <label className="label">
-            释义
-            <input className="input" value={form.meaning} onChange={(event) => setForm({ ...form, meaning: event.target.value })} />
-          </label>
-          <div className="grid-2">
-            <label className="label">
-              词性
-              <input className="input" placeholder="名词 / 动词…" value={form.pos} onChange={(event) => setForm({ ...form, pos: event.target.value })} />
-            </label>
-            <label className="label">
-              标签（逗号分隔）
-              <input className="input" value={form.tags} onChange={(event) => setForm({ ...form, tags: event.target.value })} />
-            </label>
-          </div>
-          <div className="grid-2">
-            <label className="label">
-              例句（日语）
-              <input className="input" value={form.example_jp} onChange={(event) => setForm({ ...form, example_jp: event.target.value })} />
-            </label>
-            <label className="label">
-              例句（中文）
-              <input className="input" value={form.example_zh} onChange={(event) => setForm({ ...form, example_zh: event.target.value })} />
-            </label>
-          </div>
-          <button className="btn btn-primary" type="submit" disabled={busy}>
-            {busy ? '保存中…' : '保存'}
-          </button>
-        </form>
-      ) : null}
+        {showForm ? (
+          <Section title={editing ? '编辑自定义词' : '新增自定义词'}>
+            <form onSubmit={save}>
+              <Stack gap="md">
+                <Grid cols={2}>
+                  <Field label="词条" htmlFor="custom-term" hint="必填">
+                    <TextInput
+                      id="custom-term"
+                      value={form.term}
+                      onChange={(event) => setForm({ ...form, term: event.target.value })}
+                    />
+                  </Field>
+                  <Field label="读音" htmlFor="custom-reading">
+                    <TextInput
+                      id="custom-reading"
+                      value={form.reading}
+                      onChange={(event) => setForm({ ...form, reading: event.target.value })}
+                    />
+                  </Field>
+                </Grid>
+                <Field label="释义" htmlFor="custom-meaning">
+                  <TextInput
+                    id="custom-meaning"
+                    value={form.meaning}
+                    onChange={(event) => setForm({ ...form, meaning: event.target.value })}
+                  />
+                </Field>
+                <Grid cols={2}>
+                  <Field label="词性" htmlFor="custom-pos">
+                    <TextInput
+                      id="custom-pos"
+                      placeholder="名词 / 动词…"
+                      value={form.pos}
+                      onChange={(event) => setForm({ ...form, pos: event.target.value })}
+                    />
+                  </Field>
+                  <Field label="标签" htmlFor="custom-tags" hint="用逗号分隔">
+                    <TextInput
+                      id="custom-tags"
+                      value={form.tags}
+                      onChange={(event) => setForm({ ...form, tags: event.target.value })}
+                    />
+                  </Field>
+                </Grid>
+                <Grid cols={2}>
+                  <Field label="例句（日语）" htmlFor="custom-example-jp">
+                    <TextInput
+                      id="custom-example-jp"
+                      value={form.example_jp}
+                      onChange={(event) => setForm({ ...form, example_jp: event.target.value })}
+                    />
+                  </Field>
+                  <Field label="例句（中文）" htmlFor="custom-example-zh">
+                    <TextInput
+                      id="custom-example-zh"
+                      value={form.example_zh}
+                      onChange={(event) => setForm({ ...form, example_zh: event.target.value })}
+                    />
+                  </Field>
+                </Grid>
+                <Inline gap="sm">
+                  <Button type="submit" variant="primary" disabled={busy}>
+                    {busy ? '保存中…' : '保存'}
+                  </Button>
+                  <Button variant="ghost" onClick={() => setShowForm(false)}>
+                    取消
+                  </Button>
+                </Inline>
+              </Stack>
+            </form>
+          </Section>
+        ) : null}
 
-      {loading ? (
-        <div className="center-screen">
-          <div className="spinner" />
-        </div>
-      ) : entries.length === 0 ? (
-        <div className="card empty">
-          <div className="card-title">还没有自定义词</div>
-          <div className="small muted">遇到辞书没有收录的词，就把它加进来。</div>
-          <button className="btn btn-sm" type="button" onClick={startCreate}>
-            新增第一个
-          </button>
-        </div>
-      ) : (
-        <section className="card card-flush">
-          <ul className="custom-list">
-            {entries.map((entry) => (
-              <li key={entry.id} className="custom-row">
-                <Link to={`/extras/${entry.id}`} className="custom-main">
-                  <div className="row">
-                    <span className="jp custom-term">{entry.term}</span>
-                    <span className="small muted">{entry.reading}</span>
-                    {entry.pos ? <span className="badge">{posLabel(entry.pos)}</span> : null}
-                  </div>
-                  <div className="small">{entry.meaning || '暂无释义'}</div>
-                  {entry.tags.length ? (
-                    <div className="row tiny muted">
-                      {entry.tags.map((tag) => (
-                        <span key={tag} className="tag">
-                          #{tag}
+        {loading ? (
+          <div style={{ display: 'grid', placeItems: 'center', minHeight: 200 }}>
+            <Spinner label="加载自定义词" />
+          </div>
+        ) : entries.length === 0 ? (
+          <EmptyState
+            title="还没有自定义词"
+            hint="遇到辞书没有收录的词，就把它加进来。"
+            icon="plus"
+            action={
+              <Button size="sm" onClick={startCreate}>
+                新增第一个
+              </Button>
+            }
+          />
+        ) : (
+          <Section title="我的词库" meta={`${entries.length} 个自定义词`}>
+            <ul className="tp-list">
+              {entries.map((entry) => (
+                <li key={entry.id} className="tp-list-row">
+                  <div className="tp-list-row__hit" style={{ cursor: 'default' }}>
+                    <span className="tp-list-row__body">
+                      <Link to={`/extras/${entry.id}`} className="tp-list-row__title">
+                        {entry.term}
+                        <span className="tp-small tp-muted" style={{ marginLeft: 8, fontWeight: 400 }}>
+                          {entry.reading}
                         </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </Link>
-                <div className="row">
-                  <button className="btn btn-sm" type="button" onClick={() => startEdit(entry)}>
-                    编辑
-                  </button>
-                  <button className="btn btn-sm btn-danger" type="button" onClick={() => void remove(entry)}>
-                    删除
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+                      </Link>
+                      <span className="tp-list-row__meta">{entry.meaning || '暂无释义'}</span>
+                      {entry.tags.length ? (
+                        <span className="tp-tag-row" style={{ marginTop: 6 }}>
+                          {entry.tags.map((tag) => (
+                            <span key={tag} className="tp-tag">
+                              #{tag}
+                            </span>
+                          ))}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="tp-list-row__trail">
+                      <Inline gap="xs">
+                        {entry.pos ? <Badge>{posLabel(entry.pos)}</Badge> : null}
+                        <Button size="sm" onClick={() => startEdit(entry)}>
+                          编辑
+                        </Button>
+                        <Button size="sm" variant="danger" onClick={() => void remove(entry)}>
+                          删除
+                        </Button>
+                      </Inline>
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+      </Stack>
     </Page>
   );
 }
@@ -632,9 +676,9 @@ export function CustomDetailPage() {
 
   if (loading) {
     return (
-      <Page narrow>
-        <div className="center-screen">
-          <div className="spinner" />
+      <Page width="narrow">
+        <div style={{ display: 'grid', placeItems: 'center', minHeight: 300 }}>
+          <Spinner label="加载自定义词" />
         </div>
       </Page>
     );
@@ -642,63 +686,85 @@ export function CustomDetailPage() {
 
   if (!entry) {
     return (
-      <Page narrow>
-        <PageTitle title="自定义词" action={<Link className="btn btn-sm" to="/custom">返回</Link>} />
-        <div className="card empty">
-          <div className="card-title">未找到自定义词</div>
-          <Link className="btn btn-sm" to="/custom">
-            查看全部
-          </Link>
-        </div>
+      <Page width="narrow">
+        <Stack gap="lg">
+          <PageHeader eyebrow="CUSTOM WORD" title="自定义词" actions={<ButtonLink to="/custom" size="sm">返回</ButtonLink>} />
+          <EmptyState
+            title="未找到自定义词"
+            hint="它可能已被删除。"
+            icon="book"
+            action={
+              <ButtonLink to="/custom" variant="primary" size="sm">
+                查看全部
+              </ButtonLink>
+            }
+          />
+        </Stack>
       </Page>
     );
   }
 
   return (
-    <Page narrow>
-      <PageTitle title="自定义词详情" action={<Link className="btn btn-sm" to="/custom">返回自定义词</Link>} />
-      {error ? <Notice tone="error">{error}</Notice> : null}
-      {message ? <Notice tone="success">{message}</Notice> : null}
-      <section className="card word-card">
-        <div className="row">
-          <span className="badge badge-brand">自定义</span>
-          {entry.pos ? <span className="badge">{posLabel(entry.pos)}</span> : null}
-          <span className="spacer" />
-          <span className="tiny muted">创建于 {formatDate(entry.created_at)}</span>
-        </div>
-        <div className="word-head">
-          <div className="word-term">{entry.term}</div>
-          {entry.reading ? <div className="word-reading">{entry.reading}</div> : null}
-          <div className="word-meaning">{entry.meaning || '暂无释义'}</div>
-        </div>
-        {entry.examples.length ? (
-          <div className="example-box">
-            {entry.examples.map((example) => (
-              <div key={example.jp} className="example-item">
-                <div className="jp">{example.jp}</div>
-                <div className="small muted">{example.zh}</div>
-              </div>
-            ))}
+    <Page width="narrow">
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="CUSTOM WORD"
+          title="自定义词详情"
+          actions={
+            <ButtonLink to="/custom" size="sm">
+              返回自定义词
+            </ButtonLink>
+          }
+        />
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {message ? <Notice tone="success">{message}</Notice> : null}
+
+        <section className="tp-word-hero">
+          <div className="tp-word-hero__term">{entry.term}</div>
+          {entry.reading ? <div className="tp-word-hero__reading">{entry.reading}</div> : null}
+          <div className="tp-word-hero__badges">
+            <Badge tone="brand">自定义</Badge>
+            {entry.pos ? <Badge>{posLabel(entry.pos)}</Badge> : null}
+            <span className="tp-small tp-muted">创建于 {formatDate(entry.created_at)}</span>
           </div>
-        ) : null}
-        {entry.tags.length ? (
-          <div className="row wrap">
-            {entry.tags.map((tag) => (
-              <span key={tag} className="tag">
-                #{tag}
-              </span>
-            ))}
+
+          <div className="tp-def-list" style={{ marginTop: 20 }}>
+            <div className="tp-def-item">
+              <div className="tp-def-item__text">{entry.meaning || '暂无释义'}</div>
+            </div>
           </div>
-        ) : null}
-        <div className="row wrap">
-          <button className="btn btn-primary" type="button" onClick={() => void addToStudy()} disabled={busy}>
-            加入学习
-          </button>
-          <Link className="btn" to="/custom">
-            编辑或删除
-          </Link>
-        </div>
-      </section>
+
+          {entry.examples.length ? (
+            <div style={{ marginTop: 18 }}>
+              {entry.examples.map((example) => (
+                <div key={example.jp} className="tp-example">
+                  <div className="tp-example__ja">{example.jp}</div>
+                  <div className="tp-example__zh">{example.zh}</div>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {entry.tags.length ? (
+            <div className="tp-tag-row" style={{ marginTop: 18 }}>
+              {entry.tags.map((tag) => (
+                <span key={tag} className="tp-tag">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          <div style={{ marginTop: 22 }}>
+            <Inline gap="sm">
+              <Button variant="primary" onClick={() => void addToStudy()} disabled={busy}>
+                加入学习
+              </Button>
+              <ButtonLink to="/custom">编辑或删除</ButtonLink>
+            </Inline>
+          </div>
+        </section>
+      </Stack>
     </Page>
   );
 }
@@ -743,44 +809,66 @@ export function HiddenPage() {
   }
 
   return (
-    <Page narrow>
-      <PageTitle title="隐藏词条" sub="隐藏的词不会进入新学队列，已有复习安排仍会跳过它。" action={<Link className="btn btn-sm" to="/custom">自定义词</Link>} />
-      {error ? <Notice tone="error">{error}</Notice> : null}
-      {message ? <Notice tone="success">{message}</Notice> : null}
-      {loading ? (
-        <div className="center-screen">
-          <div className="spinner" />
-        </div>
-      ) : rows.length === 0 ? (
-        <div className="card empty">
-          <div className="card-title">没有隐藏的词条</div>
-          <div className="small muted">在词条详情可以隐藏不想学的词。</div>
-          <Link className="btn btn-sm" to="/dictionary">
-            浏览辞书
-          </Link>
-        </div>
-      ) : (
-        <section className="card card-flush">
-          <ul className="compact-list">
-            {rows.map((row) => {
-              const entry = entries.find((item) => item.id === row.entry_key);
-              return (
-                <li key={row.entry_key} className="list-row">
-                  <div className="stack-sm" style={{ gap: 2 }}>
-                    <span className="jp">{entry?.term ?? row.entry_key}</span>
-                    <span className="tiny muted">{entry?.reading ?? formatDate(row.created_at)}</span>
-                  </div>
-                  <span className="spacer" />
-                  <span className="small muted">{entry?.meanings.slice(0, 2).join('；')}</span>
-                  <button className="btn btn-sm" type="button" onClick={() => void unhide(row.entry_key)}>
-                    取消隐藏
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+    <Page width="narrow">
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="HIDDEN WORDS"
+          title="隐藏词条"
+          description="隐藏的词不会进入新学队列，已有复习安排仍会跳过它。"
+          actions={
+            <ButtonLink to="/custom" size="sm">
+              自定义词
+            </ButtonLink>
+          }
+        />
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {message ? <Notice tone="success">{message}</Notice> : null}
+
+        {loading ? (
+          <div style={{ display: 'grid', placeItems: 'center', minHeight: 200 }}>
+            <Spinner label="加载隐藏词条" />
+          </div>
+        ) : rows.length === 0 ? (
+          <EmptyState
+            title="没有隐藏的词条"
+            hint="在词条详情可以隐藏不想学的词。"
+            icon="eyeOff"
+            action={
+              <ButtonLink to="/dictionary" variant="primary" size="sm">
+                浏览辞书
+              </ButtonLink>
+            }
+          />
+        ) : (
+          <Section title="已隐藏" meta={`${rows.length} 个词条`}>
+            <ul className="tp-list">
+              {rows.map((row) => {
+                const entry = entries.find((item) => item.id === row.entry_key);
+                return (
+                  <li key={row.entry_key} className="tp-list-row">
+                    <div className="tp-list-row__hit" style={{ cursor: 'default' }}>
+                      <span className="tp-list-row__body">
+                        <Link to={`/word/${row.entry_key}`} className="tp-list-row__title">
+                          {entry?.term ?? row.entry_key}
+                        </Link>
+                        <span className="tp-list-row__meta">
+                          {entry?.reading ?? formatDate(row.created_at)}
+                          {entry ? ` · ${entry.meanings.slice(0, 2).join('；')}` : ''}
+                        </span>
+                      </span>
+                      <span className="tp-list-row__trail">
+                        <Button size="sm" onClick={() => void unhide(row.entry_key)}>
+                          取消隐藏
+                        </Button>
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        )}
+      </Stack>
     </Page>
   );
 }

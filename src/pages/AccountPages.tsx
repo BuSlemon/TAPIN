@@ -1,13 +1,36 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Page } from '../components/AppShell';
-import { Notice, PageTitle, Stat } from '../components/ui';
+import { useNavigate } from 'react-router-dom';
+import {
+  Avatar,
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  Divider,
+  EmptyState,
+  Field,
+  Grid,
+  Inline,
+  List,
+  ListRow,
+  Notice,
+  Page,
+  PageHeader,
+  Section,
+  Segmented,
+  Select,
+  Spinner,
+  Stack,
+  StatTile,
+  Switch,
+  TextInput,
+} from '../ui';
 import { useAuth } from '../lib/auth';
 import { loadDictionary, verifyChecksum } from '../lib/dict';
 import { supabase } from '../lib/supabase';
 import { getDailyStats, type DailyStat } from '../lib/study';
-import { errorMessage, formatDate, formatDuration, initials, relativeTime } from '../lib/utils';
+import { errorMessage, formatDate, formatDuration, relativeTime } from '../lib/utils';
 
 /* ============================================================
  * 通知
@@ -82,58 +105,61 @@ export function NotificationsPage() {
 
   return (
     <Page>
-      <PageTitle
-        title="通知"
-        sub={unread > 0 ? `${unread} 条未读` : '全部已读'}
-        action={
-          <div className="row">
-            <Link className="btn btn-sm" to="/settings#notifications">
-              通知偏好
-            </Link>
-            <button className="btn btn-sm" type="button" onClick={markAll} disabled={busy || unread === 0}>
-              全部已读
-            </button>
-          </div>
-        }
-      />
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="INBOX"
+          title="通知"
+          description={unread > 0 ? `${unread} 条未读` : '全部已读'}
+          actions={
+            <Inline gap="sm">
+              <ButtonLink to="/settings#notifications" size="sm">
+                通知偏好
+              </ButtonLink>
+              <Button size="sm" onClick={() => void markAll()} disabled={busy || unread === 0}>
+                全部已读
+              </Button>
+            </Inline>
+          }
+        />
+        {error ? <Notice tone="error">{error}</Notice> : null}
 
-      {error ? <Notice tone="error">{error}</Notice> : null}
-
-      <section className="card card-flush">
-        {loading ? (
-          <div className="empty">
-            <div className="spinner" />
-          </div>
-        ) : rows.length === 0 ? (
-          <div className="empty">
-            <div className="card-title">暂无通知</div>
-            <div className="small">学习提醒、社区动态与系统消息会出现在这里。</div>
-          </div>
-        ) : (
-          <ul className="notice-list">
-            {rows.map((row) => (
-              <li key={row.id}>
-                <button
-                  type="button"
-                  className={`notice-item${row.read_at ? '' : ' unread'}`}
-                  onClick={() => void open(row)}
-                >
-                  <span className={`notice-dot${row.read_at ? ' read' : ''}`} />
-                  <span className="notice-main">
-                    <span className="row" style={{ gap: 8 }}>
-                      <strong>{row.title}</strong>
-                      <span className="badge">{KIND_LABEL[row.kind] ?? '消息'}</span>
-                      <span className="spacer" />
-                      <span className="tiny muted">{relativeTime(row.created_at)}</span>
+        <Card padded={false}>
+          {loading ? (
+            <div style={{ display: 'grid', placeItems: 'center', padding: 48 }}>
+              <Spinner label="加载通知" />
+            </div>
+          ) : rows.length === 0 ? (
+            <EmptyState
+              title="暂无通知"
+              hint="学习提醒、社区动态与系统消息会出现在这里。"
+              icon="bell"
+            />
+          ) : (
+            <ul className="tp-list">
+              {rows.map((row) => (
+                <li key={row.id} className={`tp-list-row${row.read_at ? '' : ' is-unread'}`}>
+                  <button type="button" className="tp-list-row__hit" onClick={() => void open(row)}>
+                    <span className="tp-list-row__lead">
+                      <span
+                        className="tp-status-dot"
+                        style={row.read_at ? { background: 'var(--t-line-strong)', boxShadow: 'none' } : undefined}
+                      />
                     </span>
-                    {row.body ? <span className="small muted notice-body">{row.body}</span> : null}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                    <span className="tp-list-row__body">
+                      <span className="tp-list-row__title">{row.title}</span>
+                      {row.body ? <span className="tp-list-row__meta">{row.body}</span> : null}
+                    </span>
+                    <span className="tp-list-row__trail">
+                      <Badge>{KIND_LABEL[row.kind] ?? '消息'}</Badge>
+                      <span className="tp-caption">{relativeTime(row.created_at)}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </Stack>
     </Page>
   );
 }
@@ -188,49 +214,51 @@ export function ProfilePage() {
   }
 
   return (
-    <Page narrow>
-      <section className="card profile-head">
-        <div className="avatar profile-avatar">{initials(name)}</div>
-        <div className="profile-meta">
-          <div className="row" style={{ gap: 8 }}>
-            <h1 className="profile-name">{name}</h1>
-            {isGuest ? <span className="badge badge-warn">访客</span> : <span className="badge badge-brand">正式账号</span>}
+    <Page width="narrow">
+      <Stack gap="lg">
+        <PageHeader eyebrow="PROFILE" title="我的" description="账号、学习入口与应用设置。" />
+
+        <Card>
+          <div className="tp-profile-head">
+            <Avatar name={name} size={56} />
+            <div style={{ minWidth: 0 }}>
+              <Inline gap="sm">
+                <span className="tp-profile-head__name">{name}</span>
+                {isGuest ? <Badge tone="warning">访客</Badge> : <Badge tone="brand">正式账号</Badge>}
+              </Inline>
+              <div className="tp-profile-head__meta">
+                {isGuest ? '访客数据仅保存在当前浏览器会话' : user?.email ?? '—'}
+              </div>
+              <div className="tp-profile-head__meta">加入于 {formatDate(profile?.created_at ?? user?.created_at)}</div>
+            </div>
           </div>
-          <div className="small muted">{isGuest ? '访客数据仅保存在当前浏览器会话' : user?.email ?? '—'}</div>
-          <div className="tiny muted">加入于 {formatDate(profile?.created_at ?? user?.created_at)}</div>
-        </div>
-      </section>
+        </Card>
 
-      {error ? <Notice tone="error">{error}</Notice> : null}
+        {error ? <Notice tone="error">{error}</Notice> : null}
 
-      {isGuest ? (
-        <Notice tone="warning">
-          当前为访客账号。退出后使用邮箱注册即可升级为正式账号；访客期间的学习记录不会自动迁移。
-          <button className="btn btn-sm" type="button" onClick={upgrade} disabled={busy} style={{ marginLeft: 10 }}>
-            退出并注册
-          </button>
-        </Notice>
-      ) : null}
+        {isGuest ? (
+          <Notice tone="warning" title="当前为访客账号">
+            <p>退出后使用邮箱注册即可升级为正式账号；访客期间的学习记录不会自动迁移。</p>
+            <div style={{ marginTop: 10 }}>
+              <Button size="sm" onClick={() => void upgrade()} disabled={busy}>
+                退出并注册
+              </Button>
+            </div>
+          </Notice>
+        ) : null}
 
-      <section className="card card-flush menu-card">
-        <ul className="menu-list">
-          {profileMenu.map((item) => (
-            <li key={item.to}>
-              <Link to={item.to} className="menu-item">
-                <span className="menu-text">
-                  <strong>{item.label}</strong>
-                  <span className="tiny muted">{item.desc}</span>
-                </span>
-                <span className="menu-arrow">›</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <Card padded={false}>
+          <List>
+            {profileMenu.map((item) => (
+              <ListRow key={item.to} to={item.to} title={item.label} meta={item.desc} trail="›" />
+            ))}
+          </List>
+        </Card>
 
-      <button className="btn btn-block" type="button" onClick={leave} disabled={busy}>
-        {busy ? '正在退出…' : '退出登录'}
-      </button>
+        <Button block onClick={() => void leave()} disabled={busy}>
+          {busy ? '正在退出…' : '退出登录'}
+        </Button>
+      </Stack>
     </Page>
   );
 }
@@ -277,6 +305,9 @@ function readTheme(): ThemeMode {
   const saved = window.localStorage.getItem('tapin-theme');
   return saved === 'dark' || saved === 'system' ? saved : 'light';
 }
+
+const HOURS = Array.from({ length: 24 }, (_, hour) => ({ value: String(hour), label: `${String(hour).padStart(2, '0')}:00` }));
+const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
 export function SettingsPage() {
   const { user, profile, isGuest, signOut, updateProfile, updatePassword, refreshProfile } = useAuth();
@@ -341,10 +372,11 @@ export function SettingsPage() {
     return () => query.removeEventListener('change', listener);
   }, []);
 
-  function chooseTheme(next: ThemeMode) {
-    setTheme(next);
-    window.localStorage.setItem('tapin-theme', next);
-    applyTheme(next);
+  function chooseTheme(next: string) {
+    const mode = next as ThemeMode;
+    setTheme(mode);
+    window.localStorage.setItem('tapin-theme', mode);
+    applyTheme(mode);
   }
 
   async function saveProfile(event: FormEvent) {
@@ -439,246 +471,258 @@ export function SettingsPage() {
   }
 
   return (
-    <Page narrow>
-      <PageTitle title="设置" sub="外观、通知与账号安全" />
+    <Page width="narrow">
+      <Stack gap="lg">
+        <PageHeader eyebrow="SETTINGS" title="设置" description="外观、通知与账号安全。" />
 
-      <section className="card stack" id="profile">
-        <h2 className="card-title">个人资料</h2>
-        <form className="stack-sm" onSubmit={saveProfile}>
-          <label className="label">
-            昵称
-            <input className="input" value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={60} />
-          </label>
-          <label className="label">
-            时区
-            <select className="input" value={timezone} onChange={(event) => setTimezone(event.target.value)}>
-              {TIMEZONES.map((zone) => (
-                <option key={zone} value={zone}>
-                  {zone}
-                </option>
-              ))}
-            </select>
-          </label>
-          {profileError ? <Notice tone="error">{profileError}</Notice> : null}
-          {profileMsg ? <Notice tone="success">{profileMsg}</Notice> : null}
-          <button className="btn btn-primary" type="submit" disabled={profileBusy}>
-            {profileBusy ? '保存中…' : '保存资料'}
-          </button>
-        </form>
-      </section>
-
-      <section className="card stack" id="theme">
-        <h2 className="card-title">外观</h2>
-        <div className="theme-picker">
-          {(
-            [
-              ['light', '浅色'],
-              ['dark', '深色'],
-              ['system', '跟随系统'],
-            ] as Array<[ThemeMode, string]>
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              className={`theme-option${theme === value ? ' active' : ''}`}
-              onClick={() => chooseTheme(value)}
-            >
-              <span className={`theme-swatch swatch-${value}`} />
-              {label}
-            </button>
-          ))}
-        </div>
-        <p className="small muted">主题保存在本机，不随账号同步。</p>
-      </section>
-
-      <section className="card stack" id="notifications">
-        <h2 className="card-title">通知偏好</h2>
-        <form className="stack-sm" onSubmit={savePrefs}>
-          <label className="check-row">
-            <input
-              type="checkbox"
-              checked={prefs.daily_reminder}
-              onChange={(event) => setPrefs({ ...prefs, daily_reminder: event.target.checked })}
-            />
-            <span>
-              <strong>每日学习提醒</strong>
-              <span className="tiny muted">在设定时间提醒完成当天复习</span>
-            </span>
-            <input
-              className="input input-time"
-              type="time"
-              value={prefs.daily_reminder_at}
-              onChange={(event) => setPrefs({ ...prefs, daily_reminder_at: event.target.value })}
-              disabled={!prefs.daily_reminder}
-            />
-          </label>
-          <label className="check-row">
-            <input
-              type="checkbox"
-              checked={prefs.weekly_summary}
-              onChange={(event) => setPrefs({ ...prefs, weekly_summary: event.target.checked })}
-            />
-            <span>
-              <strong>每周学习摘要</strong>
-              <span className="tiny muted">汇总本周新学、复习与正确率</span>
-            </span>
-          </label>
-          <div className="grid-2">
-            <label className="label">
-              摘要发送日
-              <select
-                className="input"
-                value={prefs.weekly_day}
-                onChange={(event) => setPrefs({ ...prefs, weekly_day: Number(event.target.value) })}
-              >
-                {['周日', '周一', '周二', '周三', '周四', '周五', '周六'].map((label, index) => (
-                  <option key={label} value={index}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="label">
-              发送小时
-              <select
-                className="input"
-                value={prefs.weekly_hour}
-                onChange={(event) => setPrefs({ ...prefs, weekly_hour: Number(event.target.value) })}
-              >
-                {Array.from({ length: 24 }, (_, hour) => (
-                  <option key={hour} value={hour}>
-                    {String(hour).padStart(2, '0')}:00
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="grid-2">
-            <label className="label">
-              免打扰开始
-              <select
-                className="input"
-                value={prefs.dnd_start}
-                onChange={(event) => setPrefs({ ...prefs, dnd_start: Number(event.target.value) })}
-              >
-                {Array.from({ length: 24 }, (_, hour) => (
-                  <option key={hour} value={hour}>
-                    {String(hour).padStart(2, '0')}:00
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="label">
-              免打扰结束
-              <select
-                className="input"
-                value={prefs.dnd_end}
-                onChange={(event) => setPrefs({ ...prefs, dnd_end: Number(event.target.value) })}
-              >
-                {Array.from({ length: 24 }, (_, hour) => (
-                  <option key={hour} value={hour}>
-                    {String(hour).padStart(2, '0')}:00
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <label className="label">
-            通知时区
-            <select className="input" value={prefs.timezone} onChange={(event) => setPrefs({ ...prefs, timezone: event.target.value })}>
-              {TIMEZONES.map((zone) => (
-                <option key={zone} value={zone}>
-                  {zone}
-                </option>
-              ))}
-            </select>
-          </label>
-          {prefsError ? <Notice tone="error">{prefsError}</Notice> : null}
-          {prefsMsg ? <Notice tone="success">{prefsMsg}</Notice> : null}
-          <button className="btn btn-primary" type="submit" disabled={prefsBusy}>
-            {prefsBusy ? '保存中…' : '保存通知偏好'}
-          </button>
-        </form>
-      </section>
-
-      <section className="card stack" id="security">
-        <h2 className="card-title">登录与安全</h2>
-        <div className="kv-list">
-          <div className="kv-row">
-            <span className="muted">登录方式</span>
-            <span>{isGuest ? '匿名访客' : '邮箱 + 密码'}</span>
-          </div>
-          <div className="kv-row">
-            <span className="muted">邮箱</span>
-            <span>{user?.email ?? '未绑定'}</span>
-          </div>
-        </div>
-        {isGuest ? (
-          <Notice tone="warning">访客账号不支持设置密码。退出后使用邮箱注册即可升级。</Notice>
-        ) : (
-          <form className="stack-sm" onSubmit={savePassword}>
-            <label className="label">
-              新密码
-              <input
-                className="input"
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-            </label>
-            <label className="label">
-              确认新密码
-              <input
-                className="input"
-                type="password"
-                autoComplete="new-password"
-                value={password2}
-                onChange={(event) => setPassword2(event.target.value)}
-              />
-            </label>
-            {passwordError ? <Notice tone="error">{passwordError}</Notice> : null}
-            {passwordMsg ? <Notice tone="success">{passwordMsg}</Notice> : null}
-            <button className="btn" type="submit" disabled={passwordBusy}>
-              {passwordBusy ? '更新中…' : '更新密码'}
-            </button>
+        <Section title="个人资料" meta="显示在首页问候语中">
+          <form onSubmit={saveProfile}>
+            <Stack gap="md">
+              <Field label="昵称" htmlFor="settings-name" hint="1–60 个字符">
+                <TextInput
+                  id="settings-name"
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                  maxLength={60}
+                />
+              </Field>
+              <Field label="时区" htmlFor="settings-timezone">
+                <Select id="settings-timezone" value={timezone} onChange={(event) => setTimezone(event.target.value)}>
+                  {TIMEZONES.map((zone) => (
+                    <option key={zone} value={zone}>
+                      {zone}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              {profileError ? <Notice tone="error">{profileError}</Notice> : null}
+              {profileMsg ? <Notice tone="success">{profileMsg}</Notice> : null}
+              <Button type="submit" variant="primary" disabled={profileBusy}>
+                {profileBusy ? '保存中…' : '保存资料'}
+              </Button>
+            </Stack>
           </form>
-        )}
-        <button className="btn btn-block" type="button" onClick={leave}>
-          退出登录
-        </button>
-      </section>
+        </Section>
 
-      <section className="card stack danger-zone" id="danger">
-        <h2 className="card-title">注销账号</h2>
-        <p className="small muted">
-          注销会永久删除账号、学习记录、笔记、AI 对话与社区消息，无法恢复。请输入「注销」以确认。
-        </p>
-        <input
-          className="input"
-          placeholder="输入 注销"
-          value={deleteWord}
-          onChange={(event) => setDeleteWord(event.target.value)}
-        />
-        {deleteError ? <Notice tone="error">{deleteError}</Notice> : null}
-        <button
-          className="btn btn-danger"
-          type="button"
-          disabled={deleteWord.trim() !== '注销' || deleteBusy}
-          onClick={deleteAccount}
-        >
-          {deleteBusy ? '正在注销…' : '永久注销账号'}
-        </button>
-      </section>
+        <Section title="外观" meta="主题保存在本机，不随账号同步">
+          <Stack gap="sm">
+            <Segmented
+              label="主题模式"
+              value={theme}
+              onChange={chooseTheme}
+              options={[
+                { value: 'light', label: '浅色' },
+                { value: 'dark', label: '深色' },
+                { value: 'system', label: '跟随系统' },
+              ]}
+            />
+            <p className="tp-small tp-muted">深色主题同样使用黄色品牌色，适合夜间复习。</p>
+          </Stack>
+        </Section>
+
+        <Section title="通知偏好" meta="学习提醒与每周摘要">
+          <form onSubmit={savePrefs} id="notifications">
+            <Stack gap="md">
+              <Switch
+                checked={prefs.daily_reminder}
+                onChange={(checked) => setPrefs({ ...prefs, daily_reminder: checked })}
+                label="每日学习提醒"
+                description="在设定时间提醒完成当天复习"
+              />
+              <Field label="提醒时间" htmlFor="prefs-time" hint="仅在开启每日提醒时生效">
+                <TextInput
+                  id="prefs-time"
+                  type="time"
+                  value={prefs.daily_reminder_at}
+                  onChange={(event) => setPrefs({ ...prefs, daily_reminder_at: event.target.value })}
+                  disabled={!prefs.daily_reminder}
+                />
+              </Field>
+              <Switch
+                checked={prefs.weekly_summary}
+                onChange={(checked) => setPrefs({ ...prefs, weekly_summary: checked })}
+                label="每周学习摘要"
+                description="汇总本周新学、复习与正确率"
+              />
+              <Grid cols={2}>
+                <Field label="摘要发送日" htmlFor="prefs-weekday">
+                  <Select
+                    id="prefs-weekday"
+                    value={prefs.weekly_day}
+                    onChange={(event) => setPrefs({ ...prefs, weekly_day: Number(event.target.value) })}
+                  >
+                    {WEEKDAYS.map((label, index) => (
+                      <option key={label} value={index}>
+                        {label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="发送小时" htmlFor="prefs-hour">
+                  <Select
+                    id="prefs-hour"
+                    value={prefs.weekly_hour}
+                    onChange={(event) => setPrefs({ ...prefs, weekly_hour: Number(event.target.value) })}
+                  >
+                    {HOURS.map((hour) => (
+                      <option key={hour.value} value={hour.value}>
+                        {hour.label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </Grid>
+              <Grid cols={2}>
+                <Field label="免打扰开始" htmlFor="prefs-dnd-start">
+                  <Select
+                    id="prefs-dnd-start"
+                    value={prefs.dnd_start}
+                    onChange={(event) => setPrefs({ ...prefs, dnd_start: Number(event.target.value) })}
+                  >
+                    {HOURS.map((hour) => (
+                      <option key={hour.value} value={hour.value}>
+                        {hour.label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="免打扰结束" htmlFor="prefs-dnd-end">
+                  <Select
+                    id="prefs-dnd-end"
+                    value={prefs.dnd_end}
+                    onChange={(event) => setPrefs({ ...prefs, dnd_end: Number(event.target.value) })}
+                  >
+                    {HOURS.map((hour) => (
+                      <option key={hour.value} value={hour.value}>
+                        {hour.label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </Grid>
+              <Field label="通知时区" htmlFor="prefs-timezone">
+                <Select
+                  id="prefs-timezone"
+                  value={prefs.timezone}
+                  onChange={(event) => setPrefs({ ...prefs, timezone: event.target.value })}
+                >
+                  {TIMEZONES.map((zone) => (
+                    <option key={zone} value={zone}>
+                      {zone}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              {prefsError ? <Notice tone="error">{prefsError}</Notice> : null}
+              {prefsMsg ? <Notice tone="success">{prefsMsg}</Notice> : null}
+              <Button type="submit" variant="primary" disabled={prefsBusy}>
+                {prefsBusy ? '保存中…' : '保存通知偏好'}
+              </Button>
+            </Stack>
+          </form>
+        </Section>
+
+        <Section title="登录与安全">
+          <Stack gap="md">
+            <div className="tp-meta-list">
+              <div className="tp-meta-list__row">
+                <span className="tp-meta-list__label">登录方式</span>
+                <span className="tp-meta-list__value">{isGuest ? '匿名访客' : '邮箱 + 密码'}</span>
+              </div>
+              <div className="tp-meta-list__row">
+                <span className="tp-meta-list__label">邮箱</span>
+                <span className="tp-meta-list__value">{user?.email ?? '未绑定'}</span>
+              </div>
+            </div>
+            {isGuest ? (
+              <Notice tone="warning">访客账号不支持设置密码。退出后使用邮箱注册即可升级。</Notice>
+            ) : (
+              <form onSubmit={savePassword}>
+                <Stack gap="md">
+                  <Field label="新密码" htmlFor="settings-password" hint="至少 6 个字符">
+                    <TextInput
+                      id="settings-password"
+                      type="password"
+                      autoComplete="new-password"
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                    />
+                  </Field>
+                  <Field label="确认新密码" htmlFor="settings-password2">
+                    <TextInput
+                      id="settings-password2"
+                      type="password"
+                      autoComplete="new-password"
+                      value={password2}
+                      onChange={(event) => setPassword2(event.target.value)}
+                    />
+                  </Field>
+                  {passwordError ? <Notice tone="error">{passwordError}</Notice> : null}
+                  {passwordMsg ? <Notice tone="success">{passwordMsg}</Notice> : null}
+                  <Button type="submit" disabled={passwordBusy}>
+                    {passwordBusy ? '更新中…' : '更新密码'}
+                  </Button>
+                </Stack>
+              </form>
+            )}
+            <Button block variant="ghost" onClick={() => void leave()}>
+              退出登录
+            </Button>
+          </Stack>
+        </Section>
+
+        <div className="tp-danger-zone" id="danger">
+          <h2 className="tp-card-title">注销账号</h2>
+          <p className="tp-small tp-muted" style={{ marginTop: 8 }}>
+            注销会永久删除账号、学习记录、笔记、AI 对话与社区消息，无法恢复。请输入「注销」以确认。
+          </p>
+          <div style={{ marginTop: 12 }}>
+            <TextInput
+              aria-label="输入注销以确认"
+              placeholder="输入 注销"
+              value={deleteWord}
+              onChange={(event) => setDeleteWord(event.target.value)}
+            />
+          </div>
+          {deleteError ? (
+            <div style={{ marginTop: 12 }}>
+              <Notice tone="error">{deleteError}</Notice>
+            </div>
+          ) : null}
+          <div style={{ marginTop: 12 }}>
+            <Button variant="danger" disabled={deleteWord.trim() !== '注销' || deleteBusy} onClick={() => void deleteAccount()}>
+              {deleteBusy ? '正在注销…' : '永久注销账号'}
+            </Button>
+          </div>
+        </div>
+      </Stack>
     </Page>
   );
 }
 
 /* ============================================================
- * 总览
+ * 账号总览
  * ============================================================ */
 
-type DeviceRow = { id: string; device_id: string; platform: string; app_version: string | null; last_seen_at: string };
+type DeviceRow = {
+  id: string;
+  device_id: string;
+  platform: string;
+  app_version: string | null;
+  last_seen_at: string;
+};
+
+const OVERVIEW_TABLES = [
+  ['notes', '笔记'],
+  ['custom_entries', '自定义词'],
+  ['hidden_entries', '隐藏词'],
+  ['review_items', '学习卡'],
+  ['study_sessions', '学习会话'],
+  ['study_answers', '答题'],
+  ['ai_threads', 'AI 对话'],
+  ['room_members', '社区房间'],
+  ['notifications', '通知'],
+] as const;
 
 export function OverviewPage() {
   const { user, profile, isGuest } = useAuth();
@@ -693,23 +737,12 @@ export function OverviewPage() {
     let active = true;
     void (async () => {
       try {
-        const tables = [
-          ['notes', '笔记'],
-          ['custom_entries', '自定义词'],
-          ['hidden_entries', '隐藏词'],
-          ['review_items', '学习卡'],
-          ['study_sessions', '学习会话'],
-          ['study_answers', '答题'],
-          ['ai_threads', 'AI 对话'],
-          ['room_members', '社区房间'],
-          ['notifications', '通知'],
-        ] as const;
         const results = await Promise.all(
-          tables.map(([table]) => supabase.from(table).select('*', { count: 'exact', head: true })),
+          OVERVIEW_TABLES.map(([table]) => supabase.from(table).select('*', { count: 'exact', head: true })),
         );
         if (!active) return;
         const next: Record<string, number> = {};
-        tables.forEach(([, label], index) => {
+        OVERVIEW_TABLES.forEach(([, label], index) => {
           next[label] = results[index].count ?? 0;
         });
         setCounts(next);
@@ -743,81 +776,96 @@ export function OverviewPage() {
     return { newLearned, reviewed, ms, correct, wrong };
   }, [stats]);
 
+  const name = profile?.display_name ?? '学习者';
+  const accuracy =
+    totals.correct + totals.wrong > 0 ? `${Math.round((totals.correct / (totals.correct + totals.wrong)) * 100)}%` : '—';
+  const lastActive = stats.length ? stats[stats.length - 1].stat_date : '—';
+
   return (
     <Page>
-      <PageTitle title="账号总览" sub={isGuest ? '访客账号的数据规模' : `${profile?.display_name ?? '学习者'} 的数据档案`} />
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="OVERVIEW"
+          title="账号总览"
+          description={isGuest ? '访客账号的数据规模' : `${name} 的数据档案`}
+          actions={
+            <ButtonLink to="/status" size="sm">
+              运行状态
+            </ButtonLink>
+          }
+        />
 
-      {error ? <Notice tone="error">{error}</Notice> : null}
+        {error ? <Notice tone="error">{error}</Notice> : null}
 
-      <section className="card">
-        <div className="row">
-          <div>
-            <div className="small muted">账号</div>
-            <div className="card-title">{profile?.display_name ?? '学习者'}</div>
-            <div className="tiny muted">
-              {isGuest ? '匿名访客' : user?.email ?? '—'} · 创建于 {formatDate(user?.created_at)}
+        <Card>
+          <div className="tp-profile-head">
+            <Avatar name={name} size={52} />
+            <div style={{ minWidth: 0 }}>
+              <Inline gap="sm">
+                <span className="tp-profile-head__name">{name}</span>
+                {isGuest ? <Badge tone="warning">访客</Badge> : <Badge tone="brand">正式账号</Badge>}
+              </Inline>
+              <div className="tp-profile-head__meta">
+                {isGuest ? '匿名访客' : user?.email ?? '—'} · 创建于 {formatDate(user?.created_at)}
+              </div>
             </div>
           </div>
-          <span className="spacer" />
-          <Link className="btn btn-sm" to="/status">
-            运行状态
-          </Link>
+        </Card>
+
+        <Grid cols={3}>
+          {OVERVIEW_TABLES.map(([table, label]) => (
+            <StatTile key={table} label={label} value={loading ? '…' : counts[label] ?? 0} hint={table} />
+          ))}
+        </Grid>
+
+        <div className="tp-home-split">
+          <Section title="最近 7 天" meta="学习节奏">
+            <Stack gap="md">
+              <Grid cols={3}>
+                <StatTile label="新学" value={totals.newLearned} tone="mint" />
+                <StatTile label="复习" value={totals.reviewed} tone="violet" />
+                <StatTile label="时长" value={formatDuration(totals.ms)} tone="ink" />
+              </Grid>
+              <Divider />
+              <dl className="tp-kv">
+                <dt>答题正确率</dt>
+                <dd>{accuracy}</dd>
+                <dt>最近活跃</dt>
+                <dd>{lastActive}</dd>
+              </dl>
+            </Stack>
+          </Section>
+
+          <Section title="设备" meta={`${devices.length} 台`}>
+            {loading ? (
+              <div style={{ display: 'grid', placeItems: 'center', padding: 24 }}>
+                <Spinner label="加载设备" />
+              </div>
+            ) : devices.length === 0 ? (
+              <p className="tp-small tp-muted">尚无设备记录。学习或复习后会自动登记。</p>
+            ) : (
+              <ul className="tp-list">
+                {devices.map((device) => (
+                  <li key={device.id} className="tp-list-row">
+                    <div className="tp-list-row__hit">
+                      <span className="tp-list-row__body">
+                        <span className="tp-list-row__title">
+                          {device.platform === 'android' ? 'Android' : 'Web'}
+                        </span>
+                        <span className="tp-list-row__meta">
+                          {device.device_id.slice(0, 18)}…
+                          {device.app_version ? ` · v${device.app_version}` : ''}
+                        </span>
+                      </span>
+                      <span className="tp-list-row__trail">{relativeTime(device.last_seen_at)}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>
         </div>
-      </section>
-
-      <section className="activity-grid activity-grid-3">
-        {Object.entries(counts).map(([label, value]) => (
-          <Stat key={label} label={label} value={loading ? '…' : value} />
-        ))}
-      </section>
-
-      <div className="home-columns">
-        <section className="card">
-          <h2 className="card-title">最近 7 天</h2>
-          <div className="grid-3" style={{ marginTop: 12 }}>
-            <Stat label="新学" value={totals.newLearned} accent="cyan" />
-            <Stat label="复习" value={totals.reviewed} accent="violet" />
-            <Stat label="时长" value={formatDuration(totals.ms)} accent="mint" />
-          </div>
-          <div className="divider" />
-          <div className="kv-list">
-            <div className="kv-row">
-              <span className="muted">答题正确率</span>
-              <span>
-                {totals.correct + totals.wrong > 0
-                  ? `${Math.round((totals.correct / (totals.correct + totals.wrong)) * 100)}%`
-                  : '—'}
-              </span>
-            </div>
-            <div className="kv-row">
-              <span className="muted">最近活跃</span>
-              <span>{stats.length ? stats[stats.length - 1].stat_date : '—'}</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="card">
-          <h2 className="card-title">设备</h2>
-          {devices.length === 0 ? (
-            <div className="empty empty-compact">
-              <div className="small">尚无设备记录。学习或复习后会自动登记。</div>
-            </div>
-          ) : (
-            <ul className="compact-list">
-              {devices.map((device) => (
-                <li key={device.id} className="list-row">
-                  <div className="stack-sm" style={{ gap: 2 }}>
-                    <span>{device.platform === 'android' ? 'Android' : 'Web'}</span>
-                    <span className="tiny muted mono">{device.device_id.slice(0, 18)}…</span>
-                  </div>
-                  <span className="spacer" />
-                  <span className="tiny muted">{relativeTime(device.last_seen_at)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
+      </Stack>
     </Page>
   );
 }
@@ -827,6 +875,12 @@ export function OverviewPage() {
  * ============================================================ */
 
 type CheckState = 'ok' | 'warn' | 'fail' | 'run';
+
+function dotClass(state: CheckState): string {
+  if (state === 'fail') return 'tp-status-dot is-error';
+  if (state === 'warn' || state === 'run') return 'tp-status-dot is-warn';
+  return 'tp-status-dot';
+}
 
 export function StatusPage() {
   const { user, session, isGuest, loading: authLoading } = useAuth();
@@ -877,7 +931,9 @@ export function StatusPage() {
         } else {
           const row = data as Record<string, unknown>;
           setDatasetState(row.status === 'published' ? 'ok' : 'warn');
-          setDatasetDetail(`${String(row.title ?? '辞书')} · v${String(row.version ?? '?')} · ${String(row.entry_count ?? '?')} 词 · ${String(row.status ?? '未知')}`);
+          setDatasetDetail(
+            `${String(row.title ?? '辞书')} · v${String(row.version ?? '?')} · ${String(row.entry_count ?? '?')} 词 · ${String(row.status ?? '未知')}`,
+          );
         }
       } catch (err) {
         if (!active) return;
@@ -899,66 +955,93 @@ export function StatusPage() {
   const stateLabel: Record<CheckState, string> = { ok: '正常', warn: '注意', fail: '异常', run: '检查中' };
 
   return (
-    <Page narrow>
-      <PageTitle title="运行状态" sub="客户端环境与后端连接自检" />
-      <section className="card card-flush">
-        <div className="status-list">
-          <div className="status-row">
-            <span className="status-name">Supabase 连接</span>
-            <span className="status-value">{url ? `已配置 · ${projectRef}` : '未配置'}</span>
-            <span className={`status-dot ${url ? 'dot-ok' : 'dot-fail'}`} title={url ? '已配置' : '未配置'} />
+    <Page width="narrow">
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="STATUS"
+          title="运行状态"
+          description="客户端环境与后端连接自检"
+          actions={
+            <Inline gap="sm">
+              <ButtonLink to="/overview" size="sm">
+                返回总览
+              </ButtonLink>
+              <Button size="sm" onClick={() => window.location.reload()}>
+                重新检查
+              </Button>
+            </Inline>
+          }
+        />
+
+        <Card padded={false}>
+          <div className="tp-status-grid">
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">Supabase 连接</span>
+              <span className="tp-status-item__value">
+                {url ? `已配置 · ${projectRef}` : '未配置'}
+                <span className={url ? 'tp-status-dot' : 'tp-status-dot is-error'} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">客户端密钥</span>
+              <span className="tp-status-item__value">
+                {import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? '已注入' : '缺失'}
+                <span className={import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? 'tp-status-dot' : 'tp-status-dot is-error'} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">登录状态</span>
+              <span className="tp-status-item__value">
+                {authLoading ? '读取中…' : user ? (isGuest ? '匿名访客' : user.email ?? '已登录') : '未登录'}
+                <span className={user ? 'tp-status-dot' : 'tp-status-dot is-warn'} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">会话有效期</span>
+              <span className="tp-status-item__value">
+                {session?.expires_at ? formatDate(new Date(session.expires_at * 1000), true) : '—'}
+                <span className={session ? 'tp-status-dot' : 'tp-status-dot is-warn'} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">网络</span>
+              <span className="tp-status-item__value">
+                {online ? '在线' : '离线'}
+                <span className={online ? 'tp-status-dot' : 'tp-status-dot is-error'} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">本地辞书</span>
+              <span className="tp-status-item__value">
+                {dictDetail}
+                <span className={dotClass(dictState)} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">内容数据集</span>
+              <span className="tp-status-item__value">
+                {datasetDetail}
+                <span className={dotClass(datasetState)} />
+              </span>
+            </div>
+            <div className="tp-status-item">
+              <span className="tp-status-item__label">客户端版本</span>
+              <span className="tp-status-item__value">
+                TAPIN 0.1.0 · React 19 / Vite 6
+                <span className="tp-status-dot" />
+              </span>
+            </div>
           </div>
-          <div className="status-row">
-            <span className="status-name">客户端密钥</span>
-            <span className="status-value">{import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? '已注入（不在页面展示）' : '缺失'}</span>
-            <span className={`status-dot ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? 'dot-ok' : 'dot-fail'}`} />
-          </div>
-          <div className="status-row">
-            <span className="status-name">登录状态</span>
-            <span className="status-value">
-              {authLoading ? '读取中…' : user ? (isGuest ? '匿名访客' : `已登录 · ${user.email ?? ''}`) : '未登录'}
-            </span>
-            <span className={`status-dot ${user ? 'dot-ok' : 'dot-warn'}`} />
-          </div>
-          <div className="status-row">
-            <span className="status-name">会话有效期</span>
-            <span className="status-value">{session?.expires_at ? formatDate(new Date(session.expires_at * 1000), true) : '—'}</span>
-            <span className={`status-dot ${session ? 'dot-ok' : 'dot-warn'}`} />
-          </div>
-          <div className="status-row">
-            <span className="status-name">网络</span>
-            <span className="status-value">{online ? '在线' : '离线'}</span>
-            <span className={`status-dot ${online ? 'dot-ok' : 'dot-fail'}`} />
-          </div>
-          <div className="status-row">
-            <span className="status-name">本地辞书</span>
-            <span className="status-value">{dictDetail}</span>
-            <span className={`status-dot dot-${dictState === 'ok' ? 'ok' : dictState === 'fail' ? 'fail' : 'warn'}`} />
-          </div>
-          <div className="status-row">
-            <span className="status-name">内容数据集</span>
-            <span className="status-value">{datasetDetail}</span>
-            <span className={`status-dot dot-${datasetState === 'ok' ? 'ok' : datasetState === 'fail' ? 'fail' : 'warn'}`} />
-          </div>
-          <div className="status-row">
-            <span className="status-name">客户端版本</span>
-            <span className="status-value">TAPIN 0.1.0 · React 19 / Vite 6</span>
-            <span className="status-dot dot-ok" />
-          </div>
-        </div>
-      </section>
-      <Notice tone="info">
-        状态页只展示配置是否存在，不显示任何密钥内容。若密钥缺失，应用会在启动时直接提示。
-      </Notice>
-      <div className="row">
-        <Link className="btn btn-sm" to="/overview">
-          返回总览
-        </Link>
-        <button className="btn btn-sm" type="button" onClick={() => window.location.reload()}>
-          重新检查
-        </button>
-      </div>
-      <p className="tiny muted">状态标识：{Object.values(stateLabel).join(' / ')}</p>
+        </Card>
+
+        <Notice tone="info">
+          状态页只展示配置是否存在，不显示任何密钥内容。若密钥缺失，应用会在启动时直接提示。
+        </Notice>
+
+        <p className="tp-caption">
+          状态标识：{Object.values(stateLabel).join(' / ')}。绿色正常，黄色注意，红色异常。
+        </p>
+      </Stack>
     </Page>
   );
 }

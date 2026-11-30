@@ -1,7 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Page } from '../components/AppShell';
-import { Notice, PageTitle } from '../components/ui';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
+import {
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  Inline,
+  List,
+  ListRow,
+  Notice,
+  Page,
+  PageHeader,
+  Spinner,
+  Stack,
+  TextArea,
+} from '../ui';
 import { supabase } from '../lib/supabase';
 import { errorMessage, formatDate, localDateKey, relativeTime } from '../lib/utils';
 
@@ -51,7 +64,11 @@ export function AiPage() {
     (async () => {
       try {
         const [threadResult, usageResult] = await Promise.all([
-          supabase.from('ai_threads').select('id,title,archived,last_message_at,created_at').eq('archived', false).order('last_message_at', { ascending: false }),
+          supabase
+            .from('ai_threads')
+            .select('id,title,archived,last_message_at,created_at')
+            .eq('archived', false)
+            .order('last_message_at', { ascending: false }),
           supabase.from('ai_usage_daily').select('requests').eq('usage_date', localDateKey()).maybeSingle(),
         ]);
         if (threadResult.error) throw threadResult.error;
@@ -169,7 +186,11 @@ export function AiPage() {
         .update({ title: nextTitle, last_message_at: new Date().toISOString() })
         .eq('id', threadId);
       if (!touchError) {
-        setThreads((prev) => prev.map((item) => (item.id === threadId ? { ...item, title: nextTitle, last_message_at: new Date().toISOString() } : item)));
+        setThreads((prev) =>
+          prev.map((item) =>
+            item.id === threadId ? { ...item, title: nextTitle, last_message_at: new Date().toISOString() } : item,
+          ),
+        );
       }
 
       let reply = FALLBACK_TEXT;
@@ -216,7 +237,7 @@ export function AiPage() {
     }
   }
 
-  function onKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+  function onKeyDown(event: ReactKeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       void send(input);
@@ -224,133 +245,147 @@ export function AiPage() {
   }
 
   return (
-    <Page className="ai-page">
-      <PageTitle
-        title="AI 助手"
-        sub="日语答疑、例句与练习建议。对话只对当前账号可见。"
-        action={
-          <button className="btn btn-primary btn-sm" type="button" onClick={() => void newThread()}>
-            新对话
-          </button>
-        }
-      />
-      {error ? <Notice tone="error">{error}</Notice> : null}
-      {notice ? <Notice tone="warning">{notice}</Notice> : null}
-      {aiAvailable === false ? (
-        <Notice tone="info">
-          云端 AI 模型尚未配置，当前会保存你的提问并返回离线提示。配置说明见{' '}
-          <Link className="link" to="/status">
-            运行状态
-          </Link>
-          。
-        </Notice>
-      ) : null}
+    <Page>
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="AI"
+          title="AI 助手"
+          description="日语答疑、例句与练习建议。对话只对当前账号可见。"
+          actions={
+            <Button variant="primary" size="sm" onClick={() => void newThread()}>
+              新对话
+            </Button>
+          }
+        />
 
-      <div className="ai-layout">
-        <aside className="card card-flush ai-threads">
-          <div className="ai-thread-head">
-            <span className="small muted">对话记录</span>
-            <span className="spacer" />
-            <span className="badge">今日 {usage} 次</span>
-          </div>
-          {loading ? (
-            <div className="empty">
-              <div className="spinner" />
-            </div>
-          ) : threads.length === 0 ? (
-            <div className="empty">
-              <div className="small muted">还没有对话</div>
-            </div>
-          ) : (
-            <ul className="ai-thread-list">
-              {threads.map((thread) => (
-                <li key={thread.id}>
-                  <button
-                    type="button"
-                    className={`ai-thread${activeId === thread.id ? ' active' : ''}`}
-                    onClick={() => setActiveId(thread.id)}
-                  >
-                    <span className="ai-thread-title">{thread.title}</span>
-                    <span className="tiny muted">{relativeTime(thread.last_message_at)}</span>
-                  </button>
-                  {activeId === thread.id ? (
-                    <button className="ai-thread-archive" type="button" onClick={() => void archive(thread)}>
-                      归档
-                    </button>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          )}
-        </aside>
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {notice ? <Notice tone="warning">{notice}</Notice> : null}
+        {aiAvailable === false ? (
+          <Notice tone="info">
+            <Inline gap="sm" justify="between" wrap>
+              <span>云端 AI 模型尚未配置，当前会保存你的提问并返回离线提示。</span>
+              <ButtonLink to="/status" size="sm">
+                查看运行状态
+              </ButtonLink>
+            </Inline>
+          </Notice>
+        ) : null}
 
-        <section className="card ai-chat">
-          <div className="ai-chat-head">
-            <div>
-              <div className="card-title">{activeThread?.title ?? 'AI 学习助手'}</div>
-              <div className="tiny muted">
-                {activeThread ? `创建于 ${formatDate(activeThread.created_at)}` : '选择或新建一个对话'}
+        <div className="tp-notes-layout tp-ai-layout">
+          <Card padded={false}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '12px 16px',
+                borderBottom: '1px solid var(--border-secondary)',
+              }}
+            >
+              <span className="tp-small tp-muted">对话记录</span>
+              <span className="tp-caption" style={{ marginLeft: 'auto' }}>
+                今日 {usage} 次
+              </span>
+            </div>
+            {loading ? (
+              <div style={{ display: 'grid', placeItems: 'center', padding: 32 }}>
+                <Spinner label="加载对话" />
               </div>
-            </div>
-            <span className="spacer" />
-            <span className={`badge ${aiAvailable === false ? 'badge-warn' : 'badge-brand'}`}>
-              {aiAvailable === false ? '离线模式' : aiAvailable ? '在线' : '待连接'}
-            </span>
-          </div>
-
-          <div className="ai-messages" ref={scrollRef}>
-            {messages.length === 0 ? (
-              <div className="ai-welcome">
-                <div className="ai-orb">AI</div>
-                <h2>今天想练什么？</h2>
-                <p className="small muted">选一个话题开始，或者直接输入你的问题。</p>
-                <div className="ai-starters">
-                  {STARTERS.map((starter) => (
-                    <button key={starter} type="button" className="ai-starter" onClick={() => setInput(starter)}>
-                      {starter}
-                    </button>
-                  ))}
-                </div>
-              </div>
+            ) : threads.length === 0 ? (
+              <p className="tp-small tp-muted" style={{ padding: '16px' }}>
+                还没有对话，点击右上角「新对话」开始。
+              </p>
             ) : (
-              messages.map((message) => (
-                <div key={message.id} className={`ai-message ai-${message.role}`}>
-                  <div className="ai-bubble">
-                    {message.content?.text ?? ''}
-                    <div className="ai-time">{relativeTime(message.created_at)}</div>
+              <List>
+                {threads.map((thread) => (
+                  <ListRow
+                    key={thread.id}
+                    active={activeId === thread.id}
+                    onClick={() => setActiveId(thread.id)}
+                    title={thread.title}
+                    meta={relativeTime(thread.last_message_at)}
+                  />
+                ))}
+              </List>
+            )}
+          </Card>
+
+          <div className="tp-chat">
+            <div className="tp-chat__head">
+              <div className="tp-chat__id">
+                <div>
+                  <div className="tp-chat__title">{activeThread?.title ?? 'AI 学习助手'}</div>
+                  <div className="tp-chat__sub">
+                    {activeThread ? `创建于 ${formatDate(activeThread.created_at)}` : '选择或新建一个对话'}
                   </div>
                 </div>
-              ))
-            )}
-            {busy ? (
-              <div className="ai-message ai-assistant">
-                <div className="ai-bubble ai-thinking">
-                  <span className="spinner" />
-                  正在组织回答…
-                </div>
               </div>
-            ) : null}
-          </div>
+              <Inline gap="xs">
+                <Badge tone={aiAvailable === false ? 'warning' : aiAvailable ? 'success' : 'brand'}>
+                  {aiAvailable === false ? '离线模式' : aiAvailable ? '在线' : '待连接'}
+                </Badge>
+                {activeThread ? (
+                  <Button variant="ghost" size="sm" onClick={() => void archive(activeThread)}>
+                    归档
+                  </Button>
+                ) : null}
+              </Inline>
+            </div>
 
-          <div className="ai-composer">
-            <textarea
-              className="input textarea"
-              rows={2}
-              placeholder="用中文或日语提问，Enter 发送，Shift+Enter 换行"
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              onKeyDown={onKeyDown}
-              maxLength={2000}
-            />
-            <button className="btn btn-primary" type="button" onClick={() => void send(input)} disabled={busy || !input.trim()}>
-              发送
-            </button>
+            <div className="tp-chat__log" ref={scrollRef}>
+              {messages.length === 0 ? (
+                <div className="tp-chat__empty">
+                  <p className="tp-card-title">今天想练什么？</p>
+                  <p style={{ marginTop: 6 }}>选一个话题开始，或者直接输入你的问题。</p>
+                  <Stack gap="xs">
+                    {STARTERS.map((starter) => (
+                      <Button key={starter} variant="outline" size="sm" block onClick={() => setInput(starter)}>
+                        {starter}
+                      </Button>
+                    ))}
+                  </Stack>
+                </div>
+              ) : (
+                messages.map((message) => {
+                  const own = message.role === 'user';
+                  return (
+                    <div key={message.id} className={`tp-msg${own ? ' is-mine' : ''}`}>
+                      <div className="tp-msg__meta">
+                        {own ? '我' : message.role === 'assistant' ? 'AI 助手' : '系统'} ·{' '}
+                        {relativeTime(message.created_at)}
+                      </div>
+                      <div className="tp-msg__bubble">{message.content?.text ?? ''}</div>
+                    </div>
+                  );
+                })
+              )}
+              {busy ? (
+                <div className="tp-msg">
+                  <div className="tp-msg__meta">AI 助手</div>
+                  <div className="tp-msg__bubble">正在组织回答…</div>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="tp-chat__composer">
+              <TextArea
+                rows={2}
+                maxLength={2000}
+                placeholder="用中文或日语提问，Enter 发送，Shift+Enter 换行"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                onKeyDown={onKeyDown}
+              />
+              <Button variant="primary" type="button" onClick={() => void send(input)} disabled={busy || !input.trim()}>
+                发送
+              </Button>
+            </div>
+            <p className="tp-caption" style={{ padding: '8px 14px', borderTop: '1px solid var(--border-secondary)' }}>
+              AI 回复仅供学习参考；重要语法请以教材与辞书为准。今日已使用 {usage} 次。
+            </p>
           </div>
-          <div className="tiny muted">
-            AI 回复仅供学习参考；重要语法请以教材与辞书为准。今日已使用 {usage} 次。
-          </div>
-        </section>
-      </div>
+        </div>
+      </Stack>
     </Page>
   );
 }

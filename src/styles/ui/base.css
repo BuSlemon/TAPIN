@@ -1,0 +1,231 @@
+/* TAPIN UI · 基础层
+ * 新表现层唯一入口。仅消费 tokens.css 语义变量，禁止私有色值。
+ * 与已退役的 app.css 无任何选择器、变量或结构继承关系。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--t-font-cn);
+  font-size: var(--t-fs-body);
+  line-height: var(--t-lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--t-fw-semibold);
+  line-height: var(--t-lh-heading);
+  letter-spacing: var(--t-ls-title);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-primary);
+}
+
+::selection {
+  background: var(--t-brand);
+  color: var(--text-on-brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tp-icon {
+  flex: none;
+  pointer-events: none;
+}
+
+/* 文本工具 */
+.tp-muted {
+  color: var(--text-secondary);
+}
+
+.tp-dim {
+  color: var(--text-tertiary);
+}
+
+.tp-small {
+  font-size: var(--t-fs-sm);
+  color: var(--text-secondary);
+}
+
+.tp-caption {
+  font-size: var(--t-fs-xs);
+  color: var(--text-tertiary);
+  letter-spacing: var(--t-ls-label);
+}
+
+.tp-copy {
+  font-size: var(--t-fs-sm);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.tp-strong {
+  font-weight: var(--t-fw-semibold);
+}
+
+.tp-num {
+  font-family: var(--t-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-ja {
+  font-family: var(--t-font-ja);
+}
+
+.tp-en {
+  font-family: var(--t-font-en);
+}
+
+.tp-nowrap {
+  white-space: nowrap;
+}
+
+.tp-break {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tp-link {
+  color: var(--accent-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.tp-link:hover {
+  color: var(--text-primary);
+}
+
+.tp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tp-skip {
+  position: fixed;
+  left: 12px;
+  top: -48px;
+  z-index: var(--t-z-toast);
+  padding: 10px 16px;
+  border-radius: var(--t-cut-sm);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: var(--t-fs-sm);
+  transition: top var(--t-dur-2) var(--t-ease-out);
+}
+
+.tp-skip:focus {
+  top: 12px;
+}
+
+/* 滚动条：细、低对比 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-primary) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

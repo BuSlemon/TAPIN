@@ -1,7 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Page } from '../components/AppShell';
-import { Notice, PageTitle } from '../components/ui';
+import type { FormEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Field,
+  Grid,
+  Icon,
+  Inline,
+  Notice,
+  Page,
+  PageHeader,
+  Select,
+  Spinner,
+  Stack,
+  TextArea,
+  TextInput,
+} from '../ui';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
 import { errorMessage, formatDate, relativeTime } from '../lib/utils';
@@ -60,7 +78,7 @@ export function CommunityPage() {
     return rooms.filter((room) => `${room.name} ${room.topic}`.toLowerCase().includes(q));
   }, [rooms, search]);
 
-  async function create(event: React.FormEvent) {
+  async function create(event: FormEvent) {
     event.preventDefault();
     setError('');
     setMessage('');
@@ -105,126 +123,149 @@ export function CommunityPage() {
 
   return (
     <Page>
-      <PageTitle
-        title="学习社区"
-        sub="创建或加入学习房间，和大家一起用日语交流。"
-        action={
-          <button className="btn btn-primary btn-sm" type="button" onClick={() => setShowCreate((prev) => !prev)}>
-            {showCreate ? '收起' : '创建房间'}
-          </button>
-        }
-      />
-      {error ? <Notice tone="error">{error}</Notice> : null}
-      {message ? <Notice tone="success">{message}</Notice> : null}
+      <Stack gap="lg">
+        <PageHeader
+          eyebrow="COMMUNITY"
+          title="学习社区"
+          description="创建或加入学习房间，和大家一起用日语交流。"
+          actions={
+            <Button variant="primary" size="sm" onClick={() => setShowCreate((prev) => !prev)}>
+              {showCreate ? '收起' : '创建房间'}
+            </Button>
+          }
+        />
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {message ? <Notice tone="success">{message}</Notice> : null}
 
-      {showCreate ? (
-        <form className="card stack" onSubmit={create}>
-          <h2 className="card-title">创建学习房间</h2>
-          <div className="grid-2">
-            <label className="label">
-              房间名称 *
-              <input
-                className="input"
-                maxLength={60}
-                placeholder="例如：N4 听力打卡"
-                value={form.name}
-                onChange={(event) => setForm({ ...form, name: event.target.value })}
+        {showCreate ? (
+          <Card>
+            <form onSubmit={create}>
+              <Stack gap="md">
+                <h2 className="tp-card-title">创建学习房间</h2>
+                <Grid cols={2}>
+                  <Field label="房间名称" htmlFor="room-name" hint="必填，最多 60 字">
+                    <TextInput
+                      id="room-name"
+                      maxLength={60}
+                      placeholder="例如：N4 听力打卡"
+                      value={form.name}
+                      onChange={(event) => setForm({ ...form, name: event.target.value })}
+                    />
+                  </Field>
+                  <Field label="可见性" htmlFor="room-visibility">
+                    <Select
+                      id="room-visibility"
+                      value={form.visibility}
+                      onChange={(event) =>
+                        setForm({ ...form, visibility: event.target.value as 'public' | 'private' })
+                      }
+                    >
+                      <option value="public">公开房间</option>
+                      <option value="private">私有房间</option>
+                    </Select>
+                  </Field>
+                </Grid>
+                <Field label="话题" htmlFor="room-topic" hint="最多 120 字">
+                  <TextInput
+                    id="room-topic"
+                    maxLength={120}
+                    placeholder="这个房间聊什么？"
+                    value={form.topic}
+                    onChange={(event) => setForm({ ...form, topic: event.target.value })}
+                  />
+                </Field>
+                <p className="tp-small tp-muted">创建者自动成为房主；私有房间只有房主可以拉人进入。</p>
+                <div>
+                  <Button type="submit" variant="primary" disabled={busy}>
+                    {busy ? '创建中…' : '创建并进入'}
+                  </Button>
+                </div>
+              </Stack>
+            </form>
+          </Card>
+        ) : null}
+
+        <Card>
+          <Stack gap="sm">
+            <div className="tp-search">
+              <Icon name="search" size={18} />
+              <TextInput
+                aria-label="搜索房间"
+                placeholder="搜索房间名称或话题"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
               />
-            </label>
-            <label className="label">
-              可见性
-              <select
-                className="input"
-                value={form.visibility}
-                onChange={(event) => setForm({ ...form, visibility: event.target.value as 'public' | 'private' })}
-              >
-                <option value="public">公开房间</option>
-                <option value="private">私有房间</option>
-              </select>
-            </label>
+              {search ? (
+                <Button variant="ghost" size="sm" onClick={() => setSearch('')}>
+                  清空
+                </Button>
+              ) : null}
+            </div>
+            <p className="tp-small tp-muted">
+              共 {filtered.length} 个可见房间 · 我加入了 {joined.size} 个
+            </p>
+          </Stack>
+        </Card>
+
+        {loading ? (
+          <div style={{ display: 'grid', placeItems: 'center', padding: 48 }}>
+            <Spinner label="加载房间" />
           </div>
-          <label className="label">
-            话题
-            <input
-              className="input"
-              maxLength={120}
-              placeholder="这个房间聊什么？"
-              value={form.topic}
-              onChange={(event) => setForm({ ...form, topic: event.target.value })}
+        ) : filtered.length === 0 ? (
+          <Card>
+            <EmptyState
+              title="还没有房间"
+              hint="创建第一个学习房间，邀请朋友一起打卡。"
+              icon="users"
+              action={
+                <Button size="sm" onClick={() => setShowCreate(true)}>
+                  创建房间
+                </Button>
+              }
             />
-          </label>
-          <div className="small muted">创建者自动成为房主；私有房间只有房主可以拉人进入。</div>
-          <button className="btn btn-primary" type="submit" disabled={busy}>
-            {busy ? '创建中…' : '创建并进入'}
-          </button>
-        </form>
-      ) : null}
-
-      <section className="card">
-        <div className="search-box">
-          <span className="search-icon" aria-hidden>
-            ⌕
-          </span>
-          <input
-            className="input search-input"
-            placeholder="搜索房间名称或话题"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </div>
-        <div className="small muted">
-          共 {filtered.length} 个可见房间 · 我加入了 {joined.size} 个
-        </div>
-      </section>
-
-      {loading ? (
-        <div className="center-screen">
-          <div className="spinner" />
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="card empty">
-          <div className="empty-icon">室</div>
-          <div className="card-title">还没有房间</div>
-          <div className="small muted">创建第一个学习房间，邀请朋友一起打卡。</div>
-          <button className="btn btn-sm" type="button" onClick={() => setShowCreate(true)}>
-            创建房间
-          </button>
-        </div>
-      ) : (
-        <div className="room-grid">
-          {filtered.map((room) => {
-            const isMember = joined.has(room.id);
-            const isOwner = room.owner_id === user?.id;
-            return (
-              <div key={room.id} className="card room-card">
-                <div className="row">
-                  <span className={`badge ${room.visibility === 'private' ? 'badge-warn' : 'badge-brand'}`}>
-                    {room.visibility === 'private' ? '私有' : '公开'}
-                  </span>
-                  {isOwner ? <span className="badge">房主</span> : isMember ? <span className="badge badge-success">已加入</span> : null}
-                  <span className="spacer" />
-                  <span className="tiny muted">{room.member_count} 人</span>
-                </div>
-                <h3 className="room-name">{room.name}</h3>
-                <p className="small muted room-topic">{room.topic || '暂无话题介绍'}</p>
-                <div className="row">
-                  <span className="tiny muted">创建于 {formatDate(room.created_at)}</span>
-                  <span className="spacer" />
-                  {isMember ? (
-                    <Link className="btn btn-sm btn-primary" to={`/community/${room.id}`}>
-                      进入
-                    </Link>
-                  ) : (
-                    <button className="btn btn-sm" type="button" onClick={() => void join(room)} disabled={busy}>
-                      加入
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+          </Card>
+        ) : (
+          <Grid cols={2}>
+            {filtered.map((room) => {
+              const isMember = joined.has(room.id);
+              const isOwner = room.owner_id === user?.id;
+              return (
+                <Card key={room.id}>
+                  <Stack gap="sm">
+                    <Inline gap="xs">
+                      <Badge tone={room.visibility === 'private' ? 'warning' : 'brand'}>
+                        {room.visibility === 'private' ? '私有' : '公开'}
+                      </Badge>
+                      {isOwner ? <Badge>房主</Badge> : isMember ? <Badge tone="success">已加入</Badge> : null}
+                      <span className="tp-caption" style={{ marginLeft: 'auto' }}>
+                        {room.member_count} 人
+                      </span>
+                    </Inline>
+                    <div>
+                      <h3 className="tp-card-title">{room.name}</h3>
+                      <p className="tp-small tp-muted" style={{ marginTop: 4 }}>
+                        {room.topic || '暂无话题介绍'}
+                      </p>
+                    </div>
+                    <Inline justify="between">
+                      <span className="tp-caption">创建于 {formatDate(room.created_at)}</span>
+                      {isMember ? (
+                        <ButtonLink to={`/community/${room.id}`} size="sm" variant="primary">
+                          进入
+                        </ButtonLink>
+                      ) : (
+                        <Button size="sm" onClick={() => void join(room)} disabled={busy}>
+                          加入
+                        </Button>
+                      )}
+                    </Inline>
+                  </Stack>
+                </Card>
+              );
+            })}
+          </Grid>
+        )}
+      </Stack>
     </Page>
   );
 }
@@ -382,9 +423,9 @@ export function RoomPage() {
 
   if (loading) {
     return (
-      <Page narrow>
-        <div className="center-screen">
-          <div className="spinner" />
+      <Page width="narrow">
+        <div style={{ display: 'grid', placeItems: 'center', minHeight: '50vh' }}>
+          <Spinner label="加载房间" />
         </div>
       </Page>
     );
@@ -392,15 +433,22 @@ export function RoomPage() {
 
   if (!room) {
     return (
-      <Page narrow>
-        <PageTitle title="房间" action={<Link className="btn btn-sm" to="/community">返回社区</Link>} />
-        <div className="card empty">
-          <div className="card-title">房间不存在或无权访问</div>
-          <div className="small muted">私有房间只有成员可以进入。</div>
-          <Link className="btn btn-sm" to="/community">
-            浏览公开房间
-          </Link>
-        </div>
+      <Page width="narrow">
+        <Stack gap="lg">
+          <PageHeader eyebrow="COMMUNITY" title="房间" backTo="/community" backLabel="返回社区" />
+          <Card>
+            <EmptyState
+              title="房间不存在或无权访问"
+              hint="私有房间只有成员可以进入。"
+              icon="lock"
+              action={
+                <ButtonLink to="/community" size="sm">
+                  浏览公开房间
+                </ButtonLink>
+              }
+            />
+          </Card>
+        </Stack>
       </Page>
     );
   }
@@ -408,107 +456,109 @@ export function RoomPage() {
   const isOwner = room.owner_id === user?.id;
 
   return (
-    <Page className="room-page">
-      <div className="row">
-        <Link className="btn btn-ghost btn-sm" to="/community">
-          ← 社区
-        </Link>
-        <span className="spacer" />
-        {isOwner ? (
-          <button className="btn btn-ghost btn-sm" type="button" onClick={() => void removeRoom()}>
-            删除房间
-          </button>
-        ) : isMember ? (
-          <button className="btn btn-ghost btn-sm" type="button" onClick={() => void leave()}>
-            退出房间
-          </button>
+    <Page>
+      <Stack gap="md">
+        <PageHeader
+          eyebrow="ROOM"
+          title={room.name}
+          description={room.topic || '暂无话题介绍'}
+          backTo="/community"
+          backLabel="社区"
+          actions={
+            isOwner ? (
+              <Button variant="ghost" size="sm" onClick={() => void removeRoom()}>
+                删除房间
+              </Button>
+            ) : isMember ? (
+              <Button variant="ghost" size="sm" onClick={() => void leave()}>
+                退出房间
+              </Button>
+            ) : undefined
+          }
+        />
+
+        {error ? <Notice tone="error">{error}</Notice> : null}
+
+        {!isMember ? (
+          <Card>
+            <Inline justify="between" wrap>
+              <div>
+                <div className="tp-card-title">你还不是这个房间的成员</div>
+                <p className="tp-small tp-muted" style={{ marginTop: 4 }}>
+                  加入后即可发言，并收到实时消息。
+                </p>
+              </div>
+              <Button variant="primary" onClick={() => void join()} disabled={busy}>
+                加入房间
+              </Button>
+            </Inline>
+          </Card>
         ) : null}
-      </div>
 
-      <section className="card room-head">
-        <div className="row">
-          <div>
-            <h1 className="room-title">{room.name}</h1>
-            <div className="small muted">{room.topic || '暂无话题介绍'}</div>
-          </div>
-          <span className="spacer" />
-          <div className="stack-sm" style={{ justifyItems: 'end', gap: 2 }}>
-            <span className={`badge ${room.visibility === 'private' ? 'badge-warn' : 'badge-brand'}`}>
-              {room.visibility === 'private' ? '私有' : '公开'}
-            </span>
-            <span className="tiny muted">{room.member_count} 人</span>
-          </div>
-        </div>
-        {status ? <div className="tiny muted">{status}</div> : null}
-      </section>
-
-      {error ? <Notice tone="error">{error}</Notice> : null}
-
-      {!isMember ? (
-        <section className="card join-banner">
-          <div>
-            <div className="card-title">你还不是这个房间的成员</div>
-            <div className="small muted">加入后即可发言，并收到实时消息。</div>
-          </div>
-          <button className="btn btn-primary" type="button" onClick={() => void join()} disabled={busy}>
-            加入房间
-          </button>
-        </section>
-      ) : null}
-
-      <section className="card card-flush chat-card">
-        <div className="chat-messages" ref={scrollRef}>
-          {messages.length === 0 ? (
-            <div className="empty">
-              <div className="card-title">还没有消息</div>
-              <div className="small muted">说点什么，打个招呼吧。</div>
+        <div className="tp-chat">
+          <div className="tp-chat__head">
+            <div className="tp-chat__id">
+              <div>
+                <div className="tp-chat__title">{room.name}</div>
+                <div className="tp-chat__sub">{status || '消息通过 Supabase Realtime 实时同步'}</div>
+              </div>
             </div>
-          ) : (
-            messages.map((message) => {
-              const own = message.user_id === user?.id;
-              const text = message.body?.text ?? '';
-              return (
-                <div key={message.id} className={`chat-row${own ? ' own' : ''}`}>
-                  <div className="chat-avatar">{own ? '我' : message.kind === 'ai' ? 'AI' : '学'}</div>
-                  <div className="chat-bubble-wrap">
-                    <div className="chat-meta">
-                      <span>{own ? '我' : message.kind === 'ai' ? 'AI 助手' : `成员 ${message.user_id?.slice(0, 4) ?? '—'}`}</span>
-                      <span className="tiny muted">{relativeTime(message.created_at)}</span>
+            <Inline gap="xs">
+              <Badge tone={room.visibility === 'private' ? 'warning' : 'brand'}>
+                {room.visibility === 'private' ? '私有' : '公开'}
+              </Badge>
+              <Badge>{room.member_count} 人</Badge>
+            </Inline>
+          </div>
+
+          <div className="tp-chat__log" ref={scrollRef}>
+            {messages.length === 0 ? (
+              <div className="tp-chat__empty">还没有消息，说点什么，打个招呼吧。</div>
+            ) : (
+              messages.map((message) => {
+                const own = message.user_id === user?.id;
+                const text = message.body?.text ?? '';
+                return (
+                  <div key={message.id} className={`tp-msg${own ? ' is-mine' : ''}`}>
+                    <div className="tp-msg__meta">
+                      {own ? '我' : message.kind === 'ai' ? 'AI 助手' : `成员 ${message.user_id?.slice(0, 4) ?? '—'}`} ·{' '}
+                      {relativeTime(message.created_at)}
                     </div>
-                    <div className={`chat-bubble${own ? ' own' : ''}`}>{text}</div>
+                    <div className="tp-msg__bubble">{text}</div>
                   </div>
-                </div>
-              );
-            })
-          )}
+                );
+              })
+            )}
+          </div>
+
+          <div className="tp-chat__composer">
+            {isMember ? (
+              <>
+                <TextArea
+                  rows={2}
+                  maxLength={4000}
+                  placeholder="输入消息，Enter 发送，Shift+Enter 换行"
+                  value={input}
+                  onChange={(event) => setInput(event.target.value)}
+                  onKeyDown={(event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                      event.preventDefault();
+                      void send();
+                    }
+                  }}
+                />
+                <Button variant="primary" type="button" onClick={() => void send()} disabled={busy || !input.trim()}>
+                  发送
+                </Button>
+              </>
+            ) : (
+              <p className="tp-small tp-muted">加入房间后即可参与讨论。</p>
+            )}
+          </div>
         </div>
-        <div className="chat-composer">
-          {isMember ? (
-            <>
-              <textarea
-                className="input textarea"
-                rows={2}
-                maxLength={4000}
-                placeholder="输入消息，Enter 发送，Shift+Enter 换行"
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.shiftKey) {
-                    event.preventDefault();
-                    void send();
-                  }
-                }}
-              />
-              <button className="btn btn-primary" type="button" onClick={() => void send()} disabled={busy || !input.trim()}>
-                发送
-              </button>
-            </>
-          ) : (
-            <div className="small muted">加入房间后即可参与讨论。</div>
-          )}
-        </div>
-      </section>
-      <div className="tiny muted">消息通过 Supabase Realtime 实时同步；请遵守社区规范，友善交流。</div>
+
+        <p className="tp-caption">请遵守社区规范，友善交流。</p>
+      </Stack>
     </Page>
   );
 }

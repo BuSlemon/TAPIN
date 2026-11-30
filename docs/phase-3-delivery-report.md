@@ -8,7 +8,7 @@
 - 全新 TAPIN 已在原 Supabase 项目上完成初始化，旧业务数据与账号为零，结构与策略全部按新规划重建。
 - Web 前端已完成开发、构建、验收并部署到 TRAE 云端，支持前端路由直达与刷新。
 - 线上地址：<https://37mvb1mf34khbm5dqqu.traesite.cn>
-- 站点 ID：`37mvb1mf34khbm5dqqu`；当前部署 ID：`dep_6b0d36f6eb34f9ab5f1e1c3d`；可见性：所有人可见。
+- 站点 ID：`37mvb1mf34khbm5dqqu`；当前部署 ID：`dep_6b0d468a6fb8f10976ffe4db`；可见性：所有人可见。
 - Supabase Project Ref：`dkbomfnzpqtilfjztwpa`；URL：`https://dkbomfnzpqtilfjztwpa.supabase.co`（密钥不下发到文档）。
 
 ## 2. Supabase 初始化结果
@@ -138,3 +138,23 @@ select app.generate_scheduled_notifications();
 | 辞书规模 | 200 词 | 架构支持版本化数据集，可继续扩充词库与例句 |
 
 以上为当前交付边界。AI 密钥、Android 打包与 Web Push 均需要额外的外部条件或独立迭代，不改变现有 Web 产品的可用性。
+
+## 8. 旧表现层退役与全量重建（2026-11-30）
+
+按“Legacy Audit → 旧实现退役 → 全新架构重建 → 功能迁移 → 旧代码清理 → 完整验收”执行，未采用套皮、CSS 覆盖或新旧并存。
+
+| 项目 | 结果 |
+| --- | --- |
+| 旧实现删除 | `src/styles/app.css`、`src/components/AppShell.tsx`、`src/components/ui.tsx`、`src/components/icons.tsx` |
+| 旧引用 | 全局检索 0 命中；`src/components` 目录为空 |
+| 新组件库 | `src/ui/`（AppFrame、Page、PageHeader、Card、Section、Grid、表单、列表、反馈等） |
+| 新样式系统 | `src/styles/ui.css` 聚合 6 个分层文件，全部 `tp-` 命名空间 |
+| 页面迁移 | 25 条路径全部切换到新架构，查询参数与数据契约不变 |
+| 类型/构建 | `tsc --noEmit`、`npm run build` 通过 |
+| 冒烟 | `smoke-test` 18/18 |
+| 桌面验收 | 账号总览 9 项、运行状态 8 项、社区与 AI 正常；旧类选择器 0；控制台 0 错误 |
+| 移动验收 | 390×844 无横向溢出；Dock 可见；AI composer 位于 Dock 上方（top 533.8 < 786） |
+| 业务回归 | 学习评分、辞书检索、笔记持久化、主题切换、通知均通过 |
+| 测试数据 | 匿名访客账号已清理；正式账号与业务数据未改动 |
+
+验收结论：新版组件树与样式系统独立，旧实现已无运行路径，无重复挂载、无旧动画/样式残留；原有业务能力与数据完整性保持。
