@@ -13,6 +13,7 @@ import {
   Panel,
   Progress,
   Segmented,
+  Select,
   Spinner,
   Stat,
   useConfirm,
@@ -22,6 +23,7 @@ import { useMotionPrefs } from '../motion';
 import { ease, spring } from '../motion/tokens';
 import { definitionPreset, studyPreset } from '../motion/presets';
 import { loadDictionary, type DictEntry } from '../lib/dict';
+import { WORDBOOK_LABELS, loadPlanPrefs, savePlanPrefs, type PlanOrder, type Wordbook } from '../lib/planPrefs';
 import type { Grade } from '../lib/srs';
 import {
   WEEKDAY_LABELS,
@@ -57,6 +59,7 @@ type LocalStats = {
   correct: number;
   durationMs: number;
   mode: Mode;
+  extra: boolean;
 };
 
 const MODE_LABELS: Record<Mode, string> = { new: '学习新词', review: '复习到期', mixed: '混合学习' };
@@ -68,6 +71,20 @@ const MODE_HINTS: Record<Mode, string> = {
 
 function normalizeMode(raw: string | null): Mode {
   return raw === 'new' || raw === 'review' || raw === 'mixed' ? raw : 'mixed';
+}
+
+/** 时长只决定本轮卡片上限，不强制固定词数，也不会自动跳题。 */
+function durationCardCount(minutes: 3 | 5 | 10): number {
+  return minutes === 3 ? 8 : minutes === 5 ? 14 : 28;
+}
+
+function shuffle<T>(input: T[]): T[] {
+  const list = [...input];
+  for (let i = list.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
 }
 
 function statsKey(sessionId: string): string {
@@ -116,6 +133,8 @@ function StudyRunner({ initialMode, review }: { initialMode: Mode; review: boole
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [session, setSession] = useState<{ id: string; cards: QueueCard[]; pool: DictEntry[] } | null>(null);
+  const [minutes, setMinutes] = useState<3 | 5 | 10>(5);
+  const [extra, setExtra] = useState(false);
 
   const reload = useCallback(async () => {
     try {
@@ -140,11 +159,18 @@ function StudyRunner({ initialMode, review }: { initialMode: Mode; review: boole
     setError('');
     setNotice('');
     try {
-      const queue = await buildQueue(mode, plan);
-      if (!queue.length) {
-        setNotice('当前模式下没有可学习的词条。可以调整计划，或先去辞书挑选词条。');
+      const prefs = loadPlanPrefs();
+      let fullQueue = await buildQueue(mode, plan);
+      if (prefs.wordbook !== 'all' && prefs.wordbook !== 'custom') {
+        const level = prefs.wordbook === 'en' ? 'EN' : prefs.wordbook;
+        fullQueue = fullQueue.filter((card) => card.entry.level === level || card.entry.pos === 'en');
+      }
+      if (!fullQueue.length) {
+        setNotice('当前词库与本轮模式没有可学习的词条。可以调整计划或词库设置。');
         return;
       }
+      if (prefs.order === 'random') fullQueue = shuffle(fullQueue);
+      const queue = fullQueue.slice(0, durationCardCount(minutes));
       const dict = await loadDictionary();
       const id = await startSession(mode, plan.id);
       setSession({ id, cards: queue, pool: dict.entries });
@@ -170,6 +196,7 @@ function StudyRunner({ initialMode, review }: { initialMode: Mode; review: boole
         cards={session.cards}
         pool={session.pool}
         mode={mode}
+        extra={extra}
         onExit={() => void exit()}
         onFinish={(id, _durationMs, local) => {
           writeLocalStats(id, local);
@@ -179,7 +206,8 @@ function StudyRunner({ initialMode, review }: { initialMode: Mode; review: boole
     );
   }
 
-  const done = counts.due + Math.min(counts.newAvailable, plan?.daily_new ?? 0);
+  const available = counts.due + Math.min(counts.newAvailable, plan?.daily_new ?? 0);
+  const done = Math.min(available, durationCardCount(minutes));
 
   return (
     <div className="page page--narrow study">
@@ -225,10 +253,32 @@ function StudyRunner({ initialMode, review }: { initialMode: Mode; review: boole
               />
             ) : null}
 
+            <Segmented<'3' | '5' | '10'>
+              value={String(minutes) as '3' | '5' | '10'}
+              onChange={(value) => setMinutes(Number(value) as 3 | 5 | 10)}
+              ariaLabel="学习时长"
+              options={[
+                { value: '3', label: '3 分钟' },
+                { value: '5', label: '5 分钟' },
+                { value: '10', label: '10 分钟' },
+              ]}
+            />
+
+            <button
+              type="button"
+              className={`study-extra${extra ? ' is-on' : ''}`}
+              onClick={() => setExtra((value) => !value)}
+              aria-pressed={extra}
+            >
+              <span className="study-extra__mark" aria-hidden="true" />
+              额外挑战 · N1 难度
+              <em>{extra ? '已开启，全对可达成 101%' : '可选，不影响常规评分'}</em>
+            </button>
+
             <p className="study-setup__note">
               {review
-                ? `本轮将按到期顺序复习最多 ${plan.daily_review} 个词，答错的词会回到短间隔。`
-                : `本计划：${plan.name}。按「释义 → 四选一 → 释义确认」连续作答，答错会记录为需要重学。`}
+                ? `本轮将按到期顺序复习，时长 ${minutes} 分钟（约 ${durationCardCount(minutes)} 张），答错的词会回到短间隔。`
+                : `本计划：${plan.name}。时长 ${minutes} 分钟（约 ${durationCardCount(minutes)} 张），按「释义 → 四选一 → 释义确认」连续作答，答错会记录为需要重学。`}
             </p>
 
             <div className="study-setup__actions">
@@ -293,6 +343,7 @@ function StudyScene({
   cards,
   pool,
   mode,
+  extra,
   onExit,
   onFinish,
 }: {
@@ -300,6 +351,7 @@ function StudyScene({
   cards: QueueCard[];
   pool: DictEntry[];
   mode: Mode;
+  extra: boolean;
   onExit: () => void;
   onFinish: (sessionId: string, durationMs: number, stats: LocalStats) => void;
 }) {
@@ -370,6 +422,7 @@ function StudyScene({
           correct: counts.perfect + counts.great + counts.good,
           durationMs,
           mode,
+          extra,
         });
       } catch (err) {
         setError(errorMessage(err));
@@ -384,7 +437,7 @@ function StudyScene({
     setCanContinue(false);
     setView('answering');
     cardStart.current = Date.now();
-  }, [cards.length, counts, index, maxCombo, mode, onFinish, sessionId]);
+  }, [cards.length, counts, extra, index, maxCombo, mode, onFinish, sessionId]);
 
   const choose = useCallback(
     (option: Option) => {
@@ -678,6 +731,8 @@ export function PlanPage() {
   const [dailyNew, setDailyNew] = useState(10);
   const [dailyReview, setDailyReview] = useState(30);
   const [days, setDays] = useState<number[]>([0, 1, 2, 3, 4, 5, 6]);
+  const [wordbook, setWordbook] = useState<Wordbook>('all');
+  const [order, setOrder] = useState<PlanOrder>('sequential');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -694,6 +749,9 @@ export function PlanPage() {
         setDailyNew(current.daily_new);
         setDailyReview(current.daily_review);
         setDays(weekdays.length ? weekdays : [0, 1, 2, 3, 4, 5, 6]);
+        const prefs = loadPlanPrefs();
+        setWordbook(prefs.wordbook);
+        setOrder(prefs.order);
         setCounts(snapshot);
       } catch (err) {
         if (active) setError(errorMessage(err));
@@ -716,6 +774,7 @@ export function PlanPage() {
     setError('');
     try {
       await savePlan(plan, { name: name.trim() || '我的学习计划', daily_new: dailyNew, daily_review: dailyReview }, days);
+      savePlanPrefs({ wordbook, order });
       const snapshot = await countStudyState(plan);
       setCounts(snapshot);
       toast.push('计划已保存', 'correct');
@@ -774,6 +833,28 @@ export function PlanPage() {
                   value={dailyReview}
                   onChange={(event) => setDailyReview(Math.max(0, Math.min(200, Number(event.target.value) || 0)))}
                 />
+              </Field>
+            </div>
+
+            <div className="study-plan__row study-plan__row--prefs">
+              <Field label="学习词库" htmlFor="plan-wordbook" hint="本轮学习的词条来源">
+                <Select
+                  id="plan-wordbook"
+                  value={wordbook}
+                  onChange={(event) => setWordbook(event.target.value as Wordbook)}
+                >
+                  {WORDBOOK_LABELS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="学习顺序" htmlFor="plan-order" hint="随机模式每轮重新洗牌">
+                <Select id="plan-order" value={order} onChange={(event) => setOrder(event.target.value as PlanOrder)}>
+                  <option value="sequential">顺序学习</option>
+                  <option value="random">随机学习</option>
+                </Select>
               </Field>
             </div>
 
@@ -841,12 +922,16 @@ type ResultSession = {
 function gradeFor(accuracy: number, total: number, stats: LocalStats | null): { label: string; pct: number; note: string } {
   if (!total) return { label: '—', pct: 0, note: '本轮没有作答记录。' };
   const allPerfect = stats ? stats.perfect === total : false;
-  if (accuracy >= 100 && allPerfect && total >= 10) {
-    return { label: 'SSS+', pct: 101, note: '全部 PERFECT，额外挑战达成 101%。' };
+  if (stats?.extra && accuracy >= 100 && allPerfect) {
+    return { label: 'SSS+', pct: 101, note: '额外挑战全部 PERFECT，达成 101%。' };
   }
-  if (accuracy >= 97) return { label: 'SSS', pct: 100, note: '几乎无懈可击。' };
-  if (accuracy >= 88) return { label: 'SS', pct: 95, note: '稳定而准确。' };
-  return { label: 'S', pct: 88, note: '完成一轮，继续保持。' };
+  if (accuracy >= 100) return { label: 'SSS', pct: 100, note: '全部答对，本轮满分。' };
+  if (accuracy >= 99) return { label: 'SS', pct: 99, note: '几乎无懈可击。' };
+  if (accuracy >= 98) return { label: 'S+', pct: 98, note: '非常稳定，只差一点。' };
+  if (accuracy >= 97) return { label: 'S', pct: 97, note: '达到 S 级，继续保持。' };
+  if (accuracy >= 90) return { label: 'A', pct: Math.round(accuracy), note: '基础扎实，注意错题。' };
+  if (accuracy >= 80) return { label: 'B', pct: Math.round(accuracy), note: '完成一轮，建议复习错题。' };
+  return { label: 'C', pct: Math.round(accuracy), note: '先放慢节奏，巩固基础。' };
 }
 
 export function ResultPage() {

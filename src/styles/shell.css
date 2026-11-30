@@ -65,8 +65,8 @@
 .t-nav__items {
   display: flex;
   flex-direction: column;
-  margin-top: 138px;
-  gap: 10px;
+  margin-top: 46px;
+  gap: 2px;
 }
 
 .t-nav__cell {
@@ -140,7 +140,7 @@
   display: flex;
   align-items: center;
   width: 60px;
-  height: 66px;
+  height: 48px;
   margin-left: 30px;
   flex: none;
   transition: transform var(--t-dur-hover) var(--t-ease-out);
@@ -152,16 +152,16 @@
 
 .t-nav__icon svg {
   height: auto;
-  max-height: 66px;
+  max-height: 46px;
 }
 
 .t-nav__label {
   position: absolute;
-  left: 84px;
+  left: 82px;
   top: 50%;
   translate: 0 -50%;
-  font-size: 28px;
-  line-height: 37px;
+  font-size: 22px;
+  line-height: 30px;
   white-space: nowrap;
   color: inherit;
   pointer-events: none;
@@ -341,62 +341,84 @@
 /* 矮视口：Sketch 的 255px 起始位与 110px 步进按高度压缩，避免底部“设置”被裁切。 */
 @media (max-height: 860px) {
   .t-nav__logo {
-    padding-top: 24px;
+    padding-top: 20px;
+  }
+
+  .t-nav__logo,
+  .t-nav__logo-mark,
+  .t-nav__logo-mark svg {
+    width: 64px;
+    height: 64px;
   }
 
   .t-nav__items {
-    margin-top: 56px;
-    gap: 4px;
+    margin-top: 28px;
+    gap: 0;
   }
 
   .t-nav__cell {
-    height: 84px;
+    height: 62px;
   }
 
   .t-nav__link::before {
-    width: 84px;
-    height: 84px;
+    width: 62px;
+    height: 62px;
   }
 
   .t-nav__icon {
-    width: 52px;
-    height: 56px;
+    width: 48px;
+    height: 42px;
   }
 
   .t-nav__icon svg {
-    max-height: 56px;
+    max-height: 40px;
+  }
+
+  .t-nav__label {
+    font-size: 20px;
   }
 
   .t-nav__foot {
-    padding-bottom: 12px;
+    padding-bottom: 10px;
   }
 }
 
 @media (max-height: 700px) {
+  .t-nav__logo {
+    padding-top: 10px;
+  }
+
+  .t-nav__logo,
+  .t-nav__logo-mark,
+  .t-nav__logo-mark svg {
+    width: 52px;
+    height: 52px;
+  }
+
   .t-nav__items {
-    margin-top: 36px;
-    gap: 2px;
+    margin-top: 12px;
+    gap: 0;
   }
 
   .t-nav__cell {
-    height: 72px;
+    height: 52px;
   }
 
   .t-nav__link::before {
-    height: 72px;
+    height: 52px;
   }
 
   .t-nav__icon {
-    width: 44px;
-    height: 48px;
+    width: 42px;
+    height: 36px;
   }
 
   .t-nav__icon svg {
-    max-height: 48px;
+    max-height: 34px;
   }
 
   .t-nav__label {
-    font-size: 24px;
+    font-size: 18px;
   }
 }
 
@@ -424,16 +446,27 @@
     right: 0;
     bottom: 0;
     z-index: var(--t-z-nav);
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
     height: calc(var(--t-mobile-nav-h) + var(--t-sab));
     padding-bottom: var(--t-sab);
     background: rgba(255, 255, 255, 0.96);
     border-top: 1px solid var(--t-line);
     backdrop-filter: blur(10px);
+    overscroll-behavior-x: contain;
+  }
+
+  .t-dock::-webkit-scrollbar {
+    display: none;
   }
 
   .t-dock__item {
+    position: relative;
+    flex: 1 0 52px;
+    min-width: 52px;
     display: flex;
     flex-direction: column;
     align-items: center;

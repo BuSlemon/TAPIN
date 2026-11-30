@@ -1,9 +1,10 @@
 import type { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { cx } from '../ds';
+import { Icon, cx } from '../ds';
 import { useMotionPrefs } from '../motion';
 import { ease } from '../motion/tokens';
+import { useHomeSummary } from '../hooks/useHomeSummary';
 import '../styles/home.css';
 
 type CardKind = 'plan' | 'notes' | 'review' | 'start';
@@ -69,10 +70,63 @@ const CARDS: {
 export function HomePage() {
   const navigate = useNavigate();
   const { reduced, scale } = useMotionPrefs();
+  const { summary } = useHomeSummary();
+  const newProgress = summary.newGoal > 0 ? Math.min(100, (summary.newDone / summary.newGoal) * 100) : 100;
+  const reviewProgress = summary.reviewGoal > 0 ? Math.min(100, (summary.reviewDone / summary.reviewGoal) * 100) : 100;
 
   return (
     <div className="home">
       <div className="home__stage">
+        <motion.div
+          className="home__hud"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42 * (scale || 1), ease: ease.emph }}
+        >
+          <div className="home__hud-main">
+            <div className="home__stat">
+              <span className="home__stat-label">今日新学</span>
+              <span className="home__stat-value">
+                {summary.newDone}
+                <em>/{summary.newGoal}</em>
+              </span>
+              <span className="home__progress" aria-hidden="true">
+                <span style={{ width: `${newProgress}%` }} />
+              </span>
+            </div>
+            <div className="home__stat">
+              <span className="home__stat-label">今日复习</span>
+              <span className="home__stat-value">
+                {summary.reviewDone}
+                <em>/{summary.reviewGoal}</em>
+              </span>
+              <span className="home__progress" aria-hidden="true">
+                <span style={{ width: `${reviewProgress}%` }} />
+              </span>
+            </div>
+            <div className="home__chips">
+              <span className="home__chip">连续 {summary.streak} 天</span>
+              <span className="home__chip">正确率 {summary.accuracy}%</span>
+              <span className="home__chip">待复习 {summary.dueCount}</span>
+            </div>
+          </div>
+          <div className="home__hud-actions">
+            <button type="button" className="home__quick" onClick={() => navigate('/study?mode=quick')}>
+              <Icon name="play" size={15} strokeWidth={1.8} />
+              快速学习
+            </button>
+            <button
+              type="button"
+              className="home__notice"
+              onClick={() => navigate('/notifications')}
+              aria-label={`通知${summary.unreadCount > 0 ? `，${summary.unreadCount} 条未读` : ''}`}
+            >
+              <Icon name="bell" size={18} strokeWidth={1.7} />
+              {summary.unreadCount > 0 && <span className="home__notice-dot">{summary.unreadCount}</span>}
+            </button>
+          </div>
+        </motion.div>
+
         <motion.div
           className="home__intro"
           initial={{ opacity: 0, y: 18 }}

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Logo, NavIcon, Ribbons, Icon, cx } from '../ds';
-import type { NavIconName } from '../ds';
+import type { IconName, NavIconName } from '../ds';
 import { useMotionPrefs } from '../motion';
 import { du, ease, spring } from '../motion/tokens';
 import { useAuth } from '../lib/auth';
@@ -12,33 +12,62 @@ import { Splash } from './Splash';
 type NavItem = {
   to: string;
   label: string;
-  icon: NavIconName;
+  icon?: NavIconName;
+  lineIcon?: IconName;
   size: number;
   isActive: (pathname: string, search: string) => boolean;
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { to: '/home', label: '首页', icon: 'home', size: 60, isActive: (p) => p === '/home' || p === '/' },
+  { to: '/home', label: '首页', icon: 'home', size: 40, isActive: (p) => p === '/home' || p === '/' },
   {
     to: '/dictionary',
-    label: '辞书',
+    label: '词典',
     icon: 'dictionary',
-    size: 50,
+    size: 34,
     isActive: (p) => p.startsWith('/dictionary') || p.startsWith('/word/'),
+  },
+  {
+    to: '/study',
+    label: '学习',
+    lineIcon: 'book',
+    size: 34,
+    isActive: (p) => p.startsWith('/study') || p.startsWith('/result'),
+  },
+  {
+    to: '/review',
+    label: '复习',
+    lineIcon: 'refresh',
+    size: 34,
+    isActive: (p) => p.startsWith('/review'),
+  },
+  {
+    to: '/plan',
+    label: '计划',
+    lineIcon: 'calendar',
+    size: 32,
+    isActive: (p) => p.startsWith('/plan'),
+  },
+  {
+    to: '/notes',
+    label: '笔记',
+    lineIcon: 'note',
+    size: 32,
+    isActive: (p) => p.startsWith('/notes'),
   },
   {
     to: '/ai',
     label: 'AI/CHAT',
     icon: 'ai',
-    size: 50,
-    isActive: (p, s) => p.startsWith('/ai') && !s.includes('tab=rooms'),
+    size: 34,
+    isActive: (p) => p.startsWith('/ai') || p.startsWith('/community'),
   },
   {
-    to: '/ai?tab=rooms',
-    label: '社区',
-    icon: 'community',
-    size: 63,
-    isActive: (p, s) => (p.startsWith('/ai') && s.includes('tab=rooms')) || p.startsWith('/community'),
+    to: '/profile',
+    label: '个人中心',
+    lineIcon: 'user',
+    size: 32,
+    isActive: (p) => p.startsWith('/profile'),
   },
 ];
 
@@ -47,8 +76,8 @@ const SETTINGS_ITEM: NavItem = {
   to: '/settings',
   label: '设置',
   icon: 'settings',
-  size: 46,
-  isActive: (p) => p.startsWith('/settings') || p.startsWith('/profile') || p.startsWith('/notifications'),
+  size: 32,
+  isActive: (p) => p.startsWith('/settings') || p.startsWith('/notifications'),
 };
 
 function useNavOpen() {
@@ -110,7 +139,11 @@ function DesktopNav() {
               >
                 <span className="t-nav__marker" aria-hidden="true" />
                 <span className="t-nav__icon">
-                  <NavIcon name={item.icon} size={item.size} />
+                  {item.icon ? (
+                    <NavIcon name={item.icon} size={item.size} />
+                  ) : (
+                    <Icon name={item.lineIcon ?? 'book'} size={item.size} strokeWidth={1.6} />
+                  )}
                 </span>
                 <motion.span
                   className="t-nav__label"
@@ -164,7 +197,11 @@ function MobileNav() {
         const active = item.isActive(pathname, search);
         return (
           <NavLink key={item.to} to={item.to} className={cx('t-dock__item', active && 'is-active')}>
-            <NavIcon name={item.icon} size={24} />
+            {item.icon ? (
+              <NavIcon name={item.icon} size={24} />
+            ) : (
+              <Icon name={item.lineIcon ?? 'book'} size={22} strokeWidth={1.7} />
+            )}
             <span>{item.label}</span>
           </NavLink>
         );

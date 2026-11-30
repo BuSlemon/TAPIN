@@ -9,3 +9,7 @@ backup/
 .screenshots/
 .DS_Store
 *.log
+
+# W0 local assets
+.backup-pre-w0/
+.uploads/
