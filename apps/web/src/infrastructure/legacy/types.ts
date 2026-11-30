@@ -25,6 +25,13 @@ export interface LegacyDictEntry {
   [key: string]: unknown;
 }
 
+/** Dict.entry 的原始响应：词条本体、首义与关系图分开返回。 */
+export interface LegacyDictEntryPayload {
+  entry: LegacyDictEntry;
+  primary?: Record<string, unknown> | null;
+  relations?: unknown;
+}
+
 export interface LegacyDictHit {
   entry: LegacyDictEntry;
   score?: number;
@@ -345,7 +352,7 @@ export interface LegacyDict {
   warmup?(): unknown;
   search(query: string, opts?: Record<string, unknown>): LegacyResponse<LegacyDictSearchData>;
   suggest(query: string, opts?: Record<string, unknown>): LegacyResponse<LegacySuggestData>;
-  entry(id: string): LegacyResponse<LegacyDictEntry | null>;
+  entry(id: string): LegacyResponse<LegacyDictEntryPayload | null>;
   relations(id: string, opts?: Record<string, unknown>): LegacyResponse<LegacyRelationsData | null>;
   stats(): LegacyResponse<Record<string, unknown>>;
   reindex(opts?: Record<string, unknown>): LegacyResponse<Record<string, unknown>>;

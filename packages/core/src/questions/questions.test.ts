@@ -331,6 +331,27 @@ describe('答案归一化与判定', () => {
     expect(checkInput(question!, '回答')).toBe(false);
     expect(checkInput(question!, '')).toBe(false);
   });
+
+  it('中文释义接受繁简与常用近义表达', () => {
+    const word: QuestionWord = {
+      id: 'ja-31',
+      lang: 'ja',
+      spelling: '正門',
+      kana: 'せいもん',
+      level: 'N4',
+      pos: '名词',
+      senses: [{ defZh: '正門；主入口' }]
+    };
+    const question = make('translate', word, [word], CONTEXT, ENV);
+    expect(question).not.toBeNull();
+    /* 简体写法、近义表述、部分表述与多义并列都应判定正确。 */
+    expect(checkInput(question!, '正门')).toBe(true);
+    expect(checkInput(question!, '入口')).toBe(true);
+    expect(checkInput(question!, '大门')).toBe(true);
+    expect(checkInput(question!, '正门，主入口')).toBe(true);
+    /* 无关答案仍应拒绝，避免等价扩展放大误判。 */
+    expect(checkInput(question!, '窗户')).toBe(false);
+  });
 });
 
 describe('例句填空与易混题的完整词形', () => {

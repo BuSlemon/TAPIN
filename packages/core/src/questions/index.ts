@@ -4,6 +4,7 @@
  */
 
 import type { QuestionKnowledge, QuestionKnowledgeExample } from './knowledge';
+import { equivalentForms, toSimplified } from './answer-equivalence';
 
 export interface QuestionWordExample {
   text?: string;
@@ -163,10 +164,11 @@ function katakanaToHiragana(value: string): string {
  * 只用于答案比较，normalizeText 仍保留原有契约供题面去重使用。
  */
 export function normalizeAnswer(value: unknown): string {
-  const base = String(value == null ? '' : value)
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(ANSWER_PUNCT, '');
+  const base = toSimplified(
+    String(value == null ? '' : value)
+      .normalize('NFKC')
+      .toLowerCase()
+  ).replace(ANSWER_PUNCT, '');
   return katakanaToHiragana(base);
 }
 
@@ -1368,11 +1370,37 @@ export type {
 
 /** 校验答案（用于文本输入题） */
 export function checkInput(question: Question, input: string): boolean {
-  const normalized = normalizeAnswer(input);
-  if (!normalized) return false;
+  const raw = String(input == null ? '' : input);
+  /* 学习者可能一次写出多个等价义项（如「正门，主入口」），按标点逐段判断。 */
+  const segments = raw
+    .split(/[，,；;、\/／\n]+/)
+    .map((part) => normalizeAnswer(part))
+    .filter(Boolean);
+  const whole = normalizeAnswer(raw);
+  const candidates = (whole ? [whole] : []).concat(segments);
+  if (!candidates.length) return false;
+
   const values = (question.accept && question.accept.length
     ? question.accept
     : [question.answerText || '']
   ).concat([question.answerText || '']);
-  return answerVariants(values).indexOf(normalized) >= 0;
+  const accepted = new Set<string>();
+  answerVariants(values).forEach((variant) => {
+    equivalentForms(variant).forEach((form) => {
+      const normalized = normalizeAnswer(form);
+      if (normalized) accepted.add(normalized);
+    });
+  });
+  if (!accepted.size) return false;
+
+  for (const candidate of candidates) {
+    if (accepted.has(candidate)) return true;
+    /* 中文释义允许部分表述，如「入口」匹配「主入口」；限定 CJK 且至少两字，避免英文误判。 */
+    if (!hasCJK(candidate) || candidate.length < 2) continue;
+    for (const answer of accepted) {
+      if (!hasCJK(answer) || answer.length < 2) continue;
+      if (answer.indexOf(candidate) >= 0 || candidate.indexOf(answer) >= 0) return true;
+    }
+  }
+  return false;
 }

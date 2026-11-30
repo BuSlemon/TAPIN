@@ -12,6 +12,7 @@ import type {
   DictionaryHit,
   DictionaryImportResult,
   DictionaryMatchTier,
+  DictionaryPhrase,
   DictionaryProviderState,
   DictionaryProviderStatus,
   DictionarySearchOptions,
@@ -26,7 +27,12 @@ import type {
   WebPageDoc
 } from '../../application/contracts/dictionary';
 import type { ServiceHealth } from '../../application/contracts/health';
-import { getLegacyWF, type LegacyDictEntry, type LegacyDictHit } from '../legacy/types';
+import {
+  getLegacyWF,
+  type LegacyDictEntry,
+  type LegacyDictEntryPayload,
+  type LegacyDictHit
+} from '../legacy/types';
 import { guard, guardAsync, num, numberRecord, strings, text } from './guard';
 import { addCustomWordRecord, reindexDict } from './library';
 import { findCustomWordDuplicate } from './db/custom-words';
@@ -59,13 +65,46 @@ const ENTRY_TYPES: DictionaryEntryType[] = [
 
 const TIERS: DictionaryMatchTier[] = ['full', 'prefix', 'fuzzy', 'related'];
 
-function toSense(raw: unknown): DictionarySense {
+function toPhrases(raw: unknown): DictionaryPhrase[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item) => {
+      if (typeof item === 'string') return { text: item.trim() };
+      const record = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+      return {
+        text: text(record.text) || text(record.phrase),
+        translation: text(record.translation) || text(record.trans) || undefined,
+        senseId: text(record.senseId) || undefined
+      };
+    })
+    .filter((item) => item.text);
+}
+
+function toSense(raw: unknown, entryId: string, index: number): DictionarySense {
   const record = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  return {
+  const sense: DictionarySense = {
     pos: text(record.pos),
-    def: text(record.def),
+    /* 旧引擎把原文释义放在 raw 字段，兼容直接读取 def 的历史数据。 */
+    def: text(record.def) || text(record.raw),
     defZh: text(record.defZh)
   };
+  const senseId = text(record.senseId) || text(record.id);
+  if (senseId) {
+    sense.senseId = senseId;
+  } else if (entryId) {
+    sense.senseId = `${entryId}#s${index + 1}`;
+  }
+  const defEn = text(record.defEn);
+  if (defEn) sense.defEn = defEn;
+  const usage = text(record.usage);
+  if (usage) sense.usage = usage;
+  const phrases = toPhrases(record.phrases);
+  if (phrases.length) sense.phrases = phrases;
+  const examples = toExamples(record.examples ?? record.example);
+  if (examples.length) sense.examples = examples;
+  const collocations = strings(record.collocations);
+  if (collocations.length) sense.collocations = collocations;
+  return sense;
 }
 
 function toLevels(raw: LegacyDictEntry): string[] {
@@ -114,27 +153,46 @@ function toSources(raw: unknown): DictionarySourceRef[] {
 }
 
 function toExamples(raw: unknown): DictionaryExample[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
+  /* 旧数据同时存在单数 example 对象与复数 examples 数组，统一归一化为数组。 */
+  const list = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  return list
     .map((item) => {
       const record = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
-      return { text: text(record.text), translation: text(record.translation), lang: text(record.lang) || undefined };
+      return {
+        text: text(record.text) || text(record.jp) || text(record.ja),
+        /* 旧引擎例句译文键名为 trans，新数据为 translation。 */
+        translation: text(record.translation) || text(record.trans) || text(record.zh),
+        lang: text(record.lang) || undefined
+      };
     })
     .filter((item) => item.text);
 }
 
 export function toEntry(raw: LegacyDictEntry): DictionaryEntry {
+  const entryId = text(raw.entryId) || text(raw.id);
+  const headword = text(raw.headword) || text(raw.spelling);
+  /* 旧引擎把首条例句放在单数 example 字段，需与复数 examples 合并而不是丢弃。 */
+  const primaryExample = toExamples(raw.example);
+  const examples = toExamples(raw.examples);
+  const mergedExamples = primaryExample.length
+    ? primaryExample.concat(
+        examples.filter(
+          (item) => !primaryExample.some((existing) => existing.text === item.text && existing.translation === item.translation)
+        )
+      )
+    : examples;
   return {
-    entryId: text(raw.entryId) || text(raw.id),
+    entryId,
     lang: text(raw.lang),
-    headword: text(raw.headword) || text(raw.spelling),
+    headword,
+    lemma: text(raw.lemma) || headword,
     kana: text(raw.kana) || text(raw.reading),
     romaji: text(raw.romaji),
     levels: toLevels(raw),
     dictIds: strings(raw.dictIds),
     primaryZh: text(raw.primaryZh),
     shortDef: text(raw.shortDef),
-    senses: Array.isArray(raw.senses) ? raw.senses.map(toSense) : [],
+    senses: Array.isArray(raw.senses) ? raw.senses.map((sense, index) => toSense(sense, entryId, index)) : [],
     entryType: toEntryType(raw.entryType),
     aliases: toAliases(raw.aliases),
     pinyin: strings(raw.pinyin),
@@ -150,8 +208,15 @@ export function toEntry(raw: LegacyDictEntry): DictionaryEntry {
     unverified: raw.unverified === true,
     lastVerifiedAt: text(raw.lastVerifiedAt),
     sourceRefs: toSources(raw.sourceRefs),
-    examples: toExamples(raw.examples),
+    example: primaryExample[0],
+    examples: mergedExamples,
     collocations: strings(raw.collocations),
+    forms: strings(raw.forms),
+    readings: strings(raw.readings),
+    synonyms: strings(raw.synonyms),
+    antonyms: strings(raw.antonyms),
+    grammar: text(raw.grammar),
+    ipa: text(raw.ipa),
     updatedAt: text(raw.updatedAt),
     reviewStatus: text(raw.reviewStatus)
   };
@@ -403,7 +468,32 @@ export function createLocalDictionaryService(): DictionaryService {
         const wf = getLegacyWF();
         const res = wf.Dict.entry(id);
         if (!res.success) return legacyError(MODULE, res);
-        return ok(MODULE, res.data ? toEntry(res.data) : null, res.meta?.requestId);
+        const data = res.data as unknown;
+        if (!data) return ok(MODULE, null, res.meta?.requestId);
+        /* 引擎返回 { entry, primary, relations } 包装；兼容直接返回词条的历史实现。 */
+        const record = data as Record<string, unknown>;
+        const wrapped = record.entry && typeof record.entry === 'object';
+        const entry = toEntry((wrapped ? record.entry : data) as LegacyDictEntry);
+        const primary = wrapped ? (record.primary as Record<string, unknown> | null | undefined) : null;
+        if (primary && typeof primary === 'object') {
+          const primaryZh = text(primary.text) || text(primary.defZh);
+          if (!entry.primaryZh && primaryZh) entry.primaryZh = primaryZh;
+          if (!entry.shortDef && primaryZh) entry.shortDef = primaryZh;
+          if (!entry.senses.length) {
+            const def = text(primary.def) || text(primary.raw) || primaryZh;
+            if (def || primaryZh) {
+              entry.senses = [
+                {
+                  senseId: entry.entryId ? `${entry.entryId}#s1` : undefined,
+                  pos: text(primary.pos),
+                  def,
+                  defZh: primaryZh
+                }
+              ];
+            }
+          }
+        }
+        return ok(MODULE, entry, res.meta?.requestId);
       });
     },
 

@@ -33,10 +33,31 @@ export type DictionaryProviderState =
   | 'unavailable'
   | 'canceled';
 
+/** 义项下的短语 / 固定搭配。 */
+export interface DictionaryPhrase {
+  text: string;
+  translation?: string;
+  /** 所属义项 id，便于页面按义项归组展示。 */
+  senseId?: string;
+}
+
 export interface DictionarySense {
+  /** 义项稳定 id：优先使用数据源字段，缺省时适配器按 entryId + 序号生成。 */
+  senseId?: string;
   pos: string;
+  /** 原始语言释义（旧数据通常为日文 / 英文原文）。 */
   def: string;
   defZh: string;
+  /** 英文释义，兼容旧数据的 defEn 字段。 */
+  defEn?: string;
+  /** 用法说明。 */
+  usage?: string;
+  /** 该义项下的短语 / 搭配。 */
+  phrases?: DictionaryPhrase[];
+  /** 该义项下的例句。 */
+  examples?: DictionaryExample[];
+  /** 该义项下的常用搭配纯文本。 */
+  collocations?: string[];
 }
 
 export interface DictionaryAlias {
@@ -63,6 +84,8 @@ export interface DictionaryEntry {
   entryId: string;
   lang: string;
   headword: string;
+  /** 归一化词形：检索与学习引擎按此聚合同词形条目，缺省时回退 headword。 */
+  lemma?: string;
   kana: string;
   romaji: string;
   levels: string[];
@@ -87,8 +110,20 @@ export interface DictionaryEntry {
   unverified?: boolean;
   lastVerifiedAt?: string;
   sourceRefs?: DictionarySourceRef[];
+  /** 首条例句：兼容旧数据的单数 example 字段。 */
+  example?: DictionaryExample;
   examples?: DictionaryExample[];
   collocations?: string[];
+  /** 词形变化：活用形、复数、时态等。 */
+  forms?: string[];
+  /** 其他读音。 */
+  readings?: string[];
+  synonyms?: string[];
+  antonyms?: string[];
+  /** 语法说明（旧数据为纯文本）。 */
+  grammar?: string;
+  /** 音标（英语等）。 */
+  ipa?: string;
   updatedAt?: string;
   reviewStatus?: string;
 }
