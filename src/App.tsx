@@ -1,29 +1,32 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { AppFrame, ButtonLink, EmptyState, LoadingScreen, Page } from './ui';
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { AppShell } from './layouts/AppShell';
 import { useAuth } from './lib/auth';
+import { Button, Empty, Spinner } from './ds';
 import { WelcomePage, AuthLinkPage, AuthRecoveryPage, AuthResetPage } from './pages/AuthPages';
 import { HomePage } from './pages/HomePage';
 import { DictionaryDetailPage, DictionaryPage, WordPage } from './pages/DictionaryPages';
-import { PlanPage, ResultPage, ReviewPage, StatsPage, StudyPage } from './pages/StudyPages';
+import { PlanPage, ResultPage, ReviewPage, StudyPage } from './pages/StudyPages';
 import { AiPage } from './pages/AiPage';
-import { CommunityPage, RoomPage } from './pages/CommunityPages';
 import { CustomDetailPage, CustomPage, HiddenPage, NotesPage } from './pages/NotesPages';
-import {
-  NotificationsPage,
-  OverviewPage,
-  ProfilePage,
-  SettingsPage,
-  StatusPage,
-} from './pages/AccountPages';
+import { NotificationsPage, OverviewPage, ProfilePage, SettingsPage, StatusPage } from './pages/AccountPages';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
   return null;
+}
+
+function LoadingScreen() {
+  return (
+    <div className="app-loading">
+      <Spinner />
+      <span>正在准备你的学习空间…</span>
+    </div>
+  );
 }
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -40,20 +43,35 @@ function RootRedirect() {
   return <Navigate to={session ? '/home' : '/welcome'} replace />;
 }
 
+function CommunityRedirect() {
+  return <Navigate to="/ai?tab=rooms" replace />;
+}
+
+function CommunityRoomRedirect() {
+  const { roomId = '' } = useParams();
+  return <Navigate to={`/ai?tab=rooms&room=${encodeURIComponent(roomId)}`} replace />;
+}
+
+function ProfileRedirect() {
+  return <Navigate to="/profile" replace />;
+}
+
 function NotFoundPage() {
+  const navigate = useNavigate();
   return (
-    <Page width="narrow">
-      <EmptyState
-        icon="compass"
+    <div className="page page--narrow">
+      <Empty
+        icon="info"
         title="页面不存在"
-        hint="地址可能已变更，或内容已被移除。回到首页继续今天的学习。"
         action={
-          <ButtonLink to="/home" variant="primary">
+          <Button variant="primary" onClick={() => navigate('/home')}>
             回到首页
-          </ButtonLink>
+          </Button>
         }
-      />
-    </Page>
+      >
+        地址可能已变更，或内容已被移除。
+      </Empty>
+    </div>
   );
 }
 
@@ -71,7 +89,7 @@ export default function App() {
         <Route
           element={
             <RequireAuth>
-              <AppFrame />
+              <AppShell />
             </RequireAuth>
           }
         >
@@ -79,14 +97,14 @@ export default function App() {
           <Route path="/study" element={<StudyPage />} />
           <Route path="/review" element={<ReviewPage />} />
           <Route path="/plan" element={<PlanPage />} />
-          <Route path="/stats" element={<StatsPage />} />
           <Route path="/result/:id" element={<ResultPage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/dictionary/:dictId" element={<DictionaryDetailPage />} />
           <Route path="/word/:wordId" element={<WordPage />} />
           <Route path="/ai" element={<AiPage />} />
-          <Route path="/community" element={<CommunityPage />} />
-          <Route path="/community/:roomId" element={<RoomPage />} />
+          <Route path="/community" element={<CommunityRedirect />} />
+          <Route path="/community/:roomId" element={<CommunityRoomRedirect />} />
+          <Route path="/stats" element={<ProfileRedirect />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/settings" element={<SettingsPage />} />

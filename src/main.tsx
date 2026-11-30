@@ -3,8 +3,13 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AuthProvider } from './lib/auth';
+import { ToastProvider } from './ds';
+import { MotionProvider } from './motion';
 import './styles/tokens.css';
-import './styles/ui.css';
+import './styles/base.css';
+import './styles/ds.css';
+import './styles/shell.css';
+import './styles/pages.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('缺少 #root 挂载节点');
@@ -12,9 +17,13 @@ if (!root) throw new Error('缺少 #root 挂载节点');
 createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+      <MotionProvider>
+        <AuthProvider>
+          <ToastProvider>
+            <App />
+          </ToastProvider>
+        </AuthProvider>
+      </MotionProvider>
     </BrowserRouter>
   </StrictMode>,
 );

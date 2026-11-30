@@ -1,30 +1,28 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Badge,
   Button,
-  ButtonLink,
-  Card,
-  EmptyState,
   Field,
-  Grid,
   Icon,
-  Inline,
-  List,
-  ListRow,
+  IconButton,
+  Input,
   Notice,
-  Page,
   PageHeader,
-  Section,
+  Panel,
+  Progress,
+  Segmented,
   Spinner,
-  Stack,
-  StatTile,
-  TextInput,
-} from '../ui';
-import { useAuth } from '../lib/auth';
-import { getEntry, loadDictionary, type DictEntry } from '../lib/dict';
-import { GRADE_HINTS, GRADE_LABELS, intervalLabel, schedule, type Grade } from '../lib/srs';
-import { supabase } from '../lib/supabase';
+  Stat,
+  useConfirm,
+  useToast,
+} from '../ds';
+import { useMotionPrefs } from '../motion';
+import { ease, spring } from '../motion/tokens';
+import { definitionPreset, studyPreset } from '../motion/presets';
+import { loadDictionary, type DictEntry } from '../lib/dict';
+import type { Grade } from '../lib/srs';
 import {
   WEEKDAY_LABELS,
   abandonSession,
@@ -32,63 +30,111 @@ import {
   countStudyState,
   ensurePlan,
   finishSession,
-  getDailyStats,
   getPlanDays,
   getSessionResult,
   gradeCard,
   savePlan,
   startSession,
-  type DailyStat,
   type QueueCard,
   type StudyPlan,
 } from '../lib/study';
-import { errorMessage, formatDate, formatDuration, localDateKey, percent } from '../lib/utils';
+import { errorMessage, formatDuration, percent } from '../lib/utils';
+import '../styles/study.css';
 
 type Mode = 'new' | 'review' | 'mixed';
+type Judgment = 'PERFECT' | 'GREAT' | 'GOOD' | 'MISS';
+type View = 'answering' | 'feedback' | 'definition';
+
+type Option = { label: string; correct: boolean };
+
+type LocalStats = {
+  perfect: number;
+  great: number;
+  good: number;
+  miss: number;
+  maxCombo: number;
+  total: number;
+  correct: number;
+  durationMs: number;
+  mode: Mode;
+};
 
 const MODE_LABELS: Record<Mode, string> = { new: '学习新词', review: '复习到期', mixed: '混合学习' };
+const MODE_HINTS: Record<Mode, string> = {
+  new: '今天第一次见到这些词，先建立印象。',
+  review: '按遗忘曲线到期的词，趁还记得时巩固。',
+  mixed: '新词与到期复习合并成一轮，适合日常推进。',
+};
+
+function normalizeMode(raw: string | null): Mode {
+  return raw === 'new' || raw === 'review' || raw === 'mixed' ? raw : 'mixed';
+}
+
+function statsKey(sessionId: string): string {
+  return `tapin-session-stats:${sessionId}`;
+}
+
+export function readLocalStats(sessionId: string): LocalStats | null {
+  try {
+    const raw = window.sessionStorage.getItem(statsKey(sessionId));
+    return raw ? (JSON.parse(raw) as LocalStats) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalStats(sessionId: string, stats: LocalStats): void {
+  try {
+    window.sessionStorage.setItem(statsKey(sessionId), JSON.stringify(stats));
+  } catch {
+    /* 忽略存储失败 */
+  }
+}
+
+/* ================================================================== */
+/* 学习 / 复习：同一连续场景                                           */
+/* ================================================================== */
 
 export function StudyPage() {
   const [params] = useSearchParams();
+  const mode = normalizeMode(params.get('mode'));
+  return <StudyRunner key={mode} initialMode={mode} review={false} />;
+}
+
+export function ReviewPage() {
+  return <StudyRunner key="review" initialMode="review" review />;
+}
+
+function StudyRunner({ initialMode, review }: { initialMode: Mode; review: boolean }) {
   const navigate = useNavigate();
-  const queryMode = params.get('mode') as Mode | null;
-  const [mode, setMode] = useState<Mode>(queryMode && ['new', 'review', 'mixed'].includes(queryMode) ? queryMode : 'mixed');
+  const { confirm, confirmNode } = useConfirm();
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [plan, setPlan] = useState<StudyPlan | null>(null);
   const [counts, setCounts] = useState({ due: 0, newAvailable: 0, learned: 0, hidden: 0 });
-  const [phase, setPhase] = useState<'setup' | 'running'>('setup');
-  const [cards, setCards] = useState<QueueCard[]>([]);
-  const [index, setIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [sessionStart, setSessionStart] = useState(0);
-  const [cardStart, setCardStart] = useState(0);
-  const [tally, setTally] = useState({ correct: 0, wrong: 0, new: 0, review: 0 });
+  const [session, setSession] = useState<{ id: string; cards: QueueCard[]; pool: DictEntry[] } | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const currentPlan = await ensurePlan();
-        const snapshot = await countStudyState(currentPlan);
-        if (!active) return;
-        setPlan(currentPlan);
-        setCounts(snapshot);
-      } catch (err) {
-        if (active) setError(errorMessage(err));
-      }
-    })();
-    return () => {
-      active = false;
-    };
+  const reload = useCallback(async () => {
+    try {
+      const currentPlan = await ensurePlan();
+      const snapshot = await countStudyState(currentPlan);
+      setPlan(currentPlan);
+      setCounts(snapshot);
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const card = cards[index] ?? null;
+  useEffect(() => {
+    void reload();
+  }, [reload]);
 
-  const start = useCallback(async () => {
+  async function start() {
     if (!plan || starting) return;
     setStarting(true);
     setError('');
@@ -97,473 +143,562 @@ export function StudyPage() {
       const queue = await buildQueue(mode, plan);
       if (!queue.length) {
         setNotice('当前模式下没有可学习的词条。可以调整计划，或先去辞书挑选词条。');
-        setStarting(false);
         return;
       }
+      const dict = await loadDictionary();
       const id = await startSession(mode, plan.id);
-      setSessionId(id);
-      setCards(queue);
-      setIndex(0);
-      setRevealed(false);
-      setTally({ correct: 0, wrong: 0, new: 0, review: 0 });
-      setSessionStart(Date.now());
-      setCardStart(Date.now());
-      setPhase('running');
+      setSession({ id, cards: queue, pool: dict.entries });
     } catch (err) {
       setError(errorMessage(err));
     } finally {
       setStarting(false);
     }
-  }, [mode, plan, starting]);
+  }
 
-  const grade = useCallback(
-    async (value: Grade) => {
-      if (!revealed || busy || !card || !sessionId) return;
-      setBusy(true);
-      setError('');
+  async function exit() {
+    if (!session) return;
+    const ok = await confirm('结束本次学习？', '已作答的部分会保留在统计中。');
+    if (!ok) return;
+    await abandonSession(session.id);
+    navigate('/home');
+  }
+
+  if (session) {
+    return (
+      <StudyScene
+        sessionId={session.id}
+        cards={session.cards}
+        pool={session.pool}
+        mode={mode}
+        onExit={() => void exit()}
+        onFinish={(id, _durationMs, local) => {
+          writeLocalStats(id, local);
+          navigate(`/result/${id}`, { replace: true });
+        }}
+      />
+    );
+  }
+
+  const done = counts.due + Math.min(counts.newAvailable, plan?.daily_new ?? 0);
+
+  return (
+    <div className="page page--narrow study">
+      <PageHeader
+        eyebrow={review ? '复习' : '学习'}
+        title={review ? '到期复习' : '今天学什么'}
+        subtitle={MODE_HINTS[mode]}
+        back={<IconButton icon="arrow-left" label="返回首页" onClick={() => navigate('/home')} />}
+        actions={<Badge tone={review ? 'violet' : 'brand'}>{review ? '复习模式' : MODE_LABELS[mode]}</Badge>}
+      />
+      {error ? (
+        <Notice tone="wrong" title="加载失败" onClose={() => setError('')}>
+          {error}
+        </Notice>
+      ) : null}
+      {notice ? <Notice tone="info">{notice}</Notice> : null}
+
+      <Panel className="study-setup">
+        {loading || !plan ? (
+          <div className="study-setup__loading">
+            <Spinner />
+            <span>正在读取学习计划…</span>
+          </div>
+        ) : (
+          <>
+            <div className="study-setup__stats">
+              <Stat label="待复习" value={counts.due} tone="violet" hint="已到复习时间" />
+              <Stat label="新词额度" value={Math.min(counts.newAvailable, plan.daily_new)} hint={`计划每日 ${plan.daily_new} 个`} />
+              <Stat label="已掌握" value={counts.learned} hint="累计学习过的词" />
+              <Stat label="今日目标" value={plan.daily_new + plan.daily_review} tone="brand" hint="新词 + 复习" />
+            </div>
+
+            {!review ? (
+              <Segmented<Mode>
+                value={mode}
+                onChange={setMode}
+                ariaLabel="学习模式"
+                options={[
+                  { value: 'mixed', label: '混合' },
+                  { value: 'new', label: '新词' },
+                  { value: 'review', label: '复习' },
+                ]}
+              />
+            ) : null}
+
+            <p className="study-setup__note">
+              {review
+                ? `本轮将按到期顺序复习最多 ${plan.daily_review} 个词，答错的词会回到短间隔。`
+                : `本计划：${plan.name}。按「释义 → 四选一 → 释义确认」连续作答，答错会记录为需要重学。`}
+            </p>
+
+            <div className="study-setup__actions">
+              <Button variant="primary" size="lg" icon="play" loading={starting} onClick={() => void start()}>
+                开始{review ? '复习' : '学习'}
+              </Button>
+              <Button size="lg" icon="calendar" onClick={() => navigate('/plan')}>
+                调整计划
+              </Button>
+              <span className="study-setup__count">
+                {done > 0 ? `预计 ${done} 张卡片` : '当前没有待学卡片'}
+              </span>
+            </div>
+          </>
+        )}
+      </Panel>
+      {confirmNode}
+    </div>
+  );
+}
+
+function buildOptions(entry: DictEntry, pool: DictEntry[], seed: number): Option[] {
+  const correct = (entry.meanings[0] ?? entry.term).trim();
+  const used = new Set<string>([correct]);
+  const distractors: string[] = [];
+  let cursor = seed % Math.max(pool.length, 1);
+  for (let step = 0; step < pool.length && distractors.length < 3; step += 1) {
+    cursor = (cursor * 31 + 17 + step * 7) % Math.max(pool.length, 1);
+    const candidate = pool[cursor];
+    if (!candidate || candidate.id === entry.id) continue;
+    const meaning = (candidate.meanings[0] ?? candidate.term).trim();
+    if (!meaning || used.has(meaning)) continue;
+    used.add(meaning);
+    distractors.push(meaning);
+  }
+  const fillers = ['与时间有关的表达', '表示程度的副词', '日常寒暄用语', '描述动作的动词'];
+  let f = 0;
+  while (distractors.length < 3) {
+    const extra = fillers[f % fillers.length];
+    f += 1;
+    if (!used.has(extra)) {
+      used.add(extra);
+      distractors.push(extra);
+    }
+  }
+  const options: Option[] = [{ label: correct, correct: true }, ...distractors.map((label) => ({ label, correct: false }))];
+  for (let i = options.length - 1; i > 0; i -= 1) {
+    const j = (seed * (i + 3) + i * 11) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return options;
+}
+
+function seedOf(text: string): number {
+  let hash = 7;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) % 100000;
+  return hash;
+}
+
+function StudyScene({
+  sessionId,
+  cards,
+  pool,
+  mode,
+  onExit,
+  onFinish,
+}: {
+  sessionId: string;
+  cards: QueueCard[];
+  pool: DictEntry[];
+  mode: Mode;
+  onExit: () => void;
+  onFinish: (sessionId: string, durationMs: number, stats: LocalStats) => void;
+}) {
+  const { reduced, allowParticles, allowSound } = useMotionPrefs();
+  const [index, setIndex] = useState(0);
+  const [view, setView] = useState<View>('answering');
+  const [picked, setPicked] = useState<string | null>(null);
+  const [judgment, setJudgment] = useState<Judgment | null>(null);
+  const [combo, setCombo] = useState(0);
+  const [maxCombo, setMaxCombo] = useState(0);
+  const [counts, setCounts] = useState({ perfect: 0, great: 0, good: 0, miss: 0 });
+  const [canContinue, setCanContinue] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  const [error, setError] = useState('');
+  const [finishing, setFinishing] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
+
+  const startedAt = useRef(Date.now());
+  const cardStart = useRef(Date.now());
+  const pending = useRef<Promise<void>>(Promise.resolve());
+  const timers = useRef<number[]>([]);
+
+  const card = cards[index];
+  const total = cards.length;
+  const done = counts.perfect + counts.great + counts.good + counts.miss;
+  const accuracy = done ? percent(counts.perfect + counts.great + counts.good, done) : 0;
+
+  const options = useMemo(() => {
+    if (!card) return [];
+    return buildOptions(card.entry, pool, seedOf(`${card.entry.id}:${index}`));
+  }, [card, index, pool]);
+
+  const speak = useCallback(
+    (text: string) => {
+      if (!allowSound || !soundOn || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
       try {
-        await gradeCard(card, value, sessionId, Date.now() - cardStart);
-        setTally((prev) => ({
-          correct: prev.correct + (value > 0 ? 1 : 0),
-          wrong: prev.wrong + (value > 0 ? 0 : 1),
-          new: prev.new + (card.mode === 'new' ? 1 : 0),
-          review: prev.review + (card.mode === 'review' ? 1 : 0),
-        }));
-        const next = index + 1;
-        if (next >= cards.length) {
-          await finishSession(sessionId, Date.now() - sessionStart);
-          navigate(`/result/${sessionId}`, { replace: true });
-          return;
-        }
-        setIndex(next);
-        setRevealed(false);
-        setCardStart(Date.now());
-      } catch (err) {
-        setError(errorMessage(err));
-      } finally {
-        setBusy(false);
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.9;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        /* 朗读不可用时静默降级 */
       }
     },
-    [busy, card, cardStart, cards.length, index, navigate, revealed, sessionId, sessionStart],
+    [allowSound, soundOn],
   );
 
   useEffect(() => {
-    if (phase !== 'running') return;
-    function onKey(event: KeyboardEvent) {
-      if (event.key === ' ' || event.key === 'Enter') {
-        if (!revealed) {
-          event.preventDefault();
-          setRevealed(true);
-        }
-        return;
+    const list = timers.current;
+    return () => {
+      list.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
+
+  const advance = useCallback(async () => {
+    const next = index + 1;
+    if (next >= cards.length) {
+      setFinishing(true);
+      try {
+        await pending.current;
+        const durationMs = Date.now() - startedAt.current;
+        await finishSession(sessionId, durationMs);
+        onFinish(sessionId, durationMs, {
+          ...counts,
+          maxCombo,
+          total: cards.length,
+          correct: counts.perfect + counts.great + counts.good,
+          durationMs,
+          mode,
+        });
+      } catch (err) {
+        setError(errorMessage(err));
+        setFinishing(false);
+        setView('definition');
       }
-      if (revealed && ['1', '2', '3', '4'].includes(event.key)) {
+      return;
+    }
+    setIndex(next);
+    setPicked(null);
+    setJudgment(null);
+    setCanContinue(false);
+    setView('answering');
+    cardStart.current = Date.now();
+  }, [cards.length, counts, index, maxCombo, mode, onFinish, sessionId]);
+
+  const choose = useCallback(
+    (option: Option) => {
+      if (view !== 'answering' || !card) return;
+      const elapsed = Date.now() - cardStart.current;
+      const correct = option.correct;
+      const result: Judgment = correct ? (elapsed <= 1800 ? 'PERFECT' : elapsed <= 3200 ? 'GREAT' : 'GOOD') : 'MISS';
+      const grade: Grade = correct ? (result === 'PERFECT' ? 3 : 2) : 0;
+
+      setPicked(option.label);
+      setJudgment(result);
+      setView('feedback');
+      setCounts((prev) => ({
+        perfect: prev.perfect + (result === 'PERFECT' ? 1 : 0),
+        great: prev.great + (result === 'GREAT' ? 1 : 0),
+        good: prev.good + (result === 'GOOD' ? 1 : 0),
+        miss: prev.miss + (result === 'MISS' ? 1 : 0),
+      }));
+      if (correct) {
+        const nextCombo = combo + 1;
+        setCombo(nextCombo);
+        setMaxCombo((best) => Math.max(best, nextCombo));
+        if (allowParticles) setBurstKey((key) => key + 1);
+        speak(card.entry.term);
+      } else {
+        setCombo(0);
+      }
+
+      pending.current = pending.current
+        .then(() => gradeCard(card, grade, sessionId, elapsed))
+        .catch((err: unknown) => {
+          setError(errorMessage(err));
+        });
+
+      const feedbackMs = reduced ? 0 : studyPreset.feedback * 1000;
+      timers.current.push(
+        window.setTimeout(() => setView('definition'), feedbackMs),
+        window.setTimeout(() => setCanContinue(true), reduced ? 0 : definitionPreset.holdAfterAnswer),
+      );
+    },
+    [allowParticles, card, combo, reduced, sessionId, speak, view],
+  );
+
+  const next = useCallback(() => {
+    if (!canContinue || view !== 'definition' || finishing) return;
+    setCanContinue(false);
+    void advance();
+  }, [advance, canContinue, finishing, view]);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') return;
+      if (view === 'answering' && ['1', '2', '3', '4'].includes(event.key)) {
+        const option = options[Number(event.key) - 1];
+        if (option) {
+          event.preventDefault();
+          choose(option);
+        }
+      } else if (view === 'definition' && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
-        void grade((Number(event.key) - 1) as Grade);
+        next();
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [grade, phase, revealed]);
+  }, [choose, next, options, view]);
 
-  async function exit() {
-    if (!sessionId) {
-      setPhase('setup');
-      return;
-    }
-    if (!window.confirm('结束本次学习？已作答的部分会保留在统计中。')) return;
-    await abandonSession(sessionId);
-    navigate('/home');
-  }
+  if (!card) return null;
 
-  const previews = useMemo(() => {
-    if (!card) return [];
-    return ([0, 1, 2, 3] as Grade[]).map((value) => {
-      const next = schedule(
-        {
-          state: card.item.state,
-          stability: card.item.stability,
-          difficulty: card.item.difficulty,
-          reps: card.item.reps,
-          lapses: card.item.lapses,
-        },
-        value,
-      );
-      return { grade: value, interval: intervalLabel(next.stability), state: next.state };
-    });
-  }, [card]);
+  const promptIsJp = card.item.direction !== 'zh2jp';
+  const correctLabel = options.find((option) => option.correct)?.label ?? card.entry.meanings[0] ?? '';
+  const pickedCorrect = options.find((option) => option.label === picked)?.correct ?? false;
+  const viewKey = `${index}:${view === 'definition' ? 'def' : 'q'}`;
 
-  if (phase === 'running' && card) {
-    const percentDone = cards.length > 0 ? Math.round((index / cards.length) * 100) : 0;
-    return (
-      <Page width="narrow">
-        <div className="tp-study">
-          <div className="tp-study__bar">
-            <Inline gap="sm">
-              <Badge tone="brand">{MODE_LABELS[mode]}</Badge>
-              <span className="tp-small tp-muted">
-                {index + 1} / {cards.length}
-              </span>
-            </Inline>
-            <Button variant="ghost" size="sm" onClick={() => void exit()}>
-              结束
-            </Button>
-          </div>
-          <div className="tp-study__progress">
-            <div className="tp-study__progress-track">
-              <div className="tp-study__progress-fill" style={{ width: `${percentDone}%` }} />
-            </div>
-            <span>{percentDone}%</span>
-          </div>
-
-          {error ? (
-            <div style={{ marginTop: 14 }}>
-              <Notice tone="error">{error}</Notice>
-            </div>
-          ) : null}
-
-          <div className="tp-question" style={{ marginTop: 16 }}>
-            <div className="tp-question__top">
-              <span className="tp-question__type">
-                {card.entry.level || '词条'} · {card.entry.pos || '未分类'}
-              </span>
-              <Badge tone={card.mode === 'new' ? 'brand' : 'warning'}>{card.mode === 'new' ? '新词' : '复习'}</Badge>
-            </div>
-
-            {card.item.direction === 'zh2jp' ? (
-              <>
-                <div className="tp-question__sub">看中文，回忆日语</div>
-                <div className="tp-question__prompt tp-question__prompt--sentence">{card.entry.meanings.join('；')}</div>
-              </>
-            ) : (
-              <>
-                <div className="tp-question__sub">看日语，回忆含义</div>
-                <div className="tp-question__prompt">{card.entry.term}</div>
-              </>
-            )}
-
-            {revealed ? (
-              <>
-                <div className="tp-reveal">
-                  <div className="tp-reveal__label">答案</div>
-                  {card.item.direction === 'zh2jp' ? (
-                    <>
-                      <div className="tp-reveal__term">{card.entry.term}</div>
-                      <div className="tp-reveal__meaning">
-                        {card.entry.reading} · {card.entry.romaji}
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="tp-reveal__term" style={{ fontSize: 'var(--t-fs-h3)' }}>
-                        {card.entry.reading} · {card.entry.romaji}
-                      </div>
-                      <div className="tp-reveal__meaning">{card.entry.meanings.join('；')}</div>
-                    </>
-                  )}
-                  {card.entry.examples?.length ? (
-                    <div style={{ marginTop: 14 }}>
-                      {card.entry.examples.slice(0, 2).map((example) => (
-                        <div key={example.jp} className="tp-example">
-                          <div className="tp-example__ja">{example.jp}</div>
-                          <div className="tp-example__zh">{example.zh}</div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="tp-grade-grid">
-                  {previews.map((item) => (
-                    <button
-                      key={item.grade}
-                      type="button"
-                      className={`tp-grade tp-grade--${item.grade}`}
-                      onClick={() => void grade(item.grade)}
-                      disabled={busy}
-                    >
-                      <span className="tp-grade__label">{GRADE_LABELS[item.grade]}</span>
-                      <span className="tp-grade__hint" style={{ fontFamily: 'var(--t-font-num)', fontSize: 'var(--t-fs-sm)', color: 'var(--text-primary)' }}>
-                        {item.interval}
-                      </span>
-                      <span className="tp-grade__hint">{GRADE_HINTS[item.grade]}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className="tp-session-foot" style={{ justifyContent: 'center' }}>
-                  快捷键：<span className="tp-kbd">空格</span> 显示答案 · <span className="tp-kbd">1</span>–
-                  <span className="tp-kbd">4</span> 评分
-                </div>
-              </>
-            ) : (
-              <div style={{ marginTop: 26 }}>
-                <Button variant="primary" size="lg" block onClick={() => setRevealed(true)}>
-                  显示答案
-                </Button>
-              </div>
-            )}
-          </div>
-
-          <div className="tp-session-foot">
-            <Inline gap="md">
-              <span>本次：正确 {tally.correct}</span>
-              <span>错误 {tally.wrong}</span>
-            </Inline>
-            <Link to={`/word/${card.entry.id}`} className="tp-link tp-small">
-              查看词条
-            </Link>
-          </div>
+  return (
+    <div className="study-run">
+      <header className="study-run__bar">
+        <div className="study-run__left">
+          <Badge tone={mode === 'review' ? 'violet' : 'brand'}>{MODE_LABELS[mode]}</Badge>
+          <span className="study-run__count num">
+            {Math.min(index + 1, total)} / {total}
+          </span>
+          <span className="study-run__acc num">正确率 {accuracy}%</span>
         </div>
-      </Page>
-    );
-  }
-
-  return (
-    <Page>
-      <Stack gap="lg">
-        <PageHeader
-          eyebrow="STUDY SESSION"
-          title="开始学习"
-          description="按 SM-2 记忆曲线安排新词与复习，完成后写入每日统计。"
-        />
-
-        {error ? <Notice tone="error">{error}</Notice> : null}
-        {notice ? <Notice tone="warning">{notice}</Notice> : null}
-
-        <Card>
-          <Stack gap="lg">
-            <Grid cols={3}>
-              <button
-                type="button"
-                className={`tp-quick__item${mode === 'new' ? ' is-active' : ''}`}
-                onClick={() => setMode('new')}
+        <div className="study-run__right">
+          <AnimatePresence>
+            {combo > 1 ? (
+              <motion.span
+                key={combo}
+                className="study-combo"
+                initial={reduced ? false : { scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.7, opacity: 0 }}
+                transition={spring.pop}
               >
-                <span className="tp-quick__icon">
-                  <Icon name="plus" size={18} />
-                </span>
-                <span className="tp-today__value">{counts.newAvailable}</span>
-                <span className="tp-quick__title" style={{ marginTop: 0 }}>
-                  学习新词
-                </span>
-                <span className="tp-quick__hint">今日额度剩余（计划 {plan?.daily_new ?? 10} 词）</span>
-              </button>
-              <button
-                type="button"
-                className={`tp-quick__item${mode === 'review' ? ' is-active' : ''}`}
-                onClick={() => setMode('review')}
-              >
-                <span className="tp-quick__icon">
-                  <Icon name="refresh" size={18} />
-                </span>
-                <span className="tp-today__value">{counts.due}</span>
-                <span className="tp-quick__title" style={{ marginTop: 0 }}>
-                  复习到期
-                </span>
-                <span className="tp-quick__hint">到期词条（每次最多 {plan?.daily_review ?? 30}）</span>
-              </button>
-              <button
-                type="button"
-                className={`tp-quick__item${mode === 'mixed' ? ' is-active' : ''}`}
-                onClick={() => setMode('mixed')}
-              >
-                <span className="tp-quick__icon">
-                  <Icon name="layers" size={18} />
-                </span>
-                <span className="tp-today__value">{counts.due + counts.newAvailable}</span>
-                <span className="tp-quick__title" style={{ marginTop: 0 }}>
-                  混合学习
-                </span>
-                <span className="tp-quick__hint">复习优先，再补充新词</span>
-              </button>
-            </Grid>
+                <Icon name="sparkle" size={15} />
+                Combo {combo}
+              </motion.span>
+            ) : null}
+          </AnimatePresence>
+          <IconButton
+            icon="volume"
+            label={soundOn ? '关闭朗读' : '开启朗读'}
+            size="sm"
+            onClick={() => setSoundOn((value) => !value)}
+            className={soundOn ? 'is-on' : undefined}
+          />
+          <Button variant="ghost" size="sm" onClick={onExit}>
+            结束
+          </Button>
+        </div>
+      </header>
 
-            <div className="tp-divider" />
+      <div className="study-run__progress">
+        <Progress value={done ? (done / total) * 100 : 0} label="学习进度" />
+        <span className="num">{Math.round(done ? (done / total) * 100 : 0)}%</span>
+      </div>
 
-            <Inline justify="between" align="center" gap="md">
-              <span className="tp-small tp-muted">
-                {plan ? `当前计划：${plan.name} · 每日 ${plan.daily_new} 新 / ${plan.daily_review} 复习` : '加载计划中…'}
+      {error ? (
+        <div className="study-run__error">
+          <Notice tone="wrong" title="同步失败" onClose={() => setError('')}>
+            {error} 本轮仍可继续，稍后可在统计中核对。
+          </Notice>
+        </div>
+      ) : null}
+
+      <div className="study-stage">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.article
+            key={viewKey}
+            className="study-card"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 34 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={
+              reduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: -26, transition: { duration: definitionPreset.exit, ease: ease.in } }
+            }
+            transition={{ duration: reduced ? 0 : studyPreset.questionStagger, ease: ease.emph }}
+          >
+            <div className="study-card__top">
+              <span className="study-card__type">
+                {card.entry.level || '词条'} · {card.entry.pos || '未分类'}
+                <span className="study-card__mode">{card.mode === 'new' ? '新词' : '复习'}</span>
               </span>
-              <Inline gap="sm">
-                <ButtonLink to="/plan" size="sm">
-                  调整计划
-                </ButtonLink>
-                <Button variant="primary" onClick={() => void start()} disabled={starting || !plan}>
-                  {starting ? '准备中…' : '开始学习'}
-                </Button>
-              </Inline>
-            </Inline>
-          </Stack>
-        </Card>
+              <IconButton
+                icon="volume"
+                label="朗读"
+                size="sm"
+                onClick={() => speak(card.entry.term)}
+                className="study-card__audio"
+              />
+            </div>
 
-        <Grid cols={3}>
-          <StatTile label="累计学习词" value={counts.learned} unit="词" tone="cyan" />
-          <StatTile label="已隐藏" value={counts.hidden} unit="词" hint="隐藏词不会进入新学队列" />
-          <StatTile label="学习方式" value="SM-2" hint="0–3 四档评分动态调整间隔" tone="violet" />
-        </Grid>
+            {view === 'answering' || view === 'feedback' ? (
+              <>
+                <p className="study-prompt__sub">
+                  {promptIsJp ? '选择最接近的中文含义' : '回想对应的日语词'}
+                </p>
+                <h2 className={cxPrompt(promptIsJp)}>
+                  {promptIsJp ? card.entry.term : card.entry.meanings.join('；')}
+                </h2>
+                {promptIsJp && card.entry.reading ? <p className="study-prompt__reading">{card.entry.reading}</p> : null}
 
-        <Section title="评分说明" meta="评分会影响下一次出现的时间">
-          <div className="tp-grade-grid" style={{ marginTop: 0 }}>
-            {([0, 1, 2, 3] as Grade[]).map((value) => (
-              <div key={value} className={`tp-grade tp-grade--${value}`}>
-                <span className="tp-grade__label">{GRADE_LABELS[value]}</span>
-                <span className="tp-grade__hint">{GRADE_HINTS[value]}</span>
-              </div>
-            ))}
-          </div>
-        </Section>
-      </Stack>
-    </Page>
-  );
-}
-
-export function ReviewPage() {
-  const [plan, setPlan] = useState<StudyPlan | null>(null);
-  const [counts, setCounts] = useState({ due: 0, newAvailable: 0, learned: 0, hidden: 0 });
-  const [upcoming, setUpcoming] = useState<{ item: { entry_key: string; due_at: string; entry: DictEntry }; entry: DictEntry | null }[]>([]);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const currentPlan = await ensurePlan();
-        const snapshot = await countStudyState(currentPlan);
-        const { data, error: queryError } = await supabase
-          .from('review_items')
-          .select('entry_key,due_at,entry')
-          .neq('state', 'suspended')
-          .gt('due_at', new Date().toISOString())
-          .order('due_at', { ascending: true })
-          .limit(30);
-        if (queryError) throw queryError;
-        await loadDictionary();
-        if (!active) return;
-        setPlan(currentPlan);
-        setCounts(snapshot);
-        setUpcoming(
-          ((data ?? []) as { entry_key: string; due_at: string; entry: DictEntry }[]).map((row) => ({
-            item: row,
-            entry: getEntry(row.entry_key) ?? (row.entry?.term ? row.entry : null),
-          })),
-        );
-      } catch (err) {
-        if (active) setError(errorMessage(err));
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const groups = useMemo(() => {
-    const map = new Map<string, typeof upcoming>();
-    for (const row of upcoming) {
-      const key = formatDate(row.item.due_at);
-      const list = map.get(key) ?? [];
-      list.push(row);
-      map.set(key, list);
-    }
-    return Array.from(map.entries());
-  }, [upcoming]);
-
-  return (
-    <Page>
-      <Stack gap="lg">
-        <PageHeader
-          eyebrow="REVIEW QUEUE"
-          title="复习"
-          description="到期的词条会按遗忘曲线出现，及时复习才能记得更牢。"
-        />
-        {error ? <Notice tone="error">{error}</Notice> : null}
-
-        <Grid cols={3}>
-          <StatTile label="待复习" value={counts.due} unit="词" hint="已经到期，建议现在完成" tone="violet" />
-          <StatTile label="今日新词额度" value={counts.newAvailable} unit="词" hint={`计划 ${plan?.daily_new ?? 10} 词`} tone="cyan" />
-          <StatTile label="累计学习词" value={counts.learned} unit="词" tone="mint" />
-        </Grid>
-
-        <Section
-          title="复习队列"
-          meta={`单次最多 ${plan?.daily_review ?? 30} 个到期词条`}
-          action={
-            <ButtonLink to="/study?mode=review" variant="primary">
-              开始复习
-            </ButtonLink>
-          }
-        >
-          {counts.due === 0 ? (
-            <EmptyState
-              title="暂无到期词条"
-              hint="可以先学习新词，或稍后回来看看。"
-              icon="refresh"
-              action={
-                <ButtonLink to="/study?mode=new" variant="primary" size="sm">
-                  学习新词
-                </ButtonLink>
-              }
-            />
-          ) : (
-            <p className="tp-small tp-muted">
-              有 {counts.due} 个词条等待复习，完成后会按评分更新下一次出现的时间。
-            </p>
-          )}
-        </Section>
-
-        <Section title="未来安排" meta="按到期日期分组">
-          {groups.length === 0 ? (
-            <p className="tp-small tp-muted">还没有排队中的复习。</p>
-          ) : (
-            <Stack gap="lg">
-              {groups.map(([date, rows]) => (
-                <div key={date}>
-                  <div className="tp-caption" style={{ marginBottom: 6 }}>
-                    {date}
-                  </div>
-                  <List>
-                    {rows.map((row) => (
-                      <ListRow
-                        key={row.item.entry_key}
-                        to={`/word/${row.item.entry_key}`}
-                        title={row.entry?.term ?? row.item.entry_key}
-                        meta={row.entry?.reading ?? ''}
-                        trail={<span className="tp-small tp-muted">{row.entry?.meanings.slice(0, 2).join('；')}</span>}
-                      />
+                {judgment && judgment !== 'MISS' && allowParticles ? (
+                  <span key={burstKey} className="study-burst" aria-hidden="true">
+                    {Array.from({ length: 10 }).map((_, i) => (
+                      <i key={i} style={{ ['--a' as string]: `${i * 36}deg`, ['--d' as string]: `${i % 2 ? 46 : 64}px` }} />
                     ))}
-                  </List>
+                  </span>
+                ) : null}
+
+                <div className={`study-options${judgment === 'MISS' && view === 'feedback' ? ' is-shake' : ''}`}>
+                  {options.map((option, i) => {
+                    const isPicked = picked === option.label;
+                    const state =
+                      view === 'feedback'
+                        ? option.correct
+                          ? 'is-correct'
+                          : isPicked
+                            ? 'is-wrong'
+                            : 'is-dim'
+                        : '';
+                    return (
+                      <motion.button
+                        key={option.label}
+                        type="button"
+                        className={`study-option ${state}`}
+                        onClick={() => choose(option)}
+                        disabled={view !== 'answering'}
+                        initial={reduced ? false : { opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: reduced ? 0 : 0.2,
+                          delay: reduced ? 0 : 0.04 + i * 0.045,
+                          ease: ease.out,
+                        }}
+                      >
+                        <span className="study-option__key">{['A', 'B', 'C', 'D'][i]}</span>
+                        <span className="study-option__label">{option.label}</span>
+                        {view === 'feedback' && option.correct ? (
+                          <Icon name="check" size={20} />
+                        ) : view === 'feedback' && isPicked && !option.correct ? (
+                          <Icon name="close" size={20} />
+                        ) : null}
+                      </motion.button>
+                    );
+                  })}
                 </div>
-              ))}
-            </Stack>
-          )}
-        </Section>
-      </Stack>
-    </Page>
+                {view === 'feedback' ? (
+                  <p className={`study-feedback study-feedback--${judgment === 'MISS' ? 'wrong' : 'correct'}`} role="status">
+                    {judgment === 'MISS' ? `正确答案：${correctLabel}` : judgment}
+                  </p>
+                ) : (
+                  <p className="study-hint">按 1–4 选择 · 作答后查看释义</p>
+                )}
+              </>
+            ) : (
+              <div className="study-def">
+                <div className="study-def__head">
+                  <span className={`study-def__verdict study-def__verdict--${pickedCorrect ? 'ok' : 'no'}`}>
+                    <Icon name={pickedCorrect ? 'check' : 'close'} size={15} />
+                    {pickedCorrect ? judgment ?? '正确' : '需要重学'}
+                  </span>
+                  <span className="study-def__term">{card.entry.term}</span>
+                  <span className="study-def__reading">
+                    {card.entry.reading}
+                    {card.entry.romaji ? ` · ${card.entry.romaji}` : ''}
+                  </span>
+                </div>
+                {!pickedCorrect ? <p className="study-def__answer">你选择：{picked} · 正确：{correctLabel}</p> : null}
+                <ul className="study-def__meanings">
+                  {card.entry.meanings.map((meaning) => (
+                    <li key={meaning}>{meaning}</li>
+                  ))}
+                </ul>
+                {card.entry.examples?.length ? (
+                  <div className="study-def__examples">
+                    {card.entry.examples.slice(0, 2).map((example) => (
+                      <div key={example.jp} className="study-example">
+                        <div className="study-example__jp">
+                          {example.jp}
+                          <button type="button" className="study-example__audio" onClick={() => speak(example.jp)} aria-label="朗读例句">
+                            <Icon name="volume" size={14} />
+                          </button>
+                        </div>
+                        <div className="study-example__zh">{example.zh}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                <div className="study-def__foot">
+                  <span className="study-def__meta">
+                    {card.mode === 'new' ? '新词' : '复习'} · 连击 {combo}
+                    {error ? ' · 同步异常' : ''}
+                  </span>
+                  <Button variant="primary" size="lg" iconRight="arrow-right" disabled={!canContinue} loading={finishing} onClick={next}>
+                    {index + 1 >= cards.length ? '查看结果' : '下一题'}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </motion.article>
+        </AnimatePresence>
+      </div>
+
+      <footer className="study-run__foot">
+        <span>
+          PERFECT {counts.perfect} · GREAT {counts.great} · GOOD {counts.good} · MISS {counts.miss}
+        </span>
+        <span className="num">最高连击 {maxCombo}</span>
+      </footer>
+    </div>
   );
 }
+
+function cxPrompt(isJp: boolean): string {
+  return isJp ? 'study-prompt' : 'study-prompt study-prompt--sentence';
+}
+
+/* ================================================================== */
+/* 计划                                                               */
+/* ================================================================== */
 
 export function PlanPage() {
+  const navigate = useNavigate();
+  const toast = useToast();
   const [plan, setPlan] = useState<StudyPlan | null>(null);
+  const [counts, setCounts] = useState({ due: 0, newAvailable: 0, learned: 0, hidden: 0 });
   const [name, setName] = useState('我的学习计划');
   const [dailyNew, setDailyNew] = useState(10);
   const [dailyReview, setDailyReview] = useState(30);
   const [days, setDays] = useState<number[]>([0, 1, 2, 3, 4, 5, 6]);
-  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
 
   useEffect(() => {
     let active = true;
     (async () => {
       try {
         const current = await ensurePlan();
-        const currentDays = await getPlanDays(current.id);
+        const [weekdays, snapshot] = await Promise.all([getPlanDays(current.id), countStudyState(current)]);
         if (!active) return;
         setPlan(current);
         setName(current.name);
         setDailyNew(current.daily_new);
         setDailyReview(current.daily_review);
-        setDays(currentDays);
+        setDays(weekdays.length ? weekdays : [0, 1, 2, 3, 4, 5, 6]);
+        setCounts(snapshot);
       } catch (err) {
         if (active) setError(errorMessage(err));
+      } finally {
+        if (active) setLoading(false);
       }
     })();
     return () => {
@@ -571,110 +706,126 @@ export function PlanPage() {
     };
   }, []);
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
-    if (!plan) return;
-    setError('');
-    setMessage('');
-    if (!name.trim()) {
-      setError('请填写计划名称');
-      return;
-    }
+  async function submit() {
+    if (!plan || saving) return;
     if (!days.length) {
-      setError('至少选择一个学习日');
+      setError('至少选择一个学习日。');
       return;
     }
-    setBusy(true);
+    setSaving(true);
+    setError('');
     try {
-      await savePlan(plan, { name: name.trim(), daily_new: dailyNew, daily_review: dailyReview }, days);
-      setMessage('学习计划已保存');
+      await savePlan(plan, { name: name.trim() || '我的学习计划', daily_new: dailyNew, daily_review: dailyReview }, days);
+      const snapshot = await countStudyState(plan);
+      setCounts(snapshot);
+      toast.push('计划已保存', 'correct');
     } catch (err) {
       setError(errorMessage(err));
     } finally {
-      setBusy(false);
+      setSaving(false);
     }
   }
 
   return (
-    <Page width="narrow">
-      <Stack gap="lg">
-        <PageHeader
-          eyebrow="STUDY PLAN"
-          title="学习计划"
-          description="计划决定每日新词与复习上限，以及哪些日子提醒你学习。"
-        />
-        {error ? <Notice tone="error">{error}</Notice> : null}
-        {message ? <Notice tone="success">{message}</Notice> : null}
-
-        <Card>
-          <form onSubmit={submit}>
-            <Stack gap="lg">
+    <div className="page page--narrow study">
+      <PageHeader
+        eyebrow="计划"
+        title="学习计划"
+        subtitle="设定每日新词与复习额度，复习间隔由记忆曲线自动安排。"
+        back={<IconButton icon="arrow-left" label="返回首页" onClick={() => navigate('/home')} />}
+        actions={
+          <Button variant="primary" icon="check" loading={saving} onClick={() => void submit()} disabled={loading}>
+            保存计划
+          </Button>
+        }
+      />
+      {error ? (
+        <Notice tone="wrong" title="操作失败" onClose={() => setError('')}>
+          {error}
+        </Notice>
+      ) : null}
+      {loading ? (
+        <div className="study-setup__loading">
+          <Spinner /> <span>正在读取计划…</span>
+        </div>
+      ) : (
+        <>
+          <Panel className="study-plan">
+            <div className="study-plan__row">
               <Field label="计划名称" htmlFor="plan-name">
-                <TextInput id="plan-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={60} />
+                <Input id="plan-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} />
               </Field>
-              <Grid cols={2}>
-                <Field label="每日新词" htmlFor="plan-new">
-                  <TextInput
-                    id="plan-new"
-                    type="number"
-                    min={0}
-                    max={200}
-                    value={dailyNew}
-                    onChange={(event) => setDailyNew(Number(event.target.value))}
-                  />
-                </Field>
-                <Field label="每日复习上限" htmlFor="plan-review">
-                  <TextInput
-                    id="plan-review"
-                    type="number"
-                    min={0}
-                    max={500}
-                    value={dailyReview}
-                    onChange={(event) => setDailyReview(Number(event.target.value))}
-                  />
-                </Field>
-              </Grid>
-              <Field label="学习日" hint="学习日只影响提醒节奏，随时都可以主动学习。">
-                <div className="tp-week">
-                  {WEEKDAY_LABELS.map((label, weekday) => {
-                    const on = days.includes(weekday);
-                    return (
-                      <button
-                        key={label}
-                        type="button"
-                        className={`tp-day${on ? ' is-active' : ''}`}
-                        aria-pressed={on}
-                        onClick={() =>
-                          setDays((prev) => (on ? prev.filter((day) => day !== weekday) : [...prev, weekday].sort()))
-                        }
-                      >
-                        <span className="tp-day__name">{label}</span>
-                        <span className="tp-day__num">{on ? '学' : '—'}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+              <Field label="每日新词" htmlFor="plan-new" hint="建议 5–20 个">
+                <Input
+                  id="plan-new"
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={dailyNew}
+                  onChange={(event) => setDailyNew(Math.max(0, Math.min(100, Number(event.target.value) || 0)))}
+                />
               </Field>
-              <p className="tp-small tp-muted">建议新词 10–20、复习 30–60。</p>
-              <Button type="submit" variant="primary" disabled={busy}>
-                {busy ? '保存中…' : '保存计划'}
-              </Button>
-            </Stack>
-          </form>
-        </Card>
+              <Field label="每日复习" htmlFor="plan-review" hint="到期词优先">
+                <Input
+                  id="plan-review"
+                  type="number"
+                  min={0}
+                  max={200}
+                  value={dailyReview}
+                  onChange={(event) => setDailyReview(Math.max(0, Math.min(200, Number(event.target.value) || 0)))}
+                />
+              </Field>
+            </div>
 
-        <Section title="复习算法">
-          <p className="tp-copy tp-muted">
-            TAPIN 采用 SM-2 变体：每个词条记录难度系数与当前间隔。评分“重来”会在 10
-            分钟后重现，“困难 / 良好 / 简单”分别以递减的倍率延长间隔，最长一年。
-          </p>
-        </Section>
-      </Stack>
-    </Page>
+            <div className="study-plan__days">
+              <p className="study-plan__label">学习日</p>
+              <div className="study-plan__chips">
+                {WEEKDAY_LABELS.map((label, weekday) => {
+                  const active = days.includes(weekday);
+                  return (
+                    <button
+                      key={weekday}
+                      type="button"
+                      className={`study-chip${active ? ' is-active' : ''}`}
+                      aria-pressed={active}
+                      onClick={() =>
+                        setDays((prev) => (active ? prev.filter((day) => day !== weekday) : [...prev, weekday].sort((a, b) => a - b)))
+                      }
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="study-plan__stats">
+              <Stat label="待复习" value={counts.due} tone="violet" />
+              <Stat label="新词可选" value={counts.newAvailable} />
+              <Stat label="已掌握" value={counts.learned} />
+              <Stat label="已隐藏" value={counts.hidden} />
+            </div>
+
+            <div className="study-plan__actions">
+              <Button variant="primary" icon="play" onClick={() => navigate('/study?mode=mixed')}>
+                开始今日学习
+              </Button>
+              <Button icon="refresh" onClick={() => navigate('/review')}>
+                只做复习
+              </Button>
+            </div>
+          </Panel>
+        </>
+      )}
+    </div>
   );
 }
 
-type SessionRow = {
+/* ================================================================== */
+/* 结算                                                               */
+/* ================================================================== */
+
+type ResultSession = {
   id: string;
   mode: string;
   status: string;
@@ -684,227 +835,45 @@ type SessionRow = {
   wrong_count: number;
   duration_ms: number;
   started_at: string;
-};
+  ended_at: string | null;
+} | null;
 
-export function StatsPage() {
-  const [stats, setStats] = useState<DailyStat[]>([]);
-  const [sessions, setSessions] = useState<SessionRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const daily = await getDailyStats(30);
-        const { data, error: queryError } = await supabase
-          .from('study_sessions')
-          .select('id,mode,status,new_count,review_count,correct_count,wrong_count,duration_ms,started_at')
-          .eq('status', 'completed')
-          .order('started_at', { ascending: false })
-          .limit(10);
-        if (queryError) throw queryError;
-        if (!active) return;
-        setStats(daily);
-        setSessions((data ?? []) as SessionRow[]);
-      } catch (err) {
-        if (active) setError(errorMessage(err));
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const totals = useMemo(() => {
-    return stats.reduce(
-      (acc, row) => ({
-        newLearned: acc.newLearned + row.new_learned,
-        reviewed: acc.reviewed + row.reviewed,
-        correct: acc.correct + row.correct,
-        wrong: acc.wrong + row.wrong,
-        studyMs: acc.studyMs + row.study_ms,
-      }),
-      { newLearned: 0, reviewed: 0, correct: 0, wrong: 0, studyMs: 0 },
-    );
-  }, [stats]);
-
-  const maxWords = Math.max(1, ...stats.map((row) => row.new_learned + row.reviewed));
-  const last7 = stats.slice(-7);
-  const streak = stats.length ? stats[stats.length - 1].streak : 0;
-  const todayKey = localDateKey();
-
-  return (
-    <Page>
-      <Stack gap="lg">
-        <PageHeader
-          eyebrow="LEARNING STATS"
-          title="学习统计"
-          description="近 30 天的学习量与正确率，全部来自真实的复习记录。"
-        />
-        {error ? <Notice tone="error">{error}</Notice> : null}
-
-        <Grid cols={3}>
-          <StatTile
-            label="近 30 天学习"
-            value={totals.newLearned + totals.reviewed}
-            unit="词"
-            hint={`新词 ${totals.newLearned} · 复习 ${totals.reviewed}`}
-            tone="cyan"
-          />
-          <StatTile
-            label="正确率"
-            value={totals.correct + totals.wrong ? `${percent(totals.correct, totals.correct + totals.wrong)}%` : '—'}
-            hint={`正确 ${totals.correct} / 错误 ${totals.wrong}`}
-            tone="mint"
-          />
-          <StatTile
-            label="累计时长"
-            value={formatDuration(totals.studyMs)}
-            hint={`连续 ${streak} 天`}
-            tone="violet"
-          />
-        </Grid>
-
-        <Section title="每日学习量" meta="近 30 天 · 单位：词">
-          {loading ? (
-            <div style={{ display: 'grid', placeItems: 'center', height: 168 }}>
-              <Spinner label="加载统计" />
-            </div>
-          ) : stats.length === 0 ? (
-            <EmptyState
-              title="还没有学习记录"
-              hint="完成一次学习会话后，这里会出现柱状图。"
-              icon="chart"
-              action={
-                <ButtonLink to="/study" variant="primary" size="sm">
-                  开始学习
-                </ButtonLink>
-              }
-            />
-          ) : (
-            <>
-              <div className="tp-bars" role="img" aria-label="每日学习量柱状图">
-                {stats.map((row, position) => {
-                  const total = row.new_learned + row.reviewed;
-                  const height = Math.max(total > 0 ? 6 : 2, Math.round((total / maxWords) * 100));
-                  return (
-                    <div
-                      key={row.stat_date}
-                      className={`tp-bars__col${total > 0 && total === maxWords ? ' is-peak' : ''}`}
-                      title={`${row.stat_date}：新学 ${row.new_learned}，复习 ${row.reviewed}`}
-                    >
-                      {position % 5 === 0 ? <div className="tp-bars__value">{total}</div> : null}
-                      <div className="tp-bars__bar" style={{ height: `${height}%` }} />
-                      <div className="tp-bars__label">{position % 5 === 0 ? row.stat_date.slice(5) : ''}</div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="tp-heat" style={{ marginTop: 18 }}>
-                {Array.from({ length: 30 }, (_, offset) => {
-                  const date = new Date();
-                  date.setDate(date.getDate() - (29 - offset));
-                  const key = localDateKey(date);
-                  const row = stats.find((item) => item.stat_date === key);
-                  const total = row ? row.new_learned + row.reviewed : 0;
-                  const level = total === 0 ? 0 : total < 5 ? 1 : total < 15 ? 2 : total < 30 ? 3 : 4;
-                  return (
-                    <span
-                      key={key}
-                      className={`tp-heat__cell${level > 0 ? ` l${level}` : ''}`}
-                      title={`${key}：${total} 词`}
-                    />
-                  );
-                })}
-              </div>
-              <div className="tp-legend">
-                <span>少</span>
-                <i />
-                <i className="l2" />
-                <i className="l3" />
-                <i className="l4" />
-                <span>多</span>
-                <span style={{ marginLeft: 'auto' }}>今天 {todayKey}</span>
-              </div>
-            </>
-          )}
-        </Section>
-
-        <div className="tp-home-split">
-          <Section title="最近 7 天" meta="按日汇总">
-            {last7.length === 0 ? (
-              <p className="tp-small tp-muted">暂无数据</p>
-            ) : (
-              <table className="tp-table">
-                <thead>
-                  <tr>
-                    <th>日期</th>
-                    <th>新学</th>
-                    <th>复习</th>
-                    <th>正确率</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {last7.map((row) => (
-                    <tr key={row.stat_date}>
-                      <td>{row.stat_date.slice(5)}</td>
-                      <td className="tp-num">{row.new_learned}</td>
-                      <td className="tp-num">{row.reviewed}</td>
-                      <td>{row.correct + row.wrong ? `${percent(row.correct, row.correct + row.wrong)}%` : '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </Section>
-
-          <Section title="最近会话" meta="最近 10 次已完成">
-            {sessions.length === 0 ? (
-              <p className="tp-small tp-muted">还没有完成的会话。</p>
-            ) : (
-              <List>
-                {sessions.map((session) => (
-                  <ListRow
-                    key={session.id}
-                    to={`/result/${session.id}`}
-                    title={`${session.mode === 'new' ? '新词' : session.mode === 'review' ? '复习' : '混合'} · ${
-                      session.new_count + session.review_count
-                    } 词`}
-                    meta={formatDate(session.started_at, true)}
-                    trail={<Badge>{formatDuration(session.duration_ms)}</Badge>}
-                  />
-                ))}
-              </List>
-            )}
-          </Section>
-        </div>
-      </Stack>
-    </Page>
-  );
+function gradeFor(accuracy: number, total: number, stats: LocalStats | null): { label: string; pct: number; note: string } {
+  if (!total) return { label: '—', pct: 0, note: '本轮没有作答记录。' };
+  const allPerfect = stats ? stats.perfect === total : false;
+  if (accuracy >= 100 && allPerfect && total >= 10) {
+    return { label: 'SSS+', pct: 101, note: '全部 PERFECT，额外挑战达成 101%。' };
+  }
+  if (accuracy >= 97) return { label: 'SSS', pct: 100, note: '几乎无懈可击。' };
+  if (accuracy >= 88) return { label: 'SS', pct: 95, note: '稳定而准确。' };
+  return { label: 'S', pct: 88, note: '完成一轮，继续保持。' };
 }
 
 export function ResultPage() {
-  const { id } = useParams();
-  const { user } = useAuth();
-  const [data, setData] = useState<Awaited<ReturnType<typeof getSessionResult>> | null>(null);
+  const { id = '' } = useParams();
+  const navigate = useNavigate();
+  const { reduced, scale } = useMotionPrefs();
   const [loading, setLoading] = useState(true);
+  const [session, setSession] = useState<ResultSession>(null);
+  const [answers, setAnswers] = useState<{ grade: number; correct: boolean; elapsed_ms: number; mode: string }[]>([]);
   const [error, setError] = useState('');
+  const [local, setLocal] = useState<LocalStats | null>(null);
 
   useEffect(() => {
     let active = true;
-    if (!id) return;
     (async () => {
       try {
-        await loadDictionary();
         const result = await getSessionResult(id);
-        if (active) setData(result);
+        if (!active) return;
+        setSession(result.session);
+        setAnswers(result.answers);
       } catch (err) {
         if (active) setError(errorMessage(err));
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLocal(readLocalStats(id));
+          setLoading(false);
+        }
       }
     })();
     return () => {
@@ -912,119 +881,136 @@ export function ResultPage() {
     };
   }, [id]);
 
-  const session = data?.session;
-  const answers = data?.answers ?? [];
-  const accuracy =
-    session && session.correct_count + session.wrong_count > 0
-      ? percent(session.correct_count, session.correct_count + session.wrong_count)
-      : 0;
+  const correct = session?.correct_count ?? local?.correct ?? answers.filter((a) => a.correct).length;
+  const wrong = session?.wrong_count ?? (local ? local.miss : answers.filter((a) => !a.correct).length);
+  const total = correct + wrong;
+  const accuracy = percent(correct, total);
+  const duration = session?.duration_ms ?? local?.durationMs ?? 0;
+  const grade = gradeFor(accuracy, total, local);
+  const mode = (session?.mode ?? local?.mode ?? 'mixed') as Mode;
 
   return (
-    <Page width="narrow">
-      <Stack gap="lg">
-        <PageHeader eyebrow="SESSION RESULT" title="学习结果" description="本次会话已经结算，并写入每日统计。" />
-        {error ? <Notice tone="error">{error}</Notice> : null}
+    <div className="page page--narrow result">
+      <PageHeader
+        eyebrow="结算"
+        title="本轮完成"
+        subtitle={session ? `开始于 ${new Date(session.started_at).toLocaleString('zh-CN')}` : '学习记录已提交'}
+        back={<IconButton icon="arrow-left" label="返回首页" onClick={() => navigate('/home')} />}
+        actions={<Badge tone="brand">{MODE_LABELS[mode]}</Badge>}
+      />
+      {loading ? (
+        <div className="study-setup__loading">
+          <Spinner /> <span>正在汇总成绩…</span>
+        </div>
+      ) : (
+        <>
+          {error ? (
+            <Notice tone="warning" title="部分数据未同步">
+              {error}
+            </Notice>
+          ) : null}
 
-        {loading ? (
-          <div style={{ display: 'grid', placeItems: 'center', minHeight: 220 }}>
-            <Spinner label="加载学习结果" />
-          </div>
-        ) : null}
+          <motion.div
+            className="result-hero"
+            initial={reduced ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.5, ease: ease.emph }}
+          >
+            <div className={`result-grade result-grade--${grade.label.replace('+', 'plus')}`}>
+              <span className="result-grade__label">{grade.label}</span>
+              <span className="result-grade__pct num">{grade.pct}%</span>
+            </div>
+            <div className="result-hero__body">
+              <p className="result-hero__note">{grade.note}</p>
+              <div className="result-hero__stats">
+                <Stat label="正确率" value={<Counter value={accuracy} suffix="%" />} tone="correct" />
+                <Stat label="作答" value={<Counter value={total} suffix=" 题" />} hint={`${correct} 对 · ${wrong} 错`} />
+                <Stat label="用时" value={formatDuration(duration)} tone="brand" />
+                <Stat
+                  label="最高连击"
+                  value={<Counter value={local?.maxCombo ?? 0} />}
+                  tone="violet"
+                  hint={local ? `新词 ${local.total} 张` : undefined}
+                />
+              </div>
+            </div>
+          </motion.div>
 
-        {!loading && !session ? (
-          <EmptyState
-            title="没有找到这次学习记录"
-            hint="可能是会话已被删除，或链接不正确。"
-            icon="chart"
-            action={
-              <ButtonLink to="/stats" variant="primary">
-                查看统计
-              </ButtonLink>
-            }
-          />
-        ) : null}
-
-        {session ? (
-          <>
-            <section className="tp-result-hero">
-              <div>
-                <div className="tp-result-hero__kicker">SESSION RESULT</div>
-                <div className="tp-result-hero__title">
-                  {accuracy >= 80 ? '记忆状态很好' : accuracy >= 60 ? '保持节奏' : '需要再巩固'}
-                </div>
-                <div className="tp-result-hero__sub">
-                  {session.mode === 'new' ? '新词' : session.mode === 'review' ? '复习' : '混合'} ·{' '}
-                  {formatDuration(session.duration_ms)} · {formatDate(session.started_at, true)}
-                </div>
+          {local ? (
+            <Panel className="result-breakdown">
+              <div className="section-title">
+                <span>判定分布</span>
+                <span className="muted small">共 {local.total} 题</span>
               </div>
-              <div className="tp-result-score">
-                {accuracy}
-                <span>%</span>
-                <div style={{ fontSize: 'var(--t-fs-caption)', fontWeight: 600, letterSpacing: '0.08em', marginTop: 6 }}>
-                  正确率
-                </div>
-              </div>
-            </section>
-
-            <dl className="tp-result-stats">
-              <div>
-                <dt>新词</dt>
-                <dd>{session.new_count}</dd>
-              </div>
-              <div>
-                <dt>复习</dt>
-                <dd>{session.review_count}</dd>
-              </div>
-              <div>
-                <dt>正确</dt>
-                <dd>{session.correct_count}</dd>
-              </div>
-              <div>
-                <dt>错误</dt>
-                <dd>{session.wrong_count}</dd>
-              </div>
-            </dl>
-
-            <Inline gap="sm">
-              <ButtonLink to="/study" variant="primary">
-                再学一组
-              </ButtonLink>
-              <ButtonLink to="/stats">学习统计</ButtonLink>
-              <span style={{ flex: 1 }} />
-              <ButtonLink to="/home" variant="ghost">
-                返回首页
-              </ButtonLink>
-            </Inline>
-
-            <Section title="答题明细" meta={`共 ${answers.length} 条`}>
-              {answers.length === 0 ? (
-                <p className="tp-small tp-muted">这次会话没有作答记录。</p>
-              ) : (
-                <List>
-                  {answers.map((answer, position) => {
-                    const entry = getEntry(answer.entry_key);
-                    return (
-                      <ListRow
-                        key={`${answer.entry_key}-${position}`}
-                        lead={<span className="tp-num tp-small tp-muted" style={{ width: 24 }}>{position + 1}</span>}
-                        title={entry?.term ?? answer.entry_key}
-                        meta={entry?.reading ?? ''}
-                        trail={
-                          <Badge tone={answer.correct ? 'success' : 'danger'}>
-                            {GRADE_LABELS[(answer.grade as Grade) ?? 0]}
-                          </Badge>
-                        }
+              <div className="result-bars">
+                {(
+                  [
+                    ['PERFECT', local.perfect, 'correct'],
+                    ['GREAT', local.great, 'brand'],
+                    ['GOOD', local.good, 'violet'],
+                    ['MISS', local.miss, 'wrong'],
+                  ] as const
+                ).map(([label, value, tone]) => (
+                  <div key={label} className="result-bar">
+                    <span className="result-bar__label">{label}</span>
+                    <div className="result-bar__track">
+                      <motion.span
+                        className={`result-bar__fill result-bar__fill--${tone}`}
+                        initial={reduced ? { width: `${percent(value, local.total)}%` } : { width: 0 }}
+                        animate={{ width: `${percent(value, local.total)}%` }}
+                        transition={{ duration: reduced ? 0 : 0.55 * (scale || 0), ease: ease.out }}
                       />
-                    );
-                  })}
-                </List>
-              )}
-            </Section>
+                    </div>
+                    <span className="result-bar__value num">{value}</span>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          ) : null}
 
-            {user ? <div className="tp-caption" style={{ textAlign: 'center' }}>学习记录归属于当前账号</div> : null}
-          </>
-        ) : null}
-      </Stack>
-    </Page>
+          <div className="result-actions">
+            <Button variant="primary" size="lg" icon="refresh" onClick={() => navigate(`/study?mode=${mode}`)}>
+              再来一轮
+            </Button>
+            <Button size="lg" icon="chart" onClick={() => navigate('/profile')}>
+              查看统计
+            </Button>
+            <Button size="lg" variant="quiet" onClick={() => navigate('/home')}>
+              回到首页
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Counter({ value, suffix = '' }: { value: number; suffix?: string }) {
+  const { reduced, scale } = useMotionPrefs();
+  const [display, setDisplay] = useState(reduced ? value : 0);
+
+  useEffect(() => {
+    if (reduced || scale === 0) {
+      setDisplay(value);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const duration = 620 * scale;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - progress) ** 3;
+      setDisplay(Math.round(value * eased));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [reduced, scale, value]);
+
+  return (
+    <span className="num">
+      {display}
+      {suffix}
+    </span>
   );
 }
