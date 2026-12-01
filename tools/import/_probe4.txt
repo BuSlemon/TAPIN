@@ -1,0 +1,87 @@
+﻿== 下 | id 1184140 | text: 下した
+   fields: [] | misc: []
+   gloss: below, down, under, younger (e.g. daughter)
+== 開く | id 1202440 | text: 開くひらくヒラく
+   fields: ['comp', 'food', 'go', 'math', 'sports'] | misc: ['uk']
+   -> ja-food field:food
+   -> ja-it field:comp
+   -> ja-acad field:math
+   gloss: to open, to undo, to unseal, to unpack
+== 株 | id 1208920 | text: 株かぶ
+   fields: ['biol', 'finc'] | misc: ['abbr']
+   -> ja-biz field:finc
+   -> ja-acad field:biol
+   gloss: stock, share, stump, (clump of) roots
+== 牛 | id 1231490 | text: 牛うしぎゅうウシ
+   fields: ['astron', 'food'] | misc: []
+   -> ja-food field:food
+   -> ja-acad field:astron
+   gloss: cattle (Bos taurus), cow, bull, ox
+== 系 | id 1251000 | text: 系けい
+   fields: ['geol', 'math'] | misc: ['col']
+   -> ja-daily misc:col
+   -> ja-acad field:geol,math
+   gloss: system, lineage, group, corollary
+== 受ける | id 1329590 | text: 受ける請ける承ける享けるうけるウケる
+   fields: ['go', 'ling'] | misc: ['col', 'uk']
+   -> ja-daily misc:col
+   -> ja-acad field:ling
+   gloss: to receive, to get, to catch (e.g. a ball), to be struck by (wind, waves, sunlight, etc.)
+== 場 | id 1355790 | text: 場ば
+   fields: ['cards', 'mahj', 'physics', 'psych', 'stockm'] | misc: []
+   -> ja-biz field:stockm
+   -> ja-acad field:physics
+   gloss: place, spot, space, field
+== 展開 | id 1440600 | text: 展開てんかい
+   fields: ['bus', 'comp', 'math'] | misc: []
+   -> ja-biz field:bus
+   -> ja-it field:comp
+   -> ja-acad field:math
+   gloss: development, evolution, progression, unfolding
+== 渡り | id 1444620 | text: 渡りわたりワタリ
+   fields: ['go', 'ling'] | misc: []
+   -> ja-acad field:ling
+   gloss: crossing, passage, transit, importing
+== 輸出 | id 1538820 | text: 輸出ゆしゅつしゅしゅつ
+   fields: ['biol'] | misc: []
+   -> ja-trade kw:輸出
+   -> ja-acad field:biol
+   gloss: export, exportation, efferent
+== 輸入 | id 1538870 | text: 輸入ゆにゅうしゅにゅう
+   fields: ['biol'] | misc: []
+   -> ja-trade kw:輸入
+   -> ja-acad field:biol
+   gloss: import, importation, introduction, afferent
+== 開く | id 1586270 | text: 開く空く明くあく
+   fields: [] | misc: []
+   gloss: to open (e.g. doors), to open (e.g. business, etc.), to be empty, to be vacant
+== 乗り換え | id 1600460 | text: 乗り換え乗換乗換え乗り替え乗替え乗りかえのりかえ
+   fields: ['biol', 'finc'] | misc: []
+   -> ja-biz field:finc
+   -> ja-transit kw:乗り換え
+   -> ja-acad field:biol
+   gloss: transfer (trains, buses, etc.), change, connection, switch (to another ideology, party, system, method, etc.)
+== 下 | id 2004390 | text: 下許もと
+   fields: [] | misc: []
+   gloss: under (guidance, supervision, rules, the law, etc.), under (a flag, the sun, etc.), beneath, with (e.g. one blow)
+== 下 | id 2080200 | text: 下げ
+   fields: [] | misc: []
+   gloss: lowness (of degree, value, etc.), inferiority, second volume (of two), third volume (of three)
+== 下 | id 2080210 | text: 下しも
+   fields: [] | misc: []
+   gloss: lower reaches (of a river), bottom, lower part, lower half (of the body, esp. the privates)
+== 下 | id 2159100 | text: 下か
+   fields: [] | misc: []
+   gloss: under (influence, control, conditions, etc. of), during (war, occupation, etc.)
+== 株 | id 2645430 | text: 株しゅ
+   fields: [] | misc: []
+   gloss: stump, counter for trees
+== 株 | id 2645440 | text: 株杭杙くいぜくいせ
+   fields: [] | misc: []
+   gloss: stump
+== 場 | id 2652950 | text: 場じょう
+   fields: [] | misc: []
+   gloss: place, spot, grounds, arena
+== 株 | id 2737710 | text: 株かぶた
+   fields: [] | misc: ['arch']
+   gloss: stump, useless item

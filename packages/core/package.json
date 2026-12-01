@@ -1,0 +1,34 @@
+{
+  "name": "@tapin/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TAPIN 跨端学习核心：评分、SRS、题型、结算、计划、复习、通知策略与契约校验",
+  "exports": {
+    "./account": "./src/account/index.ts",
+    "./ai": "./src/ai/index.ts",
+    "./exam": "./src/exam.ts",
+    "./kb": "./src/kb/index.ts",
+    "./notification": "./src/notification/index.ts",
+    "./profile/achievements": "./src/profile/achievements.ts",
+    "./profile/rank": "./src/profile/rank.ts",
+    "./questions": "./src/questions/index.ts",
+    "./review/progress-policy": "./src/review/progress-policy.ts",
+    "./schedule": "./src/schedule/index.ts",
+    "./schedule/recommend": "./src/schedule/recommend.ts",
+    "./scoring": "./src/scoring/index.ts",
+    "./settle": "./src/settle/index.ts",
+    "./srs": "./src/srs/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tapin/contracts": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

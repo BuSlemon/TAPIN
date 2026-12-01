@@ -1,0 +1,474 @@
+/* TAPIN DESIGN TOKENS v5 — 新 Sketch 黄色体系 · 桌面 1920×1080
+ * 唯一视觉变量来源：页面与组件只引用语义 Token，禁止私有色值。
+ *
+ * 基准：TAPIN UI.sketch（2026-11）
+ *   品牌黄   #ffeb3b（主填充） / #ffe600（字标·高亮） → #f8a900（琥珀端）
+ *   中性灰   #f5f5f5（纸面） / #ffffff（卡面） / #333333 · #666666 · #7a7a7a（文字）
+ *   主阴影   0 2px 4px rgba(0,0,0,0.25)
+ *   圆角     0–5px 为主：xs 2 / sm 5；大面板派生 8 / 12 / 16
+ *   字体     Microsoft YaHei · Source Han Sans · Segoe UI
+ */
+
+:root {
+  /* ---------- 色彩：基础中性 ---------- */
+  --t-paper: #f5f5f5;
+  --t-paper-2: #ececec;
+  --t-surface: #ffffff;
+  --t-surface-2: #fafafa;
+  --t-ink: #333333;
+  --t-ink-2: #666666;
+  --t-ink-3: #717171;
+  --t-ink-4: #999999;
+  --t-line: #e0e0e0;
+  --t-line-soft: #f0f0f0;
+  --t-line-strong: #cccccc;
+
+  /* ---------- 色彩：品牌 ---------- */
+  --t-brand: #ffeb3b;
+  --t-brand-bright: #ffe600;
+  --t-brand-deep: #8a6a00;
+  --t-brand-text: var(--t-brand-deep);
+  --t-brand-amber: #f8a900;
+  --t-brand-soft: #fff9c4;
+  --t-brand-pale: #fffdf2;
+
+  /* ---------- 色彩：功能语义 ---------- */
+  --t-correct: #1f9d5c;
+  --t-correct-bright: #43cf7c;
+  --t-correct-deep: #064b28;
+  --t-correct-soft: #edfff5;
+  --t-wrong: #cf3f3f;
+  --t-wrong-bright: #ff4f4f;
+  --t-wrong-deep: #7a1f1f;
+  --t-wrong-soft: #ffdbdb;
+  --t-combo: #f8a900;
+  --t-combo-hot: #ff7700;
+  --t-info: #326a9b;
+  --t-info-bright: #2b99ff;
+  --t-info-deep: #1b4666;
+  --t-info-soft: #e6f4ff;
+  --t-warning: #926512;
+  --t-warning-bright: #f8a900;
+  --t-warning-deep: #5c3f07;
+  --t-warning-soft: #fff8e3;
+  --t-disabled: #cccccc;
+
+  /* ---------- 色彩：页面识别色 ---------- */
+  --t-cyan: #1187a6;
+  --t-cyan-bright: #0cf7e8;
+  --t-cyan-soft: #e6fffd;
+  --t-pink: #d14077;
+  --t-pink-bright: #ff6aa8;
+  --t-pink-soft: #ffe4ef;
+  --t-lemon: #e0a800;
+  --t-lemon-bright: #ffc300;
+  --t-lemon-soft: #fff4cc;
+  --t-mint: #1f9d5c;
+  --t-mint-bright: #43cf7c;
+  --t-mint-soft: #edfff5;
+  --t-violet: #9c49eb;
+  --t-violet-bright: #da40f5;
+  --t-violet-soft: #f1e0ff;
+
+  /* ---------- 色彩：练习选项卡（Sketch 学习页实测：底 / 悬浮 / 标签条） ---------- */
+  --t-choice-red: #fff2f2;
+  --t-choice-red-hover: #ffcfcf;
+  --t-choice-red-tag: #cc5252;
+  --t-choice-green: #f8fff2;
+  --t-choice-green-hover: #e9ffd6;
+  --t-choice-green-tag: #52cca7;
+  --t-choice-cyan: #f2fffe;
+  --t-choice-cyan-hover: #cffffb;
+  --t-choice-cyan-tag: #52b8cc;
+  --t-choice-violet: #f2f2ff;
+  --t-choice-violet-hover: #e6e6ff;
+  --t-choice-violet-tag: #c452cc;
+  /* 题目底框（Sketch #f2f2f2） */
+  --t-quiz-base: #f2f2f2;
+
+  /* ---------- 色彩：评级 ---------- */
+  --t-grade-rainbow: #ff5f8f;
+  --t-grade-gold: #f8a900;
+  --t-grade-cyan: #00b8d9;
+  --t-grade-violet: #9c49eb;
+  --t-grade-blue: #2b7fd4;
+  --t-grade-dim: #8a8a8a;
+
+  /* ---------- 色彩：渐变（新 Sketch 卡片与字标） ---------- */
+  --t-grad-brand: linear-gradient(90deg, var(--t-brand-bright) 0%, var(--t-brand-amber) 100%);
+  --t-grad-brand-v: linear-gradient(180deg, var(--t-lemon-bright) 0%, var(--t-brand) 100%);
+  --t-grad-orange: linear-gradient(180deg, #ff7700 0%, #ffba3b 100%);
+  --t-grad-blue: linear-gradient(180deg, #2b99ff 0%, #4ed7f2 100%);
+  --t-grad-cyan: linear-gradient(180deg, #07a5fa 0%, #0cf7e8 100%);
+  --t-grad-green: linear-gradient(180deg, #43cf7c 0%, #6ee69e 100%);
+  --t-grad-violet: linear-gradient(180deg, #9c49eb 0%, #da40f5 100%);
+  --t-grad-rainbow: linear-gradient(90deg, #ff5f8f 0%, #f8a900 25%, #43cf7c 50%, #2b99ff 75%, #9c49eb 100%);
+  /* 深色展示卡：浅深主题均为石墨，保证卡上白字对比度 */
+  --t-grad-graphite: linear-gradient(145deg, #3a3a3a 0%, #1f1f1f 100%);
+
+  /* ---------- 字体：按语言分工，回退链必须真实可用 ---------- */
+  --t-font-cn: "Microsoft YaHei", "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+  --t-font-ja: "Source Han Sans", "Noto Sans JP", "Yu Gothic", "Hiragino Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --t-font-en: "Segoe UI", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --t-font-num: "Segoe UI", "SF Pro Display", "DIN Alternate", "Inter", system-ui, sans-serif;
+  --t-font: var(--t-font-cn);
+
+  /* 字号阶梯：对齐 Sketch 的 10 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 30 / 36 / 48 / 60 / 144 */
+  --t-fs-display-xxl: 144px;
+  --t-fs-display-xl: 60px;
+  --t-fs-display-l: 48px;
+  --t-fs-display-m: 36px;
+  --t-fs-brand: 30px;
+  --t-fs-page-title: 28px;
+  --t-fs-stat: 28px;
+  --t-fs-display: var(--t-fs-display-xl);
+  --t-fs-hero: var(--t-fs-display-l);
+  --t-fs-title: var(--t-fs-page-title);
+  --t-fs-h2: 24px;
+  --t-fs-h3: 20px;
+  --t-fs-h4: 18px;
+  --t-fs-body: 16px;
+  --t-fs-sm: 14px;
+  --t-fs-xs: 12px;
+  --t-fs-caption: 10px;
+
+  /* 行高与字距 */
+  --t-lh-display: 1.05;
+  --t-lh-tight: 1.15;
+  --t-lh-title: 1.33;
+  --t-lh-heading: 1.35;
+  --t-lh-body: 1.5;
+  --t-lh-caption: 1.4;
+  --t-ls-display: -0.02em;
+  --t-ls-title: -0.01em;
+  --t-ls-body: 0;
+  --t-ls-label: 0.04em;
+
+  /* 字重 */
+  --t-fw-light: 300;
+  --t-fw-regular: 400;
+  --t-fw-medium: 500;
+  --t-fw-semibold: 600;
+  --t-fw-mid: 700;
+  --t-fw-bold: 800;
+  --t-fw-black: 900;
+  --t-fw-body: var(--t-fw-regular);
+
+  /* ---------- 间距（4px 基准） ---------- */
+  --t-space-1: 4px;
+  --t-space-2: 8px;
+  --t-space-3: 12px;
+  --t-space-4: 16px;
+  --t-space-5: 20px;
+  --t-space-6: 24px;
+  --t-space-8: 32px;
+  --t-space-10: 40px;
+  --t-space-12: 48px;
+
+  --t-s1: var(--t-space-1);
+  --t-s2: var(--t-space-2);
+  --t-s3: var(--t-space-3);
+  --t-s4: var(--t-space-4);
+  --t-s5: var(--t-space-5);
+  --t-s6: var(--t-space-6);
+  --t-s7: var(--t-space-8);
+  --t-s8: var(--t-space-10);
+
+  /* ---------- 几何：Sketch 以 0–5px 为主，5px 为卡片基准 ---------- */
+  --t-cut-xs: 2px;
+  --t-cut-sm: 5px;
+  --t-cut: 8px;
+  --t-cut-lg: 12px;
+  --t-cut-xl: 16px;
+
+  /* ---------- 投影：Sketch 主阴影 0 2px 4px / 25% ---------- */
+  --t-shadow-surface: 0 1px 1px rgba(0, 0, 0, 0.25);
+  --t-shadow-card: 0 2px 4px rgba(0, 0, 0, 0.25);
+  --t-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12);
+  --t-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.12);
+  --t-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(0, 0, 0, 0.12);
+  --t-shadow-nav: 0 1px 1px rgba(0, 0, 0, 0.25);
+
+  /* ---------- Alpha 通道：供 rgba(var(--*-rgb), α) 使用，避免组件私有色值 ---------- */
+  --t-ink-rgb: 51, 51, 51;
+  --t-brand-rgb: 255, 235, 59;
+  --t-brand-bright-rgb: 255, 230, 0;
+  --t-brand-amber-rgb: 248, 169, 0;
+  --t-brand-deep-rgb: 138, 106, 0;
+  --t-wrong-rgb: 207, 63, 63;
+
+  /* ---------- 动效 ---------- */
+  --t-dur-1: 90ms;
+  --t-dur-2: 160ms;
+  --t-dur-3: 240ms;
+  --t-dur-4: 360ms;
+  --t-dur-5: 520ms;
+  --t-dur-6: 760ms;
+  --t-dur-ambient: 18s;
+  --t-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-ease-in: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --t-ease-pop: cubic-bezier(0.16, 1.12, 0.36, 1);
+  --t-ease-rank: cubic-bezier(0.12, 0.9, 0.2, 1);
+
+  /* ---------- 层级 ---------- */
+  --t-z-bg: 0;
+  --t-z-content: 10;
+  --t-z-header: 20;
+  --t-z-nav: 40;
+  --t-z-sheet: 80;
+  --t-z-toast: 95;
+  --t-z-splash: 120;
+  --t-z-fx: 70;
+
+  /* ---------- 遮罩 / 覆盖层 / 焦点 ---------- */
+  --t-scrim: rgba(0, 0, 0, 0.45);
+  --t-focus: var(--t-info-bright);
+  --t-overlay-surface: var(--t-surface);
+  --t-nav-bg: rgba(255, 255, 255, 0.92);
+
+  /* ---------- 布局 ---------- */
+  --t-nav-h: 64px;
+  --t-rail-w: 120px;
+  --t-rail-w-open: 210px;
+  --t-rail-pad: 16px;
+  /* 导航栏（Sketch：底色纯白；未选中 #CCC/#E0E0E0，选中 #7A7A7A/#CCC，悬浮底 #D1D1D1@30%） */
+  --t-rail-bg: var(--t-surface);
+  --t-rail-item: #cccccc;
+  --t-rail-item-active: #7a7a7a;
+  --t-rail-accent: #e0e0e0;
+  --t-rail-marker: #7a7a7a;
+  --t-rail-hover: #d1d1d1;
+  --t-rail-divider: var(--t-line);
+  --t-page-x: 36px;
+  --t-page-x-bare: 28px;
+  --t-content-max: 1280px;
+  --t-sat: env(safe-area-inset-top, 0px);
+  --t-sab: env(safe-area-inset-bottom, 0px);
+
+  /* ---------- 主题语义 Token（浅色 = 新 Sketch，深色覆盖见文末） ---------- */
+  --bg-primary: var(--t-paper);
+  --bg-secondary: var(--t-paper-2);
+  --bg-tertiary: #eeeeee;
+  --bg-elevated: var(--t-surface);
+  --bg-pure: #ffffff;
+  --bg-hover: #f2f2f2;
+  --bg-active: #e8e8e8;
+  --text-primary: var(--t-ink);
+  --text-secondary: var(--t-ink-2);
+  --text-tertiary: var(--t-ink-3);
+  --text-disabled: var(--t-disabled);
+  --text-inverse: #ffffff;
+  --text-on-brand: #333333;
+  --text-on-accent: #ffffff;
+  --border-primary: var(--t-line);
+  --border-secondary: var(--t-line-soft);
+  --divider-color: #e8e8e8;
+  --outline-color: #d9d9d9;
+  --accent-primary: var(--t-brand);
+  --accent-secondary: var(--t-brand-deep);
+  --accent-hover: var(--t-brand-bright);
+  --accent-active: #f2d900;
+  --focus-ring: var(--t-info-bright);
+  --color-success: var(--t-correct);
+  --color-success-soft: var(--t-correct-soft);
+  --color-warning: var(--t-warning);
+  --color-warning-soft: var(--t-warning-soft);
+  --color-error: var(--t-wrong);
+  --color-error-soft: var(--t-wrong-soft);
+  --color-info: var(--t-info);
+  --color-info-soft: var(--t-info-soft);
+  --boot-bg: #ffffff;
+  --t-start-stack: #ffffff;
+  --t-start-stack-soft: #f7f7f7;
+  --theme-toggle-bg: rgba(255, 255, 255, 0.62);
+  --theme-toggle-border: rgba(0, 0, 0, 0.12);
+  --theme-toggle-ink: #666666;
+  --theme-toggle-hover: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------- 页面识别色 ---------- */
+body[data-tab="home"]    { --page-accent: var(--t-brand);  --page-tint: var(--t-brand-pale); }
+body[data-tab="dict"]    { --page-accent: var(--t-cyan);   --page-tint: #edfaff; }
+body[data-tab="study"]   { --page-accent: var(--t-violet); --page-tint: #f7efff; }
+body[data-tab="review"]  { --page-accent: var(--t-violet); --page-tint: #f7efff; }
+body[data-tab="result"]  { --page-accent: var(--t-brand);  --page-tint: var(--t-brand-pale); }
+body[data-tab="extra"]   { --page-accent: var(--t-lemon);  --page-tint: #fff8e3; }
+body[data-tab="profile"] { --page-accent: var(--t-mint);   --page-tint: #effff8; }
+body[data-tab="settings"], body[data-tab="plan"], body[data-tab="stats"] { --page-accent: var(--t-brand); --page-tint: var(--t-brand-pale); }
+body[data-tab="ai"]      { --page-accent: var(--t-lemon);  --page-tint: #fff8e3; }
+body[data-tab="exam"], body[data-tab="kb"] { --page-accent: var(--t-brand); --page-tint: var(--t-brand-pale); }
+
+/* ============================================================
+ * 夜间模式：中性深灰纸面 + 降亮度层级
+ * 只覆盖颜色 Token，布局 / 字号 / 圆角 / 动效均不变。
+ * ============================================================ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 基础层级：页面最暗，卡片与悬浮层逐级提亮 */
+  --t-paper: #0f1113;
+  --t-paper-2: #15181b;
+  --t-surface: #1c1f23;
+  --t-surface-2: #23272c;
+  --t-ink: #f2f2f2;
+  --t-ink-2: #b3b3b3;
+  --t-ink-3: #8c8c8c;
+  --t-ink-4: #6b6b6b;
+  --t-line: #33383e;
+  --t-line-soft: #262a2f;
+  --t-line-strong: #3a4047;
+
+  /* 品牌：保留识别度，深底上提高可读性 */
+  --t-brand: #ffeb3b;
+  --t-brand-bright: #fff45c;
+  --t-brand-deep: #ffc300;
+  --t-brand-text: #e8b14d;
+  --t-brand-amber: #ffb300;
+  --t-brand-soft: #3a3410;
+  --t-brand-pale: #26220c;
+
+  /* 功能色：按深底重新调亮 */
+  --t-correct: #5fe3a1;
+  --t-correct-bright: #43cf7c;
+  --t-correct-deep: #bdf5d5;
+  --t-correct-soft: #103a28;
+  --t-wrong: #ff8a8a;
+  --t-wrong-bright: #ff4f4f;
+  --t-wrong-deep: #ffd1d1;
+  --t-wrong-soft: #3a1a1a;
+  --t-combo: #ffc300;
+  --t-combo-hot: #ff8a3d;
+  --t-info: #7cc0ff;
+  --t-info-bright: #2b99ff;
+  --t-info-deep: #d6ecff;
+  --t-info-soft: #12293d;
+  --t-warning: #ffd166;
+  --t-warning-bright: #f8a900;
+  --t-warning-deep: #ffe9b8;
+  --t-warning-soft: #3a2c12;
+  --t-disabled: #5c5c5c;
+
+  /* 页面识别色 */
+  --t-cyan: #4fd8e8;
+  --t-cyan-bright: #0cf7e8;
+  --t-cyan-soft: #0f2f36;
+  --t-pink: #ff86b0;
+  --t-pink-bright: #ff6aa8;
+  --t-pink-soft: #3a1826;
+  --t-lemon: #ffd24a;
+  --t-lemon-bright: #ffc300;
+  --t-lemon-soft: #3a2e0e;
+  --t-mint: #5fe3a1;
+  --t-mint-bright: #43cf7c;
+  --t-mint-soft: #103a28;
+  --t-violet: #c49bff;
+  --t-violet-bright: #da40f5;
+  --t-violet-soft: #2b2242;
+
+  /* 练习选项卡：深底降饱和，标签条提亮 */
+  --t-choice-red: #2a1717;
+  --t-choice-red-hover: #3d2020;
+  --t-choice-red-tag: #d97a7a;
+  --t-choice-green: #16251a;
+  --t-choice-green-hover: #1f3524;
+  --t-choice-green-tag: #6fd7a8;
+  --t-choice-cyan: #14262a;
+  --t-choice-cyan-hover: #1c363b;
+  --t-choice-cyan-tag: #63c9d9;
+  --t-choice-violet: #201b2e;
+  --t-choice-violet-hover: #2b243d;
+  --t-choice-violet-tag: #c99ae8;
+  --t-quiz-base: var(--t-surface-2);
+
+  /* 评级色 */
+  --t-grade-rainbow: #ff8fae;
+  --t-grade-gold: #ffc300;
+  --t-grade-cyan: #4fd8e8;
+  --t-grade-violet: #c49bff;
+  --t-grade-blue: #74a8ff;
+  --t-grade-dim: #8c8c8c;
+
+  /* 遮罩 / 覆盖层 / 阴影 */
+  --t-scrim: rgba(0, 0, 0, 0.66);
+  --t-focus: var(--t-info-bright);
+  --t-overlay-surface: var(--t-surface);
+  --t-nav-bg: rgba(20, 23, 27, 0.92);
+  --t-shadow-surface: 0 1px 1px rgba(0, 0, 0, 0.5);
+  --t-shadow-card: 0 2px 4px rgba(0, 0, 0, 0.55);
+  --t-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --t-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --t-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.45);
+  --t-shadow-nav: 0 1px 1px rgba(0, 0, 0, 0.5);
+
+  /* 语义 Token */
+  --bg-primary: #0f1113;
+  --bg-secondary: #15181b;
+  --bg-tertiary: #1c1f23;
+  --bg-elevated: #1c1f23;
+  --bg-pure: #20242a;
+  --bg-hover: #23272c;
+  --bg-active: #2b3036;
+  --text-primary: #f2f2f2;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #8c8c8c;
+  --text-disabled: #5c5c5c;
+  --text-inverse: #0f1113;
+  --text-on-brand: #333333;
+  --text-on-accent: #ffffff;
+  --border-primary: #33383e;
+  --border-secondary: #262a2f;
+  --divider-color: #2b3036;
+  --outline-color: #3a4048;
+  --accent-primary: #ffeb3b;
+  --accent-secondary: #ffc300;
+  --accent-hover: #fff45c;
+  --accent-active: #f2d900;
+  --focus-ring: #2b99ff;
+  --color-success: #5fe3a1;
+  --color-success-soft: #103a28;
+  --color-warning: #ffd166;
+  --color-warning-soft: #3a2c12;
+  --color-error: #ff8a8a;
+  --color-error-soft: #3a1a1a;
+  --color-info: #7cc0ff;
+  --color-info-soft: #12293d;
+  --boot-bg: #0f1113;
+  --t-start-stack: #2a2e33;
+  --t-start-stack-soft: #23272c;
+  --theme-toggle-bg: rgba(32, 35, 40, 0.62);
+  --theme-toggle-border: rgba(255, 255, 255, 0.16);
+  --theme-toggle-ink: #f2f2f2;
+  --theme-toggle-hover: rgba(48, 52, 58, 0.85);
+
+  /* Alpha 通道：深色下反转为浅墨色，组件无需双份色值 */
+  --t-ink-rgb: 242, 242, 242;
+  --t-brand-rgb: 255, 235, 59;
+  --t-brand-bright-rgb: 255, 244, 92;
+  --t-brand-amber-rgb: 255, 179, 0;
+  --t-brand-deep-rgb: 255, 195, 0;
+  --t-wrong-rgb: 255, 138, 138;
+
+  /* 导航栏深色映射 */
+  --t-rail-bg: var(--t-surface);
+  --t-rail-item: #5c5c5c;
+  --t-rail-item-active: #b3b3b3;
+  --t-rail-accent: #33383e;
+  --t-rail-marker: #b3b3b3;
+  --t-rail-hover: rgba(255, 255, 255, 0.08);
+  --t-rail-divider: var(--t-line);
+}
+
+/* 页面识别底色：深色下改为低亮度同色相 */
+:root[data-theme="dark"] body[data-tab="dict"]    { --page-tint: #102a30; }
+:root[data-theme="dark"] body[data-tab="study"]   { --page-tint: #241a33; }
+:root[data-theme="dark"] body[data-tab="review"]  { --page-tint: #241a33; }
+:root[data-theme="dark"] body[data-tab="extra"]   { --page-tint: #2a230f; }
+:root[data-theme="dark"] body[data-tab="profile"] { --page-tint: #10281f; }
+:root[data-theme="dark"] body[data-tab="ai"]      { --page-tint: #2a230f; }
+:root[data-theme="dark"] body[data-tab="home"],
+:root[data-theme="dark"] body[data-tab="result"],
+:root[data-theme="dark"] body[data-tab="settings"],
+:root[data-theme="dark"] body[data-tab="plan"],
+:root[data-theme="dark"] body[data-tab="stats"],
+:root[data-theme="dark"] body[data-tab="exam"],
+:root[data-theme="dark"] body[data-tab="kb"] { --page-tint: #26220c; }

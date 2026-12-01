@@ -1,0 +1,218 @@
+{
+  "source_id": "jlpt-official-2018-n5-r",
+  "material_id": "jlpt-official-2018-n5-r",
+  "level": "N5",
+  "year": 2018,
+  "section": "r",
+  "parsed_at": "2026-11-20T04:37:39+00:00",
+  "pages": 8,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n5-r-p4-27",
+      "material_id": "jlpt-official-2018-n5-r",
+      "level": "N5",
+      "section": "r",
+      "problem": 4,
+      "number": 27,
+      "page": 1,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "こたえて ください。こたえは、１・２・３・４から いちばんいい ものを 一つ えらんで ください。わたしは 毎朝 ご飯と なっとうか、パンと たまごを 食べて、学校へ 行きます。でも、けさは なにも 食べませんでした。バナナを学校へ 持っていきました。起きた 時間が おそかったからです。けさ「わたし」は 学校へ 行く 前に、何を 食べましたか。",
+      "options": [
+        "ご飯となっとうを食べました。",
+        "パンとたまごを食べました。",
+        "なにも食べませんでした。",
+        "バナナを食べました。"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage",
+        "stem-vertical-skipped"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-r-p4-28",
+      "material_id": "jlpt-official-2018-n5-r",
+      "level": "N5",
+      "section": "r",
+      "problem": 4,
+      "number": 28,
+      "page": 2,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "（大学で）「日本語 」と「日本語 」の クラスの みなさんへ今日 出川先生は お昼まで お休みです。午前の「日本語 」のクラスは ありません。午後の「日本語 」のクラスは あります。・「日本語 」の しゅくだいは 来週 出して ください。大学は「日本語 」の クラスの 学生に 何が 言いたいですか。",
+      "options": [
+        "今日クラスはありません。しゅくだいは午後出してください。",
+        "今日クラスはありません。しゅくだいは来週出してください。",
+        "今日クラスがありますが、しゅくだいは来週出してください。",
+        "今日クラスがありますから、しゅくだいを出してください。"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-r-p4-29",
+      "material_id": "jlpt-official-2018-n5-r",
+      "level": "N5",
+      "section": "r",
+      "problem": 4,
+      "number": 29,
+      "page": 3,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "（会社で）ボゴさんの 机の 上に、この メモと にもつが あります。この メモを 読んで、ボゴさんは はじめに 何を しますか。",
+      "options": [
+        "中西さんにお金をもらいます。",
+        "中西さんににもつとお金をわたします。",
+        "ゆうびんきょくの人ににもつをもらいます。",
+        "ゆうびんきょくの人ににもつとお金をわたします。"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-r-p5-30",
+      "material_id": "jlpt-official-2018-n5-r",
+      "level": "N5",
+      "section": "r",
+      "problem": 5,
+      "number": 30,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "ください。こたえは、１・２・３・４から いちばん いいものを 一つ えらんで ください。これは チンさんが 書いた さくぶんです。まちがえましたチン・シュンわたしは きのうの 日曜日、友だちと サッカーを しました。朝から ゆうがたまで しましたから、とても つかれました。ゆうべは ばんご飯を 食べた あとで、すぐに ねました。ですから、今日の かんじテストの べんきょうが できませんでした。けさは 時に 起きました。シャワーを あびて、朝ご飯を食べました。それから、すぐ かんじの テキストの ページからページまで べんきょうしました。それから 学校へ 行きました。とても いそがしい 朝でした。しかし、きょうしつで かんじを べんきょうしている 人はいませんでした。 まちがえました。テストは 今日ではなくて、あしたでした。どうして けさは 時に 起きましたか。",
+      "options": [
+        "朝からゆうがたまでサッカーをしたかったから",
+        "かんじテストのべんきょうがしたかったから",
+        "シャワーをあびて、朝ご飯を食べたかったから",
+        "学校へ行って、べんきょうがしたかったから"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-r-p5-31",
+      "material_id": "jlpt-official-2018-n5-r",
+      "level": "N5",
+      "section": "r",
+      "problem": 5,
+      "number": 31,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "チンさんは 何を まちがえましたか。",
+      "options": [
+        "かんじのテキスト",
+        "かんじのテキストのページ",
+        "かんじのテストがある日",
+        "かんじのテストをするきょうしつ"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-r-p6-32",
+      "material_id": "jlpt-official-2018-n5-r",
+      "level": "N5",
+      "section": "r",
+      "problem": 6,
+      "number": 32,
+      "page": 8,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "こたえは、１・２・３・４から いちばん いい ものを一つ えらんで ください。パブロさんは 高木大学に 行きたいです。花田駅か 糸川駅から乗ります。駅から 大学まで かかる お金は 円までで、時間はみじかいほうが いいです。パブロさんは どの 行き方で 行きますか。高木大学たかぎだいがく き ひと高木大学に 来たい 人へ",
+      "options": [
+        "かかる時間：",
+        "分かかるお金：",
+        "円",
+        "かかる時間：",
+        "分かかるお金：",
+        "円"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage",
+        "stem-vertical-skipped",
+        "options-incomplete"
+      ]
+    }
+  ],
+  "passages": [],
+  "warnings": [
+    "第8页 読解 問題6 选项组多于正答表题数，已忽略多余组"
+  ],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 12,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 13,
+      "has_text": true
+    },
+    {
+      "page": 3,
+      "rows": 8,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 0,
+      "has_text": false
+    },
+    {
+      "page": 5,
+      "rows": 20,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 10,
+      "has_text": true
+    },
+    {
+      "page": 7,
+      "rows": 10,
+      "has_text": true
+    },
+    {
+      "page": 8,
+      "rows": 21,
+      "has_text": true
+    }
+  ]
+}

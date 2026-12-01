@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知 RemoteViews 夜间配色：延续 TAPIN 深色底与霓虹强调色。 -->
+<resources>
+    <!-- 信息栏 / 交互栏：夜间同样保持半透明有色底块 -->
+    <color name="notif_info_bg">#E61B4666</color>
+    <color name="notif_action_bg">#D93A3410</color>
+    <color name="notif_option_bg">#23272C</color>
+    <color name="notif_option_line">#33383E</color>
+    <color name="notif_ink">#F2F2F2</color>
+    <color name="notif_ink_2">#B3B3B3</color>
+    <color name="notif_ink_3">#8C8C8C</color>
+    <color name="notif_brand">#FFEB3B</color>
+    <color name="notif_on_brand">#0F1113</color>
+    <color name="notif_ripple">#33FFEB3B</color>
+    <color name="notif_ripple_on_brand">#33000000</color>
+    <color name="notif_correct_ink">#43CF7C</color>
+    <color name="notif_correct_bg">#123022</color>
+    <color name="notif_correct_line">#1F9D5C</color>
+    <color name="notif_wrong_ink">#FF8A8A</color>
+    <color name="notif_wrong_bg">#331C1C</color>
+    <color name="notif_wrong_line">#7A2E2E</color>
+</resources>

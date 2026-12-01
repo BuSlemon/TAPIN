@@ -1,0 +1,245 @@
+{
+  "generated_at": "2026-11-20T04:59:06+00:00",
+  "materials": [
+    {
+      "id": "jlpt-official-2012-n1-g",
+      "level": "N1",
+      "year": 2012,
+      "section": "g",
+      "status": "needs-ocr",
+      "text_chars": 188,
+      "pages": 6,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n1-l",
+      "level": "N1",
+      "year": 2012,
+      "section": "l",
+      "status": "needs-ocr",
+      "text_chars": 218,
+      "pages": 15,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n1-r",
+      "level": "N1",
+      "year": 2012,
+      "section": "r",
+      "status": "parse-failed",
+      "pages": 20,
+      "questions": 0,
+      "with_answer": 0,
+      "options_complete": 0,
+      "passages": 0,
+      "text_chars": 938,
+      "warnings": []
+    },
+    {
+      "id": "jlpt-official-2012-n1-v",
+      "level": "N1",
+      "year": 2012,
+      "section": "v",
+      "status": "needs-ocr",
+      "text_chars": 171,
+      "pages": 7,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n2-g",
+      "level": "N2",
+      "year": 2012,
+      "section": "g",
+      "status": "needs-ocr",
+      "text_chars": 222,
+      "pages": 7,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n2-l",
+      "level": "N2",
+      "year": 2012,
+      "section": "l",
+      "status": "needs-ocr",
+      "text_chars": 218,
+      "pages": 15,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n2-r",
+      "level": "N2",
+      "year": 2012,
+      "section": "r",
+      "status": "parse-failed",
+      "pages": 18,
+      "questions": 0,
+      "with_answer": 0,
+      "options_complete": 0,
+      "passages": 0,
+      "text_chars": 756,
+      "warnings": []
+    },
+    {
+      "id": "jlpt-official-2012-n2-v",
+      "level": "N2",
+      "year": 2012,
+      "section": "v",
+      "status": "needs-ocr",
+      "text_chars": 210,
+      "pages": 8,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n3-g",
+      "level": "N3",
+      "year": 2012,
+      "section": "g",
+      "status": "needs-ocr",
+      "text_chars": 184,
+      "pages": 9,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n3-l",
+      "level": "N3",
+      "year": 2012,
+      "section": "l",
+      "status": "needs-ocr",
+      "text_chars": 218,
+      "pages": 15,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n3-r",
+      "level": "N3",
+      "year": 2012,
+      "section": "r",
+      "status": "needs-ocr",
+      "text_chars": 310,
+      "pages": 12,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n3-v",
+      "level": "N3",
+      "year": 2012,
+      "section": "v",
+      "status": "needs-ocr",
+      "text_chars": 141,
+      "pages": 7,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n4-g",
+      "level": "N4",
+      "year": 2012,
+      "section": "g",
+      "status": "needs-ocr",
+      "text_chars": 209,
+      "pages": 9,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n4-l",
+      "level": "N4",
+      "year": 2012,
+      "section": "l",
+      "status": "needs-ocr",
+      "text_chars": 256,
+      "pages": 17,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n4-r",
+      "level": "N4",
+      "year": 2012,
+      "section": "r",
+      "status": "needs-ocr",
+      "text_chars": 206,
+      "pages": 8,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n4-v",
+      "level": "N4",
+      "year": 2012,
+      "section": "v",
+      "status": "needs-ocr",
+      "text_chars": 262,
+      "pages": 11,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n5-g",
+      "level": "N5",
+      "year": 2012,
+      "section": "g",
+      "status": "needs-ocr",
+      "text_chars": 194,
+      "pages": 9,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n5-l",
+      "level": "N5",
+      "year": 2012,
+      "section": "l",
+      "status": "needs-ocr",
+      "text_chars": 238,
+      "pages": 16,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n5-r",
+      "level": "N5",
+      "year": 2012,
+      "section": "r",
+      "status": "needs-ocr",
+      "text_chars": 206,
+      "pages": 8,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    },
+    {
+      "id": "jlpt-official-2012-n5-v",
+      "level": "N5",
+      "year": 2012,
+      "section": "v",
+      "status": "needs-ocr",
+      "text_chars": 239,
+      "pages": 10,
+      "questions": 0,
+      "reason": "扫描版 PDF 无文本层，需 OCR 或人工录入"
+    }
+  ],
+  "warnings": [
+    "jlpt-official-2012-n1-answer: 聴解 問題5（統合理解）结构特殊，已记录原始行，不用于题目关联",
+    "jlpt-official-2012-n2-answer: 聴解 問題5（統合理解）结构特殊，已记录原始行，不用于题目关联",
+    "jlpt-official-2012-n3-answer: 聴解 問題5（統合理解）结构特殊，已记录原始行，不用于题目关联"
+  ],
+  "totals": {
+    "materials": 20,
+    "parsed": 0,
+    "needs_ocr": 18,
+    "failed": 2,
+    "questions": 0,
+    "with_answer": 0,
+    "passages": 0
+  }
+}

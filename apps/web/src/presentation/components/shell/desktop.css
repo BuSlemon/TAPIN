@@ -1,0 +1,619 @@
+/* 桌面舞台外壳（C-77）+ 桌面首页：Sketch 桌面稿还原。
+ * 全站仅保留此桌面舞台，手机端不再提供独立布局。
+ */
+
+/* ---------- 舞台外壳 ---------- */
+
+.t-app.t-app--desktop {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: var(--t-paper);
+  overflow: hidden;
+}
+
+.dt-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--dt-scale, 1));
+  display: flex;
+  background: transparent;
+  overflow: hidden;
+}
+
+.dt-stage__main {
+  position: relative;
+  z-index: var(--t-z-content);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- 左侧 Rail ---------- */
+
+.dt-rail {
+  position: relative;
+  /* 辞书面板 z=30：导航栏始终位于面板之上，展开时面板从其下方滑出。 */
+  z-index: var(--t-z-nav, 40);
+  flex: 0 0 120px;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-rail-bg);
+  transition: flex-basis var(--t-dur-3, 240ms) var(--t-ease-out, ease-out),
+    width var(--t-dur-3, 240ms) var(--t-ease-out, ease-out);
+}
+
+.dt-rail--open {
+  flex-basis: 210px;
+  width: 210px;
+}
+
+.dt-rail__logo {
+  flex: 0 0 154px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 25px;
+  text-decoration: none;
+}
+
+.dt-rail__logo i {
+  position: relative;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  display: block;
+}
+
+.dt-rail__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 10px;
+  /* 首个条目顶到 y=255（Sketch），logo 占 154 → 补 101 */
+  padding-top: 101px;
+  /* Sketch：设置项顶部 960（底部留 20） */
+  padding-bottom: 20px;
+}
+
+/* 设置项置于底部（对应 Sketch y≈960），位于展开按钮上方 */
+.dt-rail__item:last-child {
+  margin-top: auto;
+}
+
+/* 当前页标签：10×100 指示条（--t-rail-marker），固定显示在左缘。
+ * 切页时由「移动标签」从旧位置加速移向新位置；动画结束后静态标签接管、移动标签 200ms 淡出。 */
+.dt-rail__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 10px;
+  height: 100px;
+  background: var(--t-rail-marker);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 静态标签：始终贴合当前项，不做位移动画（位置由脚本瞬时设置） */
+.dt-rail__marker--static {
+  opacity: 0;
+}
+
+/* 移动标签：负责切页位移，结束时 200ms 淡出 */
+.dt-rail__marker--move {
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 条目：100×100 局部坐标系；图标绝对定位在左缘，底色块收起 100×100 / 展开 200×100（Sketch 实测）。
+ * 四态：收起·展开 × 未选中·选中；选中态 = 底色块常显 + 标记 + 深色图标。 */
+.dt-rail__item {
+  --dt-rail-fg: var(--t-rail-item);
+  --dt-rail-accent: var(--t-rail-accent);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--t-rail-item);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* 鼠标悬浮 / 当前页底色：--t-rail-hover，左侧对齐，高 100 */
+.dt-rail__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  background: var(--t-rail-hover);
+  opacity: 0;
+  /* 悬浮/选中反馈底色：淡入淡出 200ms */
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dt-rail--open .dt-rail__item::before {
+  width: 200px;
+}
+
+.dt-rail__item:hover::before,
+.dt-rail__item.is-active::before {
+  opacity: 0.3;
+}
+
+/* 选中态色值走 --t-rail-* Token（详见 tapin-tokens.css） */
+.dt-rail__item.is-active {
+  --dt-rail-fg: var(--t-rail-item-active);
+  --dt-rail-accent: var(--t-rail-item);
+  color: var(--t-rail-item-active);
+}
+
+.dt-rail__icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+}
+
+.dt-rail__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dt-rail__label {
+  position: absolute;
+  left: 114px;
+  top: 32px;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+  font-size: 28px;
+  line-height: 37px;
+  font-weight: 400;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--t-dur-3, 240ms) var(--t-ease-out, ease-out),
+    transform var(--t-dur-3, 240ms) var(--t-ease-out, ease-out);
+}
+
+.dt-rail--open .dt-rail__label {
+  opacity: 1;
+  transform: none;
+}
+
+/* Sketch 文字坐标（左上角像素）：设置 106,29（新稿）。 */
+.dt-rail__item[data-rail-id='settings'] .dt-rail__label {
+  left: 106px;
+  top: 29px;
+}
+
+/* AI/CHAT 标签更宽：Sketch 96,33，Segoe UI 28。 */
+.dt-rail__item[data-rail-id='ai'] .dt-rail__label {
+  left: 96px;
+  top: 33px;
+  font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+/* ---------- 桌面首页（Sketch「首页」画板 1:1 静态还原） ---------- */
+
+.dt-home {
+  position: absolute;
+  inset: 0;
+  /* 底色按设计稿为纯白，斜色带叠加其上。 */
+  background: var(--t-surface);
+  /* 色带为 1920×163 旋转 135° 后会大幅溢出；用 clip 裁切但同时避免生成滚动容器，
+   * 否则键盘聚焦/scrollIntoView 会滚动该层导致整页位移。 */
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Sketch「背景纹理」：3189.9×1875.9 图层组偏移 (-586.9, -244.3)，
+ * 6 条 1920×163 色块各自旋转 -135°（Sketch 坐标需转为 CSS +135°）、10% 透明度，边缘互相叠压。 */
+.dt-home__texture {
+  position: absolute;
+  left: -586.9px;
+  top: -244.3px;
+  width: 3189.9px;
+  height: 1875.9px;
+  pointer-events: none;
+}
+
+.dt-home__texture > i {
+  position: absolute;
+  width: 1920px;
+  height: 163px;
+  opacity: 0.1;
+  transform: rotate(135deg);
+  transform-origin: 50% 50%;
+}
+
+/* 首页背景装饰纹理：色值取自 Sketch 首页装饰色板（非语义色，仅作背景方块） */
+.dt-home__texture > i:nth-child(1) { left: 1493.45px; top: 1057.95px; background: var(--t-violet-soft); }
+.dt-home__texture > i:nth-child(2) { left: -223.55px; top: 654.95px; background: #fde0ff; }
+.dt-home__texture > i:nth-child(3) { left: 674.45px; top: 654.95px; background: #ffebeb; }
+.dt-home__texture > i:nth-child(4) { left: 720.45px; top: 767.95px; background: #ffdc8a; }
+.dt-home__texture > i:nth-child(5) { left: 827.45px; top: 758.95px; background: #dcff8a; }
+.dt-home__texture > i:nth-child(6) { left: -102.55px; top: 729.95px; background: #8aebff; }
+
+/* 互动栏底带（浅灰 50% 透明）；舞台高于 1080 时随内容层下移 */
+.dt-home__bar {
+  position: absolute;
+  left: 0;
+  top: calc(456px + max(0px, (100% - 1080px) / 2));
+  width: 100%;
+  height: 190px;
+  background: rgba(230, 230, 230, 0.5);
+}
+
+/* TAPIN 字标：品牌黄水平渐变裁切文字（--t-grad-brand，静态，不可交互）。
+ * 左/上按 50% 定位：舞台大于 1920×1080 时随 1800×1080 内容层一起居中。 */
+.dt-home__logo {
+  position: absolute;
+  left: calc(50% - 164px);
+  top: calc(50% - 381px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.dt-home__mark {
+  position: relative;
+  margin: 0;
+  font-family: 'GenShinGothic-P-Bold', 'Segoe UI', sans-serif;
+  font-size: 144px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  background: var(--t-grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 互动卡行（计划 / 笔记 / Start! / 复习）：1800×1080 内容层，居中于扩展舞台 */
+.dt-home__row {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1800px;
+  height: 1080px;
+  transform: translate(-50%, -50%);
+  /* 行容器只用于定位，不拦截字标悬浮（卡片自身恢复命中）。 */
+  pointer-events: none;
+}
+
+.dt-home__row > * {
+  pointer-events: auto;
+}
+
+/* 卡片与 Start!：平行四边形背景 + 前景层解耦 */
+.dt-block,
+.dt-start {
+  position: absolute;
+  display: block;
+  text-decoration: none;
+}
+
+/* 计划 / 笔记 / 复习 三卡（Sketch 绝对坐标） */
+.dt-block {
+  width: 289px;
+  height: 223px;
+  top: 438px;
+}
+
+.dt-block--plan { left: 460px; }
+.dt-block--notes { left: 730px; }
+.dt-block--review { left: 1345px; top: 439px; }
+
+/* 背景层：SVG 平行四边形 + 径向渐变，铺满整卡 */
+.dt-block__bg,
+.dt-start__bg,
+.dt-start__bars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 三卡平行四边形：斜边位移固定为 px（左 18.6 / 右 18.32），仅水平拉伸、角度恒定，
+ * 相邻卡边缘因此始终平行贴合（不再随宽度改变角度而露出白楔）。 */
+.dt-block__bg {
+  clip-path: polygon(18.6px 0, 100% 0, calc(100% - 18.32px) 100%, 0 100%);
+}
+
+/* 前景层：与背景解耦，供动效独立位移/旋转（不旋转整卡） */
+.dt-block__fg,
+.dt-start__fg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Start! 弹性拉伸层：单套资源由弹簧驱动非等比 scale（弹性过冲），不挤压同级 */
+.dt-start__scale {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.dt-block__icon {
+  position: absolute;
+}
+
+.dt-block__icon svg {
+  display: block;
+}
+
+.dt-block__label {
+  position: absolute;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+  font-size: 36px;
+  line-height: 48px;
+  color: var(--text-on-accent);
+  white-space: nowrap;
+}
+
+/* Start! 卡：白框 + 内层橙渐变 + 三条竖条 + 文字 */
+.dt-start {
+  left: 988px;
+  top: 409px;
+  width: 380px;
+  height: 280px;
+}
+
+.dt-start__label {
+  position: absolute;
+  left: 149.5px;
+  top: 202px;
+  font-family: 'Google Sans', 'Segoe UI', sans-serif;
+  font-size: 36px;
+  letter-spacing: -1px;
+  color: var(--text-on-accent);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-rail,
+  .dt-rail__marker,
+  .dt-rail__marker--move,
+  .dt-rail__label,
+  .dt-rail__item::before {
+    transition: none;
+  }
+}
+
+/* Start! 点击后的全屏转场帷幕（原生 DOM，跨路由存活） */
+.dt-start-veil {
+  position: fixed;
+  z-index: 9000;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--t-surface);
+  will-change: left, top, width, height, opacity, clip-path;
+}
+
+.dt-start-veil__inner {
+  position: absolute;
+  inset: 9px;
+  background: radial-gradient(circle at 62% 78%, var(--t-combo-hot) 0%, var(--t-brand-amber) 100%);
+}
+
+.dt-start-veil__bar {
+  position: absolute;
+  display: block;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- 半屏抽出面板（社区 / 设置）：与辞书工作区同款形态与出场动效 ---------- */
+
+.dt-side {
+  position: absolute;
+  left: 120px;
+  top: 20px;
+  bottom: 20px;
+  z-index: var(--dt-dict-z, 30);
+  width: 900px;
+  height: auto;
+  pointer-events: none;
+  /* 与 .dt-rail 展开动画保持一致，随导航栏一起右移。 */
+  transition: left var(--t-dur-3, 240ms) var(--t-ease-out, ease-out);
+}
+
+.dt-stage:has(.dt-rail--open) .dt-side {
+  left: 210px;
+}
+
+.dt-side[data-open='true'] {
+  pointer-events: auto;
+}
+
+.dt-side__board {
+  position: absolute;
+  inset: 0;
+  background: var(--t-surface);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-cut-sm);
+  box-shadow: var(--t-shadow-modal);
+  overflow: hidden;
+  transform: translateX(-84px);
+  opacity: 0;
+  transition:
+    transform 460ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.dt-side[data-open='true'] .dt-side__board {
+  transform: none;
+  opacity: 1;
+}
+
+.dt-side[data-open='false'] .dt-side__board {
+  transform: translateX(-84px);
+  opacity: 0;
+  transition:
+    transform 380ms cubic-bezier(0.55, 0.06, 0.68, 0.19),
+    opacity 240ms ease;
+}
+
+.dt-side__surface {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(420px 300px at 84% 4%, rgba(var(--t-brand-bright-rgb), 0.16), transparent 70%),
+    radial-gradient(520px 380px at 12% 92%, rgba(var(--t-brand-bright-rgb), 0.1), transparent 72%),
+    linear-gradient(180deg, var(--t-surface) 0%, var(--t-surface-2) 100%);
+}
+
+.dt-side__inner {
+  position: absolute;
+  left: 120px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 780px;
+  height: 100%;
+  background: var(--t-surface);
+  border-left: 1px solid var(--t-line-soft);
+  box-sizing: border-box;
+}
+
+.dt-side__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  padding: 0 24px 0 26px;
+  border-bottom: 1px solid var(--t-line-soft);
+}
+
+.dt-side__title {
+  margin: 0;
+  font-size: 21px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--t-ink);
+}
+
+.dt-side__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-cut-sm);
+  background: var(--t-surface);
+  color: var(--t-ink-3);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.dt-side__close:hover {
+  border-color: var(--t-line);
+  background: var(--t-surface-2);
+  color: var(--t-ink);
+}
+
+.dt-side__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  animation: dt-side-body-in 300ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes dt-side-body-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 嵌入页面：去掉整页外框，让白色内容列成为面板本体。 */
+.dt-side__body > .t-page {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+.dt-side .t-page__body {
+  padding: 20px 26px 32px;
+  gap: 16px;
+}
+
+/* 设置的「左章节标题 + 右分组」两列在窄面板里收成单列。 */
+.dt-side .t-page:has(> .t-page__body > .settings-group) .t-page__body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.dt-side .t-page:has(> .t-page__body > .settings-group) > .t-page__body > .t-section-title {
+  position: static;
+  grid-column: auto;
+  padding: 0;
+}
+
+.dt-side .t-page:has(> .t-page__body > .settings-group) .settings-group {
+  grid-column: auto;
+}
+
+/* 笔记：抽屉内把「内容 + 复习队列」收成单列，避免窄面板挤压。 */
+.dt-side .t-page:has(> .t-page__body > .notes-toolbar) > .t-page__body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'toolbar'
+    'content'
+    'queue';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-side,
+  .dt-side__board,
+  .dt-side__body {
+    animation: none;
+    transition: none;
+  }
+}
+
+

@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-21",
+  "source": "js/grade.js | js/srs.js | js/store.js (recordAnswer/sessionSummary/settleFormal/submitExtra) | js/questions.js",
+  "policy": "只增不改；破坏性变更升 v2 并在 docs/decisions/ADR-0003 记录迁移说明。",
+  "scoring": {
+    "hintFactor": 0.6,
+    "thresholds": [
+      { "grade": "SSS+", "min": 101, "tone": "rainbow" },
+      { "grade": "SSS", "min": 100, "tone": "gold" },
+      { "grade": "SS", "min": 99, "tone": "gold" },
+      { "grade": "S+", "min": 98, "tone": "cyan" },
+      { "grade": "S", "min": 97, "tone": "cyan" },
+      { "grade": "S-", "min": 95, "tone": "cyan" },
+      { "grade": "A+", "min": 92, "tone": "violet" },
+      { "grade": "A", "min": 88, "tone": "violet" },
+      { "grade": "A-", "min": 84, "tone": "violet" },
+      { "grade": "B+", "min": 78, "tone": "blue" },
+      { "grade": "B", "min": 70, "tone": "blue" },
+      { "grade": "C", "min": 60, "tone": "dim" },
+      { "grade": "D", "min": 0, "tone": "dim" }
+    ],
+    "gradeFor": [
+      { "score": 101, "grade": "SSS+" },
+      { "score": 100.99, "grade": "SSS" },
+      { "score": 100, "grade": "SSS" },
+      { "score": 99.99, "grade": "SS" },
+      { "score": 99, "grade": "SS" },
+      { "score": 98, "grade": "S+" },
+      { "score": 97, "grade": "S" },
+      { "score": 95, "grade": "S-" },
+      { "score": 94.99, "grade": "A+" },
+      { "score": 92, "grade": "A+" },
+      { "score": 88, "grade": "A" },
+      { "score": 84, "grade": "A-" },
+      { "score": 78, "grade": "B+" },
+      { "score": 70, "grade": "B" },
+      { "score": 60, "grade": "C" },
+      { "score": 59.99, "grade": "D" },
+      { "score": 0, "grade": "D" }
+    ],
+    "compute": [
+      {
+        "name": "empty",
+        "items": [],
+        "expected": { "score": 0, "grade": "D", "earned": 0, "total": 0 }
+      },
+      {
+        "name": "single-correct",
+        "items": [{ "submitted": true, "correct": true, "question": { "type": "meaning", "difficulty": 1 } }],
+        "expected": { "score": 100, "grade": "SSS", "earned": 1, "total": 1 }
+      },
+      {
+        "name": "single-hint",
+        "items": [{ "submitted": true, "correct": true, "hintUsed": true, "question": { "type": "meaning", "difficulty": 1 } }],
+        "expected": { "score": 60, "grade": "C", "earned": 0.6, "total": 1 }
+      },
+      {
+        "name": "single-skip",
+        "items": [{ "submitted": true, "skipped": true, "question": { "type": "meaning", "difficulty": 1 } }],
+        "expected": { "score": 0, "grade": "D", "earned": 0, "total": 1 }
+      },
+      {
+        "name": "weighted-mixed",
+        "items": [
+          { "submitted": true, "correct": true, "question": { "type": "meaning", "difficulty": 2 } },
+          { "submitted": true, "skipped": true, "question": { "type": "spelling", "difficulty": 1 } },
+          { "submitted": true, "correct": false, "question": { "type": "cloze", "difficulty": 1 } }
+        ],
+        "expected": { "score": 50, "grade": "D", "earned": 2, "total": 4 }
+      },
+      {
+        "name": "unsubmitted-excluded",
+        "items": [
+          { "submitted": true, "correct": true, "question": { "type": "meaning", "difficulty": 1 } },
+          { "submitted": false, "correct": false, "question": { "type": "meaning", "difficulty": 1 } }
+        ],
+        "expected": { "score": 100, "grade": "SSS", "earned": 1, "total": 1 }
+      }
+    ],
+    "extraEligible": [
+      { "name": "perfect-formal", "kind": "formal", "score": 100, "flags": { "allSubmitted": true, "wrongCount": 0, "skipCount": 0, "hintCount": 0 }, "extraStageEnabled": true, "expected": true },
+      { "name": "review-never", "kind": "review", "score": 100, "flags": { "allSubmitted": true, "wrongCount": 0, "skipCount": 0, "hintCount": 0 }, "extraStageEnabled": true, "expected": false },
+      { "name": "disabled", "kind": "formal", "score": 100, "flags": { "allSubmitted": true, "wrongCount": 0, "skipCount": 0, "hintCount": 0 }, "extraStageEnabled": false, "expected": false },
+      { "name": "score-99.99", "kind": "formal", "score": 99.99, "flags": { "allSubmitted": true, "wrongCount": 0, "skipCount": 0, "hintCount": 0 }, "extraStageEnabled": true, "expected": false },
+      { "name": "has-hint", "kind": "formal", "score": 100, "flags": { "allSubmitted": true, "wrongCount": 0, "skipCount": 0, "hintCount": 1 }, "extraStageEnabled": true, "expected": false }
+    ],
+    "pickExtraWord": [
+      {
+        "name": "prefer-higher",
+        "words": [
+          { "id": "a", "level": "N4" },
+          { "id": "b", "level": "N1" }
+        ],
+        "usedWordIds": [],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N5",
+        "expected": { "id": "b", "difficulty": "N1", "levelIndex": 4 }
+      },
+      {
+        "name": "skip-used",
+        "words": [
+          { "id": "a", "level": "N4" },
+          { "id": "b", "level": "N1" }
+        ],
+        "usedWordIds": ["b"],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N5",
+        "expected": { "id": "a", "difficulty": "N4", "levelIndex": 1 }
+      },
+      {
+        "name": "skip-hidden",
+        "words": [
+          { "id": "a", "level": "N4" },
+          { "id": "b", "level": "N1", "hidden": true }
+        ],
+        "usedWordIds": [],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N5",
+        "expected": { "id": "a", "difficulty": "N4", "levelIndex": 1 }
+      },
+      {
+        "name": "fallback-highest-unused",
+        "words": [
+          { "id": "a", "level": "N5" },
+          { "id": "b", "level": "N4" }
+        ],
+        "usedWordIds": [],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N1",
+        "expected": { "id": "b", "difficulty": "N4", "levelIndex": 1 }
+      },
+      {
+        "name": "all-used",
+        "words": [{ "id": "a", "level": "N4" }],
+        "usedWordIds": ["a"],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N5",
+        "expected": null
+      },
+      {
+        "name": "no-level-order-keeps-pool-order",
+        "words": [
+          { "id": "a", "level": "N4" },
+          { "id": "b", "level": "N1" }
+        ],
+        "usedWordIds": [],
+        "levelOrder": [],
+        "baseLevel": "N5",
+        "expected": { "id": "a", "difficulty": "N4", "levelIndex": -1 }
+      },
+      {
+        "name": "tie-keeps-pool-order",
+        "words": [
+          { "id": "a", "level": "N4" },
+          { "id": "b", "level": "N4" }
+        ],
+        "usedWordIds": [],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N5",
+        "expected": { "id": "a", "difficulty": "N4", "levelIndex": 1 }
+      },
+      {
+        "name": "all-hidden",
+        "words": [
+          { "id": "a", "level": "N4", "hidden": true },
+          { "id": "b", "level": "N1", "hidden": true }
+        ],
+        "usedWordIds": [],
+        "levelOrder": ["N5", "N4", "N3", "N2", "N1"],
+        "baseLevel": "N5",
+        "expected": null
+      }
+    ]
+  },
+  "srs": {
+    "reviewWeight": [
+      {
+        "name": "fresh-unseen",
+        "now": 1700000000000,
+        "progress": { "mastery": 0, "formalAttempts": 0, "formalWrong": 0, "dueAt": 0 },
+        "expected": 97
+      },
+      {
+        "name": "starred-overdue",
+        "now": 1700000000000,
+        "progress": { "mastery": 40, "formalAttempts": 5, "formalWrong": 2, "starred": true, "dueAt": 1699136000000 },
+        "expected": 153
+      },
+      {
+        "name": "notif-evidence",
+        "now": 1700000000000,
+        "progress": { "mastery": 100, "formalAttempts": 10, "formalWrong": 0, "dueAt": 1700086400000, "notifWrong": 5, "notifCorrect": 3 },
+        "expected": 9
+      },
+      {
+        "name": "just-studied",
+        "now": 1700000000000,
+        "progress": { "mastery": 50, "formalAttempts": 5, "dueAt": 1700086400000, "lastStudiedAt": 1699991360000 },
+        "expected": -97.5
+      },
+      {
+        "name": "notified-today",
+        "now": 1700000000000,
+        "progress": { "mastery": 100, "formalAttempts": 10, "dueAt": 1700086400000, "lastNotifAt": 1699956800000 },
+        "expected": -40
+      }
+    ],
+    "schedule": [
+      { "name": "m0", "mastery": 0, "formalWrong": 0, "streak": 0, "days": 1 },
+      { "name": "m24", "mastery": 24.9, "formalWrong": 0, "streak": 0, "days": 1 },
+      { "name": "m25", "mastery": 25, "formalWrong": 0, "streak": 0, "days": 2 },
+      { "name": "m45", "mastery": 45, "formalWrong": 0, "streak": 0, "days": 4 },
+      { "name": "m65", "mastery": 65, "formalWrong": 0, "streak": 0, "days": 7 },
+      { "name": "m82", "mastery": 82, "formalWrong": 0, "streak": 0, "days": 14 },
+      { "name": "wrong-below-60", "mastery": 50, "formalWrong": 1, "streak": 0, "days": 3 },
+      { "name": "wrong-floor-1d", "mastery": 10, "formalWrong": 3, "streak": 0, "days": 1 },
+      { "name": "streak3", "mastery": 90, "formalWrong": 0, "streak": 3, "days": 16 },
+      { "name": "streak3-low", "mastery": 20, "formalWrong": 0, "streak": 3, "days": 3 }
+    ]
+  },
+  "mastery": {
+    "correctNew": 18,
+    "correctReview": 10,
+    "correctWithHint": 4,
+    "wrongPenalty": 8,
+    "skipDelta": 0,
+    "masteredAt": 85,
+    "masteredStreak": 2,
+    "exp": { "newCorrect": 12, "reviewCorrect": 8, "hintCorrect": 7, "wrong": 3, "skipped": 0 }
+  },
+  "settle": {
+    "bonus": [
+      { "formalScore": 100, "fullCombo": true, "expected": 170 },
+      { "formalScore": 97.5, "fullCombo": true, "expected": 167 },
+      { "formalScore": 60, "fullCombo": false, "expected": 72 },
+      { "formalScore": 0, "fullCombo": false, "expected": 0 }
+    ],
+    "extraFinal": [
+      { "formalScore": 100, "correct": true, "score": 101, "grade": "SSS+" },
+      { "formalScore": 100, "correct": false, "score": 100, "grade": "SSS" },
+      { "formalScore": 100, "correct": null, "score": 100, "grade": "SSS" },
+      { "formalScore": 99.5, "correct": true, "score": 100.5, "grade": "SSS" },
+      { "formalScore": 101, "correct": true, "score": 101, "grade": "SSS+" }
+    ]
+  },
+  "schedule": {
+    "recommend": {
+      "split": [
+        {
+          "name": "good-plenty",
+          "mood": "good",
+          "total": 10,
+          "memory": { "learned": 100, "newAvailable": 100, "wrongCount": 100 },
+          "expected": { "n": 4, "r": 4, "w": 2 }
+        },
+        {
+          "name": "review-only",
+          "mood": "review",
+          "total": 10,
+          "memory": { "learned": 100, "newAvailable": 100, "wrongCount": 100 },
+          "expected": { "n": 0, "r": 10, "w": 0 }
+        },
+        {
+          "name": "light",
+          "mood": "light",
+          "total": 10,
+          "memory": { "learned": 100, "newAvailable": 100, "wrongCount": 100 },
+          "expected": { "n": 0, "r": 7, "w": 3 }
+        },
+        {
+          "name": "challenge",
+          "mood": "challenge",
+          "total": 10,
+          "memory": { "learned": 100, "newAvailable": 100, "wrongCount": 100 },
+          "expected": { "n": 4, "r": 4, "w": 2 }
+        },
+        {
+          "name": "new-limited-backfill",
+          "mood": "new",
+          "total": 10,
+          "memory": { "learned": 0, "newAvailable": 2, "wrongCount": 0 },
+          "expected": { "n": 2, "r": 0, "w": 0 }
+        }
+      ],
+      "forecast": [
+        {
+          "name": "cold-start",
+          "mood": "",
+          "ctx": {
+            "now": 1700000000000,
+            "mood": "",
+            "memory": { "learned": 0, "due": 0, "wrongCount": 0, "newAvailable": 100 },
+            "recent": { "typical": 0, "dailyTypical": 0, "adds": 0, "cuts": 0, "acc": null, "avgMs": 0 },
+            "time": { "peakHour": -1, "currentHour": 9, "acceptedAtHour": 0 }
+          },
+          "expected": {
+            "total": 8,
+            "newCount": 8,
+            "reviewCount": 0,
+            "wrongCount": 0,
+            "eta": 2,
+            "base": 8,
+            "mood": "",
+            "basis": ["还没有固定习惯，先从少量开始"]
+          }
+        },
+        {
+          "name": "steady-good",
+          "mood": "good",
+          "ctx": {
+            "now": 1700000000000,
+            "mood": "good",
+            "memory": { "learned": 50, "due": 6, "wrongCount": 3, "newAvailable": 20 },
+            "recent": { "typical": 12, "dailyTypical": 10, "adds": 0, "cuts": 0, "acc": 0.9, "avgMs": 9000 },
+            "time": { "peakHour": 20, "currentHour": 9, "acceptedAtHour": 0 }
+          },
+          "expected": {
+            "total": 13,
+            "newCount": 5,
+            "reviewCount": 5,
+            "wrongCount": 3,
+            "eta": 2,
+            "base": 12,
+            "mood": "good",
+            "basis": ["你最近一轮通常学 12 个词", "当前有 6 个词需要复习", "今日状态：状态不错"]
+          }
+        }
+      ],
+      "pick": [
+        {
+          "name": "mix-ratio",
+          "lang": "ja",
+          "now": 1700000000000,
+          "planDictId": "d1",
+          "dictId": "d1",
+          "words": [
+            { "id": "w1", "spelling": "あいまい", "level": "N2", "dicts": ["d1"] },
+            { "id": "w2", "spelling": "あきらか", "level": "N2", "dicts": ["d1"] },
+            { "id": "w3", "spelling": "いらい", "level": "N2", "dicts": ["d1"] },
+            { "id": "w4", "spelling": "うんめい", "level": "N2", "dicts": ["d1"] },
+            { "id": "w5", "spelling": "えいきょう", "level": "N2", "dicts": ["d1"] },
+            { "id": "w6", "spelling": "おうえん", "level": "N2", "dicts": ["d1"] }
+          ],
+          "progress": [
+            { "wordId": "w1", "state": "learning", "mastery": 50, "formalWrong": 2 },
+            { "wordId": "w2", "state": "learning", "mastery": 20, "formalWrong": 0 },
+            { "wordId": "w3", "state": "learning", "mastery": 80, "formalWrong": 0 }
+          ],
+          "cfg": { "count": 4, "mix": "mix", "ratio": { "n": 0.5, "r": 0.5, "w": 0 } },
+          "expected": {
+            "items": [
+              { "wordId": "w4", "kind": "new" },
+              { "wordId": "w1", "kind": "review", "wrong": false },
+              { "wordId": "w5", "kind": "new" },
+              { "wordId": "w2", "kind": "review", "wrong": false }
+            ],
+            "comp": { "new": 2, "review": 2, "wrong": 0 }
+          }
+        }
+      ]
+    }
+  }
+}

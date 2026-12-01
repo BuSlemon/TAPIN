@@ -1,0 +1,239 @@
+{
+  "schema": "tapin.motion-contract.v1",
+  "version": "1.0.0",
+  "status": "approved",
+  "date": "2026-11-21",
+  "owner": "C4.2",
+  "sourceOfTruth": "apps/web/public/css/tapin-tokens.css",
+  "designDoc": "docs/phase4/TAPIN_MOTION_SPEC.md",
+  "mergedLegacyDocs": [
+    "docs/tapin-motion-system.md",
+    "docs/design-system/MOTION_SYSTEM.md"
+  ],
+  "principles": {
+    "singleRuntime": "全站只有一套动效运行时，页面与组件不得自行创建缓动/时长",
+    "tokenOnly": "任何时长与曲线必须引用 durations/easings 中的名称，禁止裸数值",
+    "visualOnly": "动画只允许改 transform / opacity / filter，不驱动业务状态与数据写入",
+    "businessFirst": "答题、提交、结算落盘在动画开始前完成，动画失败不影响业务",
+    "interruptible": "所有动画可被新导航、覆盖层关闭、reduced-motion 立即终止",
+    "noLayoutAnimation": "不通过 width/height/top/left 做动画，不触发布局抖动"
+  },
+  "durations": [
+    { "name": "dur1", "token": "--t-dur-1", "ms": 90, "use": "按压、按下反馈" },
+    { "name": "dur2", "token": "--t-dur-2", "ms": 160, "use": "微交互、覆盖层关闭保护、淡入" },
+    { "name": "dur3", "token": "--t-dur-3", "ms": 240, "use": "局部反馈、按钮回弹、页面退出、面板开合" },
+    { "name": "dur4", "token": "--t-dur-4", "ms": 360, "use": "页面进入、抽屉/面板推进" },
+    { "name": "dur5", "token": "--t-dur-5", "ms": 520, "use": "评级揭晓、数字滚动" },
+    { "name": "dur6", "token": "--t-dur-6", "ms": 760, "use": "大型反馈、结算主体揭晓" }
+  ],
+  "easings": [
+    { "name": "easeOut", "token": "--t-ease-out", "value": "cubic-bezier(0.22,0.61,0.36,1)", "use": "默认减速：页面进入/退出、位移" },
+    { "name": "easeIn", "token": "--t-ease-in", "value": "cubic-bezier(0.55,0.06,0.68,0.19)", "use": "退场加速、错误抖动收束" },
+    { "name": "easePop", "token": "--t-ease-pop", "value": "cubic-bezier(0.16,1.12,0.36,1)", "use": "按钮回弹、Combo 跃动、Toast 出现" },
+    { "name": "easeRank", "token": "--t-ease-rank", "value": "cubic-bezier(0.12,0.9,0.2,1)", "use": "评级/分数揭晓" }
+  ],
+  "legacyMapping": {
+    "easings": [
+      { "legacy": "out / outQuint / outQuad", "target": "easeOut" },
+      { "legacy": "inCubic / inQuad / inOutQuint", "target": "easeIn" },
+      { "legacy": "outBack / combo", "target": "easePop" },
+      { "legacy": "rank", "target": "easeRank" }
+    ],
+    "durations": [
+      { "legacyMs": 230, "target": "dur3" },
+      { "legacyMs": 260, "target": "dur3" },
+      { "legacyMs": 240, "target": "dur3" },
+      { "legacyMs": 90, "target": "dur1" },
+      { "legacyMs": 360, "target": "dur4" },
+      { "legacyMs": 520, "target": "dur5" },
+      { "legacyMs": 760, "target": "dur6" }
+    ],
+    "note": "旧文档的 8 条曲线与 230/260ms 不再新增使用；仅作为迁移映射依据。"
+  },
+  "orchestration": {
+    "STAGGER_PAGE": { "ms": 110, "use": "页面主体首个元素延迟" },
+    "STAGGER_ITEM": { "ms": 26, "use": "列表/碎片逐项错位" },
+    "STAGGER_STAT": { "ms": 40, "use": "结算数据块错位" },
+    "SELECTION_DEBOUNCE": { "ms": 150, "use": "键盘选择视觉去抖" },
+    "FILTER_DEBOUNCE": { "ms": 250, "use": "筛选输入去抖" },
+    "OVERLAY_GUARD": { "ms": 160, "use": "覆盖层关闭后输入保护" },
+    "COMBO_POP_FROM_SCALE": 1.18,
+    "PRESS_SCALE": 0.98
+  },
+  "pageDirection": {
+    "tokens": ["tab", "forward", "up", "back", "swap"],
+    "routes": [
+      { "route": "/home", "direction": "tab" },
+      { "route": "/profile", "direction": "tab" },
+      { "route": "/dictionary", "direction": "forward" },
+      { "route": "/dictionary/:dictId", "direction": "forward" },
+      { "route": "/word/:wordId", "direction": "forward" },
+      { "route": "/settings", "direction": "forward" },
+      { "route": "/stats", "direction": "forward" },
+      { "route": "/ai", "direction": "forward" },
+      { "route": "/plan", "direction": "up" },
+      { "route": "/review", "direction": "up" },
+      { "route": "/study", "direction": "up" },
+      { "route": "/extra", "direction": "up" },
+      { "route": "/result/:id", "direction": "up" },
+      { "route": "/notifications", "direction": "up" },
+      { "route": "/status", "direction": "swap" }
+    ],
+    "fallback": "未登记路由使用 forward；返回一律 back；同页重渲染使用 swap，仅淡入不位移。"
+  },
+  "scenes": [
+    {
+      "id": "M-01",
+      "scene": "page-enter",
+      "duration": "dur4",
+      "easing": "easeOut",
+      "delay": "STAGGER_PAGE",
+      "properties": ["opacity", "transform"],
+      "rule": "按 direction 从对应方向位移 16-28px 进入，碎片随后错位进入；结束时恢复设计透明度。"
+    },
+    {
+      "id": "M-02",
+      "scene": "page-exit",
+      "duration": "dur3",
+      "easing": "easeIn",
+      "properties": ["opacity", "transform"],
+      "rule": "旧页仅淡出与反向位移，不做快照堆叠；新导航开始即取消旧任务。"
+    },
+    {
+      "id": "M-03",
+      "scene": "button-press",
+      "duration": "dur1",
+      "easing": "easeOut",
+      "properties": ["transform"],
+      "rule": "按下 scale(0.98)；释放 dur3 + easePop 回位；禁用/加载态不参与按压动画。"
+    },
+    {
+      "id": "M-04",
+      "scene": "answer-correct",
+      "duration": "dur3",
+      "easing": "easePop",
+      "properties": ["transform", "opacity"],
+      "rule": "选项缩放回弹 1 次，颜色/图标/文字同时表达正确；不闪屏；反馈结束前锁定输入。"
+    },
+    {
+      "id": "M-05",
+      "scene": "answer-wrong",
+      "duration": "dur3",
+      "easing": "easeIn",
+      "properties": ["transform"],
+      "rule": "水平位移 3 帧（约 ±4px）后归位，叠加错误描边；不做全屏抖动。"
+    },
+    {
+      "id": "M-06",
+      "scene": "combo-grow",
+      "duration": "dur2",
+      "easing": "easePop",
+      "properties": ["transform", "opacity"],
+      "rule": "从 1.18 缩放回 1；数值来自真实 Combo，不自行递增；与音效同帧触发。"
+    },
+    {
+      "id": "M-07",
+      "scene": "progress-advance",
+      "duration": "dur3",
+      "easing": "easeOut",
+      "properties": ["transform"],
+      "rule": "进度条按真实完成比例推进；允许宽度过渡仅限进度条内部（不触发页面布局）。"
+    },
+    {
+      "id": "M-08",
+      "scene": "overlay-open",
+      "duration": "dur3",
+      "easing": "easeOut",
+      "properties": ["opacity", "transform"],
+      "rule": "遮罩淡入 + 面板自下/自右推进；打开期间焦点锁定在面板内。"
+    },
+    {
+      "id": "M-09",
+      "scene": "overlay-close",
+      "duration": "dur2",
+      "easing": "easeIn",
+      "properties": ["opacity", "transform"],
+      "rule": "关闭后 OVERLAY_GUARD 内忽略触发源输入，防止误触下层元素。"
+    },
+    {
+      "id": "M-10",
+      "scene": "toast",
+      "duration": "dur2",
+      "easing": "easePop",
+      "properties": ["opacity", "transform"],
+      "rule": "自上或自下滑入，停留 2.4s 后淡出；不使用无限循环动画。"
+    },
+    {
+      "id": "M-11",
+      "scene": "grade-reveal",
+      "duration": "dur5",
+      "easing": "easeRank",
+      "properties": ["opacity", "transform", "filter"],
+      "rule": "评级字母先立住，再揭晓数据与判定；评级与颜色由 domain/scoring 提供，UI 不重算。"
+    },
+    {
+      "id": "M-12",
+      "scene": "drawer",
+      "duration": "dur4",
+      "easing": "easeOut",
+      "properties": ["transform", "opacity"],
+      "rule": "通知抽屉/浮卡使用同一运行时；通知内容为占位时也必须可开合、可 Esc 关闭。"
+    },
+    {
+      "id": "M-13",
+      "scene": "filter-list",
+      "duration": "dur2",
+      "easing": "easeOut",
+      "properties": ["opacity", "transform"],
+      "rule": "筛选结果使用 FILTER_DEBOUNCE；列表更新不做整页重排动画，仅淡入/位移。"
+    },
+    {
+      "id": "M-14",
+      "scene": "notification-placeholder",
+      "duration": "dur3",
+      "easing": "easeOut",
+      "properties": ["opacity", "transform"],
+      "rule": "C4 仅表现层：铃铛/浮卡/抽屉可开合，内部明示未开放；不得模拟调度、倒计时与假题。"
+    }
+  ],
+  "resultTimeline": {
+    "totalMs": 1200,
+    "skippable": true,
+    "steps": [
+      { "atMs": 0, "duration": "dur1", "action": "评级字母进入预备态" },
+      { "atMs": 90, "duration": "dur3", "action": "评级字母定版，tone 着色" },
+      { "atMs": 240, "duration": "dur4", "action": "准确率/分数数字滚动（dur5 上限内）" },
+      { "atMs": 360, "duration": "dur4", "action": "正确数/最大连击/用时逐项揭晓（STAGGER_STAT）" },
+      { "atMs": 520, "duration": "dur5", "action": "判定分布与错词区域进入" },
+      { "atMs": 760, "duration": "dur6", "action": "EXTRA 入口/再学按钮就绪" },
+      { "atMs": 1000, "duration": "dur2", "action": "动画收尾，全部交互可用" }
+    ],
+    "rules": [
+      "点击/按键可跳过剩余动画，直接呈现最终态",
+      "跳过不改变任何结算数据",
+      "时间轴总长不得超过 1200ms",
+      "不得使用嵌套 setTimeout 编排，统一由单一时间轴调度并支持取消"
+    ]
+  },
+  "reducedMotion": {
+    "triggers": ["prefers-reduced-motion: reduce", "settings.animation === 'reduced'", "settings.backgroundFx === false"],
+    "behavior": "所有时长降为 1ms，仅保留状态切换；几何碎片静止、视差关闭、数字直接显示终值。",
+    "rule": "降级不得隐藏信息，也不得跳过结算最终态。"
+  },
+  "ownership": {
+    "runtime": "MotionProvider / 单一动效运行时",
+    "consumers": "页面只声明 direction 与场景 id，不写 animation 字符串",
+    "interruption": "导航令牌失效即取消全部延迟回调与动画；同一元素同时只允许一个动画任务",
+    "cleanup": "卸载时移除监听、清除定时器、取消 WAAPI 动画",
+    "eslintRule": "禁止在 features/**、components/** 内出现裸 ms 数值与 cubic-bezier 字面量"
+  },
+  "forbidden": [
+    "页面自定义时长或 cubic-bezier",
+    "用动画延迟驱动答题/提交/入库",
+    "动画期间阻塞输入超过 500ms",
+    "全屏闪烁、无限脉冲、频闪",
+    "以 width/height/top/left 做过渡",
+    "多个动画同时争夺同一元素的 transform",
+    "通知占位内容模拟真实调度与假题"
+  ]
+}

@@ -1,0 +1,29 @@
+﻿== キロ | id 1042610 | text: キロ
+   fields: ['comp'] | misc: ['abbr']
+   -> ja-it field:comp
+   gloss: kilo-, 1000, kilogram, kilogramme
+== ビル | id 1106010 | text: ビル
+   fields: [] | misc: ['abbr']
+   gloss: multi-floor building, multi-storey building
+== 下 | id 1184140 | text: 下した
+   fields: [] | misc: []
+   gloss: below, down, under, younger (e.g. daughter)
+== 取り替える | id 1326830 | text: 取り替える取り換える取りかえる取替える取換える取換るとりかえる
+   fields: [] | misc: []
+   gloss: to exchange, to swap, to barter, to trade
+== 下 | id 2004390 | text: 下許もと
+   fields: [] | misc: []
+   gloss: under (guidance, supervision, rules, the law, etc.), under (a flag, the sun, etc.), beneath, with (e.g. one blow)
+== 下 | id 2080200 | text: 下げ
+   fields: [] | misc: []
+   gloss: lowness (of degree, value, etc.), inferiority, second volume (of two), third volume (of three)
+== 下 | id 2080210 | text: 下しも
+   fields: [] | misc: []
+   gloss: lower reaches (of a river), bottom, lower part, lower half (of the body, esp. the privates)
+== 下 | id 2159100 | text: 下か
+   fields: [] | misc: []
+   gloss: under (influence, control, conditions, etc. of), during (war, occupation, etc.)
+== ビル | id 2856006 | text: ビル
+   fields: ['law'] | misc: []
+   -> ja-acad field:law
+   gloss: bill, check, invoice, bill

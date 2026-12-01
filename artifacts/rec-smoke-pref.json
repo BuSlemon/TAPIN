@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "name": "pref",
+      "data": {
+        "text": "‹ 学习偏好 这里只设置推荐参考，不是每日任务。每天学多少、只学新词还是只复习，都在开始前由你决定。 默认词书 JLPT N5 基础（661 词） 推荐出词顺序 顺序模式 随机模式 保存偏好",
+        "hasDaily": false
+      }
+    },
+    {
+      "name": "review-session",
+      "data": {
+        "path": "study",
+        "kind": "review",
+        "total": 10,
+        "allReview": true
+      }
+    },
+    {
+      "name": "notif-strip",
+      "data": "通知微学习下次 18:16›"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,18 @@
+{
+ "run_at": "2026-11-20T05:24:49+00:00",
+ "materials": 1,
+ "succeeded": 1,
+ "failed": 0,
+ "mean_confidence": 75.1,
+ "results": [
+  {
+   "source_id": "jlpt-official-2012-n5-v",
+   "pages_total": 10,
+   "pages_ocr": 3,
+   "chars": 1711,
+   "mean_confidence": 75.1
+  }
+ ],
+ "failures": [],
+ "command": "python tools/jlpt/ocr.py --source jlpt-official-2012-n5-v --max-pages 3"
+}

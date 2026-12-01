@@ -1,0 +1,175 @@
+TAPIN 源码导出清单（SOURCE_MANIFEST）
+==============================================================================
+生成时间      : 2026-11-20 19:42:54
+扫描根目录    : F:\Documents\Trae-CN\temp_20261119_02
+扫描类型      : .js / .mjs / .cjs（递归，含隐藏目录，排除导出产物自身）
+扫描文件数    : 47
+成功导出      : 47
+失败/遗漏     : 0
+源码总字节    : 14654524
+FULL_SOURCE.js: 14670698 字节 (13.99 MB)
+
+#    文件路径                                       字节       导出字节 BOM    编码     状态       引用方式
+注：导出字节 = 原始字节 + 1（文件间分隔换行）；完整性校验按原始字节切片精确比对。
+------------------------------------------------------------------------------------------------------------------------
+1    data/dictionaries.js                     8454       8455 否      UTF-8  OK       index.html <script> #1
+2    data/words-ja.js                        24588      24589 是      UTF-8  OK       index.html <script> #2
+3    data/words-en.js                        24138      24139 是      UTF-8  OK       index.html <script> #3
+4    data/corpus-ja.js                     3112814    3112815 否      UTF-8  OK       index.html <script> #4
+5    data/corpus-en.js                     4351799    4351800 否      UTF-8  OK       index.html <script> #5
+6    data/corpus-index.js                  5509444    5509445 否      UTF-8  OK       index.html <script> #6
+7    data/grammar-ja.js                      22573      22574 是      UTF-8  OK       index.html <script> #7
+8    data/jlpt-exam.js                      803909     803910 否      UTF-8  OK       index.html <script> #8
+9    data/kb-sources.js                       8582       8583 否      UTF-8  OK       index.html <script> #9
+10   data/kb-phrases.js                       6621       6622 否      UTF-8  OK       index.html <script> #10
+11   data/kb-grammar-en.js                    5633       5634 否      UTF-8  OK       index.html <script> #11
+12   data/kb-synonyms-en.js                  15751      15752 否      UTF-8  OK       index.html <script> #12
+13   data/kb-synonyms-en2.js                 21292      21293 否      UTF-8  OK       index.html <script> #13
+14   data/kb-synonyms-ja.js                  17539      17540 否      UTF-8  OK       index.html <script> #14
+15   data/kb-synonyms-ja2.js                 15726      15727 否      UTF-8  OK       index.html <script> #15
+16   js/util.js                               1849       1850 是      UTF-8  OK       index.html <script> #16
+17   js/audio.js                             13502      13503 是      UTF-8  OK       index.html <script> #17
+18   js/srs.js                                2140       2141 是      UTF-8  OK       index.html <script> #18
+19   js/questions.js                         17739      17740 是      UTF-8  OK       index.html <script> #19
+20   js/grade.js                              4640       4641 是      UTF-8  OK       index.html <script> #20
+21   js/store.js                             64088      64089 是      UTF-8  OK       index.html <script> #21
+22   js/recommend.js                         40848      40849 否      UTF-8  OK       index.html <script> #22
+23   js/ai-seg.js                            48187      48188 否      UTF-8  OK       index.html <script> #23
+24   js/ai-grammar.js                        37304      37305 否      UTF-8  OK       index.html <script> #24
+25   js/exam-store.js                        36837      36838 否      UTF-8  OK       index.html <script> #25
+26   js/fx.js                                 7431       7432 是      UTF-8  OK       index.html <script> #26
+27   js/geo.js                                9076       9077 否      UTF-8  OK       index.html <script> #27
+28   js/motion.js                            16829      16830 否      UTF-8  OK       index.html <script> #28
+29   js/notify.js                            21383      21384 是      UTF-8  OK       index.html <script> #29
+30   js/kb-core.js                           34036      34037 否      UTF-8  OK       index.html <script> #30
+31   js/kb-syn.js                             8999       9000 否      UTF-8  OK       index.html <script> #31
+32   js/kb-gen.js                            17741      17742 否      UTF-8  OK       index.html <script> #32
+33   js/kb-tasks.js                          15952      15953 否      UTF-8  OK       index.html <script> #33
+34   js/screens-home.js                      22753      22754 否      UTF-8  OK       index.html <script> #34
+35   js/screens-study.js                     49291      49292 否      UTF-8  OK       index.html <script> #35
+36   js/screens-dict.js                      39343      39344 是      UTF-8  OK       index.html <script> #36
+37   js/screens-stats.js                      9191       9192 否      UTF-8  OK       index.html <script> #37
+38   js/screens-profile.js                   23319      23320 是      UTF-8  OK       index.html <script> #38
+39   js/screens-ai.js                        33693      33694 否      UTF-8  OK       index.html <script> #39
+40   js/screens-exam.js                      49223      49224 否      UTF-8  OK       index.html <script> #40
+41   js/screens-kb.js                        26443      26444 否      UTF-8  OK       index.html <script> #41
+42   js/screens-kbquiz.js                     7660       7661 否      UTF-8  OK       index.html <script> #42
+43   js/app.js                               10802      10803 否      UTF-8  OK       index.html <script> #43
+44   sw.js                                    3964       3965 否      UTF-8  OK       js/app.js 中 navigator.serviceWorker.register
+45   tools/ai-acceptance.js                  28001      28002 否      UTF-8  OK       动态/其他引用
+46   tools/jlpt/_probe_store.js               2238       2239 否      UTF-8  OK       动态/其他引用
+47   tools/jlpt/dump_grammar.js               1159       1160 否      UTF-8  OK       动态/其他引用
+
+SHA256 校验值（逐文件）
+------------------------------------------------------------------------------
+fda78613c80ac54616c0e2b8d7c3baace7c6e5baff3ba10ff71ef091ef93d169  data/dictionaries.js
+a4110dc0cb9c9c88c34b92ce09135864b99a8cf2f0ccd5aeddb9421f10d61ee3  data/words-ja.js
+56fb17bf6ae95f3d97abeb733d07a13c129ffdc15cd20fc02a1055d6786c2f2b  data/words-en.js
+a47fade4b360f5f866a78d6fefd65218b1f28cfaf2c5228fd36f612f2d007143  data/corpus-ja.js
+3cda2e6a13cf7290256abf3004af3354fae0eac5dc451555f49592c82a5b9148  data/corpus-en.js
+7f0f323dadf186efc12b7a416cb5b3bc8707643dcada7454cacbc78e6b4a4564  data/corpus-index.js
+5ae18069aac39aad1270a27ddf2f561167f22e0e0c3ea96547fb1568648fd6cc  data/grammar-ja.js
+bfce64edd2109a75a13c1312c5db592a64d0717a54aa3ebda838ae516445ee86  data/jlpt-exam.js
+5da6f2980999ad9e5499427301858c66eea6c56a35172135d085ea3e31726a43  data/kb-sources.js
+6597ae55e61dc5b791c1bf24fe682cd33868125eaed51ac1e1d81ddcac5acaeb  data/kb-phrases.js
+d27195f43caac3519343f9343f188c006838a3274e7224e278383355611594af  data/kb-grammar-en.js
+6fba3f0830d03746916ef06290c9bb36fad8e502e816d01a8638ed696af70f57  data/kb-synonyms-en.js
+ae4354781956879452bf6094cd393ae87e2c9654b194d3b9ae3bcafa67f98875  data/kb-synonyms-en2.js
+2b0f4716202d780f061ef20612750670e5d7f21a5d34a048c8a8444aa254bbf5  data/kb-synonyms-ja.js
+4dfd422091a32e2d1fdd5b95931a087f74db9ecda1bfc7a186f64fcc9ccf7ea9  data/kb-synonyms-ja2.js
+e2fa021e7f6340d23139ef6ff0797e62d57f14d613e7c38bdc856545c695309d  js/util.js
+96fa8713480b4064d1d76cea4c4c46fd9c0c715c899207ecd6075ef705107cf9  js/audio.js
+9ef9df3203d67104ed829d3f1d6605ca1595f484af0188a752654a1f86e33095  js/srs.js
+acd448ebb01ea7db402ae948cf7ad35611743f4b037c7d985a1de39b89df1cda  js/questions.js
+35e1485c83a1edb5a93c78edf7782be8b3222d64c63029f2b14a6842eeb75a31  js/grade.js
+6d3f5d2c37c3f16dcad948a34861148f10c1158e7e1158220e89ab25b12f978c  js/store.js
+5556f0623c6eabd1873239bf7f6f3f8287d1b0ac8a9b095b2d7eb22113731fc9  js/recommend.js
+f49a538e4e97e4fa843f5d8349206479de7e29da0128c4084f288b3e5edaa507  js/ai-seg.js
+8c63a7ab1fb1be6c3a73b761c7ff337ab425c67a771ea5221fb2fa64a7b7fc8f  js/ai-grammar.js
+58e775c27d3e749745081cc3c14aea1b293f1e733c60572ff1f346c3b7c3421e  js/exam-store.js
+6a60f3cc5c0d1b723f0a37a68bc9d707169128d4553fb6dd3edafc9bc355ff63  js/fx.js
+ac43a8efa28ac4c3ea52b8e907c2d9e06af2f31e0955105ea3e1fa80e656289b  js/geo.js
+75207912aad037663681d75da074adeacac26399a7e036dafe6a17de5b10ef29  js/motion.js
+1d2e23be1f72071f300efb5c1de39230dd66635d4f47ccce6f7bf8dc7d709d8a  js/notify.js
+2eef7bfdcbe9ad9c3aba55f73a6dc3c64c8bd4d7ef889471b35e0d0383ec493e  js/kb-core.js
+1a6f9d53cd56796395d8b51941bae91774c47ecb2a1eb68d1e281572858a52a0  js/kb-syn.js
+91ac46384528f49e2b7e70f61a757cb3b89dcd906378ad743ef247494f6f17b3  js/kb-gen.js
+257c661ae4b7d65244454e192c465d252b3b2102153998507b97a60a76d86470  js/kb-tasks.js
+bdd5927403d3aafc441b71c2e21628ea030ec9f8628c5941f2dd68c1612e7adc  js/screens-home.js
+576da37f3d3c0bb934a26bb60eb05668dc9b9243b82f43bce922a21972d17721  js/screens-study.js
+d41db3ac7001788d0b0d55986e3b2af7cc306273ff544f7e0a7162b98cf6c8d7  js/screens-dict.js
+b88c0f139dc9f3f060ad5904f7b7b0a7cde7db04c4c728b16fe99910a89766e1  js/screens-stats.js
+7d5e1b779927124378c91fbecaeb8b34151487c8b3c6f039f0499713e57e90d9  js/screens-profile.js
+d4febe6ab26faa709167a09561f9f39c05690b8494f296110ad85acde871d900  js/screens-ai.js
+5b6f71e8fc5e5634730a85851ecd19f0a8c116a799e23087eca24eb60dc489c2  js/screens-exam.js
+29f16c9dc36ac9628333fa11c5a2ff4b804cc9d058f2a5bfc999fa280043d8be  js/screens-kb.js
+d31b430f6bcee9fcefc2aaf2fe105f2389e7f7fe69d7276865835fb930b06ff8  js/screens-kbquiz.js
+95d8dae43058b635ba751b04b5898872044decb9613c345543c9c8c8facfe661  js/app.js
+b1e1b36295a4793c56b743d89b656b2b552e8914f73dc7f53bc7dbbfb818a753  sw.js
+bdf63027a2ac4d59c4d9e8de704a97591e6bbe6b80bf4c156092cec67ff036bf  tools/ai-acceptance.js
+fadc952e1eb072b48d62274608c6b5dab0b8a2259b00bd5a1bd501be135c041a  tools/jlpt/_probe_store.js
+4439e57e353f19ed24a7f1815749b6b39a990cd527ef3e7c064e824c3b03ff7d  tools/jlpt/dump_grammar.js
+
+依赖与加载关系
+------------------------------------------------------------------------------
+- 全部脚本为经典 <script>（非 ES Module），共享全局命名空间 window.WF。
+- index.html 按以下顺序加载：
+  01. data/dictionaries.js
+  02. data/words-ja.js
+  03. data/words-en.js
+  04. data/corpus-ja.js
+  05. data/corpus-en.js
+  06. data/corpus-index.js
+  07. data/grammar-ja.js
+  08. data/jlpt-exam.js
+  09. data/kb-sources.js
+  10. data/kb-phrases.js
+  11. data/kb-grammar-en.js
+  12. data/kb-synonyms-en.js
+  13. data/kb-synonyms-en2.js
+  14. data/kb-synonyms-ja.js
+  15. data/kb-synonyms-ja2.js
+  16. js/util.js
+  17. js/audio.js
+  18. js/srs.js
+  19. js/questions.js
+  20. js/grade.js
+  21. js/store.js
+  22. js/recommend.js
+  23. js/ai-seg.js
+  24. js/ai-grammar.js
+  25. js/exam-store.js
+  26. js/fx.js
+  27. js/geo.js
+  28. js/motion.js
+  29. js/notify.js
+  30. js/kb-core.js
+  31. js/kb-syn.js
+  32. js/kb-gen.js
+  33. js/kb-tasks.js
+  34. js/screens-home.js
+  35. js/screens-study.js
+  36. js/screens-dict.js
+  37. js/screens-stats.js
+  38. js/screens-profile.js
+  39. js/screens-ai.js
+  40. js/screens-exam.js
+  41. js/screens-kb.js
+  42. js/screens-kbquiz.js
+  43. js/app.js
+- Service Worker：js/app.js 调用 navigator.serviceWorker.register('./sw.js')。
+- sw.js 预缓存清单包含 index.html、css、data 与全部 js 模块。
+- 数据文件先于业务模块加载：dictionaries/words-*/corpus-*/grammar-ja → js/*。
+- 动态引用：tools\ai-acceptance.js [require] 存在 require
+- 动态引用：tools\jlpt\dump_grammar.js [require] 存在 require
+- 动态引用：tools\jlpt\_probe_store.js [require] 存在 require
+
+完整性验证
+------------------------------------------------------------------------------
+[通过] 扫描文件数 = 导出文件数（47 = 47）
+[通过] 逐文件字节与 SHA256 回读校验（47/47 一致）
+[通过] 无截断、无省略、无读取失败
+[通过] 全部文件可按 UTF-8 解码，原文完整保留
+[通过] 无法读取或无法纳入的文件：无
+
+说明：本清单与 FULL_SOURCE.js 均为只读审查产物，不修改任何生产代码。

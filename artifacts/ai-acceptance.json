@@ -1,0 +1,1407 @@
+{
+  "startedAt": "2026-11-20T10:08:15.226Z",
+  "passes": {
+    "real": {
+      "mode": "real",
+      "steps": {
+        "words": {
+          "initial": {
+            "text": "ボートが＿＿に引き上げられている。",
+            "words": [
+              {
+                "t": "ボート",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "が",
+                "gi": 1,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "に",
+                "gi": 3,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "引き上げられている",
+                "gi": 4,
+                "func": false,
+                "unk": false
+              }
+            ],
+            "blank": true,
+            "gramCards": [
+              "～が（主语）",
+              "～に（时间・对象・归着点）",
+              "～ている"
+            ],
+            "gramCount": "3 项"
+          },
+          "shots": [
+            "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-01-initial.png",
+            "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-02-word-panel.png"
+          ],
+          "probe": [
+            {
+              "word": {
+                "t": "ボート",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              "surface": "ボート",
+              "hidden": false,
+              "open": true,
+              "height": 170,
+              "text": "ボートN3未学习×词性名词船划艇词库JLPT N3 中级听单词"
+            },
+            {
+              "word": {
+                "t": "が",
+                "gi": 1,
+                "func": true,
+                "unk": false
+              },
+              "surface": "が",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "が×词性助词主语助词：标记动作主体或新信息本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "に",
+                "gi": 3,
+                "func": true,
+                "unk": false
+              },
+              "surface": "に",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "に未学习×词性助词表示时间点、目的地、归着点或对象本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "引き上げられている",
+                "gi": 4,
+                "func": false,
+                "unk": false
+              },
+              "surface": "引き上げられている",
+              "hidden": false,
+              "open": true,
+              "height": 268,
+              "text": "引き上げられているひきあげられているN1未学习×原形引き上げるひきあげる词性动词（一段）增加更多释义 · 2「引き上げられている」是「引き上げる」的活用形，词尾变化：引き上げる → 引き上げられている词库JLPT N1 高级听单词"
+            }
+          ],
+          "switchStable": true,
+          "hasMeaning": true,
+          "hasFuncInfo": true,
+          "inflected": [
+            {
+              "surface": "引き上げられている",
+              "text": "引き上げられているひきあげられているN1未学习×原形引き上げるひきあげる词性动词（一段）增加更多释义 · 2「引き上げられている」是「引き上げる」的活用形，词尾变化：引き上げる → 引き上げられている词库JLPT N1 高级听单词"
+            }
+          ],
+          "rapid": {
+            "hidden": false,
+            "open": true,
+            "height": 268,
+            "surface": "引き上げられている",
+            "text": "引き上げられているひきあげられているN1未学习×原形引き上げるひきあげる词性动词（一段）增加更多释义 · 2「引き上げられている」是「引き上げる」的活用形，词尾变化：引き上げる → 引き上げられている词库JLPT N1 高级听单词"
+          },
+          "rapidStable": true,
+          "toggleClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          },
+          "outsideClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          },
+          "escClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          }
+        },
+        "audio": {
+          "initial": {
+            "state": "语音不可用",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "afterClick": {
+            "state": "语音不可用",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "tts": [],
+          "honest": true
+        },
+        "grammar": {
+          "tries": 0,
+          "sentence": "ボートが＿＿に引き上げられている。",
+          "cards": [
+            "～が（主语）",
+            "～に（时间・对象・归着点）",
+            "～ている"
+          ],
+          "first": {
+            "hidden": false,
+            "open": true,
+            "text": "～が（主语）N5助词×标记动作主体或新信息接续名词 + が本句本句中「が」接在「ボート」之后，表示：标记动作主体或新信息。场景描述发现、存在或强调时使用。说明提示主语，常引入新信息或强调主体。猫がいます。有猫。本句位置：第 2 词",
+            "active": [
+              "～が（主语）"
+            ]
+          },
+          "second": {
+            "text": "～に（时间・对象・归着点）N5助词×在……；到……；对……接续名词 + に本句本句中「に」接在「浜辺」之后，表示：在……；到……；对……。场景说明时间、对象或归着点。说明表示时间点、存在场所、动作对象或移动的目的地。七時に起きます。七点起床。本句位置：第 4 词",
+            "active": [
+              "～に（时间・对象・归着点）"
+            ],
+            "open": true
+          },
+          "switched": true,
+          "collapse": {
+            "hidden": true,
+            "open": false
+          },
+          "scroll": {
+            "scrollLeft": 20,
+            "scrollWidth": 418,
+            "clientWidth": 398
+          },
+          "closed": {
+            "hidden": true,
+            "open": false
+          },
+          "afterAnswer": {
+            "text": "ボートが浜辺に引き上げられている。",
+            "words": [
+              {
+                "t": "ボート",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "が",
+                "gi": 1,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "浜辺",
+                "gi": 2,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "に",
+                "gi": 3,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "引き上げられている",
+                "gi": 4,
+                "func": false,
+                "unk": false
+              }
+            ],
+            "blank": false,
+            "gramCards": [
+              "～が（主语）",
+              "～に（时间・对象・归着点）",
+              "～ている"
+            ],
+            "gramCount": "3 项"
+          },
+          "consistency": {
+            "text": "ボートが浜辺に引き上げられている。",
+            "expected": [
+              "～が（主语）",
+              "～に（时间・对象・归着点）",
+              "～ている"
+            ],
+            "shown": [
+              "～が（主语）",
+              "～に（时间・对象・归着点）",
+              "～ている"
+            ],
+            "match": true
+          }
+        },
+        "continuous": {
+          "flows": [
+            {
+              "before": "もし論文の量が不足したら、＿＿で水増ししておけばいい。",
+              "after": "あなたが＿＿ことを公にするのは賢明ではないかもしれない。",
+              "changed": true,
+              "blank": true,
+              "grammar": 5,
+              "speaking": 0,
+              "audioIdle": true
+            },
+            {
+              "before": "あなたが＿＿ことを公にするのは賢明ではないかもしれない。",
+              "after": "列車のコンパートメントはすぐ＿＿る。",
+              "changed": true,
+              "blank": true,
+              "grammar": 0,
+              "speaking": 0,
+              "audioIdle": true
+            },
+            {
+              "before": "列車のコンパートメントはすぐ＿＿る。",
+              "after": "ここでは私は議論を、なぜ＿＿の好きな外国人が多いか、に限定したい。",
+              "changed": true,
+              "blank": true,
+              "grammar": 4,
+              "speaking": 0,
+              "audioIdle": true
+            }
+          ]
+        },
+        "revisit": {
+          "audio": {
+            "state": "语音不可用",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "sentence": {
+            "text": "あなたの名前と＿＿を記入しなさい。",
+            "words": [
+              {
+                "t": "あなた",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "の",
+                "gi": 1,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "名前",
+                "gi": 2,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "と",
+                "gi": 3,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "を",
+                "gi": 5,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "記入しなさい",
+                "gi": 6,
+                "func": false,
+                "unk": false
+              }
+            ],
+            "blank": true,
+            "gramCards": [
+              "～と（共同・引用）",
+              "～を（宾语）"
+            ],
+            "gramCount": "2 项"
+          },
+          "hlNow": 0
+        }
+      },
+      "console": [],
+      "errors": [],
+      "tts": {
+        "availableJa": false,
+        "availableEn": false,
+        "mock": false
+      },
+      "voices": [
+        {
+          "name": "Microsoft Huihui - Chinese (Simplified, PRC)",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Microsoft Kangkang - Chinese (Simplified, PRC)",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Microsoft Yaoyao - Chinese (Simplified, PRC)",
+          "lang": "zh-CN",
+          "local": true
+        }
+      ]
+    },
+    "mock": {
+      "mode": "mock",
+      "steps": {
+        "words": {
+          "initial": {
+            "text": "その校舎は＿＿の中にきらきらと輝いていた。",
+            "words": [
+              {
+                "t": "その",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "校舎",
+                "gi": 1,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "は",
+                "gi": 2,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "の",
+                "gi": 4,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "中",
+                "gi": 5,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "に",
+                "gi": 6,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "きらきら",
+                "gi": 7,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "と",
+                "gi": 8,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "輝いていた",
+                "gi": 9,
+                "func": false,
+                "unk": false
+              }
+            ],
+            "blank": true,
+            "gramCards": [
+              "～は（主题）",
+              "～に（时间・对象・归着点）",
+              "～と（共同・引用）",
+              "～ている"
+            ],
+            "gramCount": "4 项"
+          },
+          "shots": [
+            "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-01-initial.png",
+            "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-02-word-panel.png"
+          ],
+          "probe": [
+            {
+              "word": {
+                "t": "その",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              "surface": "その",
+              "hidden": false,
+              "open": true,
+              "height": 129,
+              "text": "そのN5未学习×词性连体词那个听单词"
+            },
+            {
+              "word": {
+                "t": "校舎",
+                "gi": 1,
+                "func": false,
+                "unk": false
+              },
+              "surface": "校舎",
+              "hidden": false,
+              "open": true,
+              "height": 151,
+              "text": "校舎こうしゃN2未学习×词性名词school building英文释义词库JLPT N2 中高级听单词"
+            },
+            {
+              "word": {
+                "t": "は",
+                "gi": 2,
+                "func": true,
+                "unk": false
+              },
+              "surface": "は",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "は未学习×词性助词主题助词：提出谈话主题本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "の",
+                "gi": 4,
+                "func": true,
+                "unk": false
+              },
+              "surface": "の",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "の未学习×词性助词表示所属、修饰或名词化本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "中",
+                "gi": 5,
+                "func": false,
+                "unk": false
+              },
+              "surface": "中",
+              "hidden": false,
+              "open": true,
+              "height": 177,
+              "text": "中なかN5未学习×词性名词内部更多释义 · 5词库JLPT N5 基础・JLPT N3 中级听单词"
+            },
+            {
+              "word": {
+                "t": "に",
+                "gi": 6,
+                "func": true,
+                "unk": false
+              },
+              "surface": "に",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "に未学习×词性助词表示时间点、目的地、归着点或对象本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "きらきら",
+                "gi": 7,
+                "func": false,
+                "unk": false
+              },
+              "surface": "きらきら",
+              "hidden": false,
+              "open": true,
+              "height": 173,
+              "text": "きらきら未分级未学习×汉字キラキラ词性副词闪闪发光的词库日语未分级听单词"
+            },
+            {
+              "word": {
+                "t": "と",
+                "gi": 8,
+                "func": true,
+                "unk": false
+              },
+              "surface": "と",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "と未学习×词性助词表示共同对象，或引用内容本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "輝いていた",
+                "gi": 9,
+                "func": false,
+                "unk": false
+              },
+              "surface": "輝いていた",
+              "hidden": false,
+              "open": true,
+              "height": 243,
+              "text": "輝いていたかがやいていたN3未学习×原形輝くかがやく词性动词光泽赢得「輝いていた」是「輝く」的て形（连接/请求），词尾变化：輝く → 輝いていた词库JLPT N3 中级听单词"
+            }
+          ],
+          "switchStable": true,
+          "hasMeaning": true,
+          "hasFuncInfo": true,
+          "inflected": [
+            {
+              "surface": "輝いていた",
+              "text": "輝いていたかがやいていたN3未学习×原形輝くかがやく词性动词光泽赢得「輝いていた」是「輝く」的て形（连接/请求），词尾变化：輝く → 輝いていた词库JLPT N3 中级听单词"
+            }
+          ],
+          "rapid": {
+            "hidden": false,
+            "open": true,
+            "height": 164,
+            "surface": "の",
+            "text": "の未学习×词性助词表示所属、修饰或名词化本句中的语法成分：助词。听单词"
+          },
+          "rapidStable": true,
+          "toggleClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          },
+          "outsideClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          },
+          "escClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          }
+        },
+        "audio": {
+          "initial": {
+            "state": "整句朗读",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "playing": {
+            "state": "朗读中 · 跟随高亮",
+            "replayHidden": false,
+            "toggleOn": true,
+            "speaking": 1,
+            "reading": false
+          },
+          "wordWhilePlaying": {
+            "audio": {
+              "state": "朗读中 · 跟随高亮",
+              "replayHidden": false,
+              "toggleOn": true,
+              "speaking": 0,
+              "reading": false
+            },
+            "word": {
+              "hidden": false,
+              "open": true,
+              "height": 151,
+              "surface": "校舎",
+              "text": "校舎こうしゃN2未学习×词性名词school building英文释义词库JLPT N2 中高级听单词"
+            }
+          },
+          "paused": {
+            "state": "已暂停",
+            "replayHidden": false,
+            "toggleOn": true,
+            "speaking": 0,
+            "reading": false
+          },
+          "pauseFrozen": true,
+          "pauseCounts": {
+            "c1": {
+              "b": 10,
+              "h": 6
+            },
+            "c2": {
+              "b": 10,
+              "h": 6
+            }
+          },
+          "resumed": {
+            "state": "朗读中 · 跟随高亮",
+            "replayHidden": false,
+            "toggleOn": true,
+            "speaking": 1,
+            "reading": false
+          },
+          "resumeAdvanced": true,
+          "resumeCounts": {
+            "b": 13,
+            "h": 7
+          },
+          "replay": {
+            "skipped": "",
+            "state": {
+              "state": "朗读中 · 跟随高亮",
+              "replayHidden": false,
+              "toggleOn": true,
+              "speaking": 1,
+              "reading": false
+            },
+            "firstBoundary": {
+              "type": "boundary",
+              "ci": 0,
+              "len": 1,
+              "t": 10854.400000035763
+            },
+            "speakingWords": [
+              5,
+              0
+            ],
+            "startsFromZero": true
+          },
+          "rapidReplay": {
+            "speakCalls": 3,
+            "firstCi": 2,
+            "boundaryCount": 11,
+            "state": {
+              "state": "朗读中 · 跟随高亮",
+              "replayHidden": false,
+              "toggleOn": true,
+              "speaking": 1,
+              "reading": false
+            },
+            "singleTimeline": true
+          },
+          "end": {
+            "state": "整句朗读",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "endClean": true,
+          "afterAnswer": {
+            "audio": {
+              "state": "整句朗读",
+              "replayHidden": true,
+              "toggleOn": false,
+              "speaking": 0,
+              "reading": false
+            },
+            "sentence": {
+              "text": "その校舎は夕暮れの中にきらきらと輝いていた。",
+              "words": [
+                {
+                  "t": "その",
+                  "gi": 0,
+                  "func": false,
+                  "unk": false
+                },
+                {
+                  "t": "校舎",
+                  "gi": 1,
+                  "func": false,
+                  "unk": false
+                },
+                {
+                  "t": "は",
+                  "gi": 2,
+                  "func": true,
+                  "unk": false
+                },
+                {
+                  "t": "夕暮れ",
+                  "gi": 3,
+                  "func": false,
+                  "unk": false
+                },
+                {
+                  "t": "の",
+                  "gi": 4,
+                  "func": true,
+                  "unk": false
+                },
+                {
+                  "t": "中",
+                  "gi": 5,
+                  "func": false,
+                  "unk": false
+                },
+                {
+                  "t": "に",
+                  "gi": 6,
+                  "func": true,
+                  "unk": false
+                },
+                {
+                  "t": "きらきら",
+                  "gi": 7,
+                  "func": false,
+                  "unk": false
+                },
+                {
+                  "t": "と",
+                  "gi": 8,
+                  "func": true,
+                  "unk": false
+                },
+                {
+                  "t": "輝いていた",
+                  "gi": 9,
+                  "func": false,
+                  "unk": false
+                }
+              ],
+              "blank": false,
+              "gramCards": [
+                "～は（主题）",
+                "～に（时间・对象・归着点）",
+                "～と（共同・引用）",
+                "～ている"
+              ],
+              "gramCount": "4 项"
+            }
+          },
+          "sync": {
+            "text": "その校舎は夕暮れの中にきらきらと輝いていた。",
+            "boundaryCount": 22,
+            "boundaryCi": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "speakTexts": [
+              "その校舎は夕暮れの中にきらきらと輝いていた。"
+            ],
+            "highlightCount": 10,
+            "finishClean": true,
+            "giSeq": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "mappedSeq": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "orderFollowsSentence": true,
+            "matchesMapping": true,
+            "firstOn": {
+              "on": true,
+              "gi": 0,
+              "w": "その",
+              "t": 19002.400000035763
+            },
+            "firstBoundary": {
+              "type": "boundary",
+              "ci": 0,
+              "len": 1,
+              "t": 18997.5
+            },
+            "latencyMs": 5
+          },
+          "answeredShot": "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-05-answered.png",
+          "switchClean": {
+            "playingBefore": {
+              "state": "朗读中 · 跟随高亮",
+              "replayHidden": false,
+              "toggleOn": true,
+              "speaking": 1,
+              "reading": false
+            },
+            "afterSwitch": {
+              "state": "整句朗读",
+              "replayHidden": true,
+              "toggleOn": false,
+              "speaking": 0,
+              "reading": false
+            },
+            "boundaryAtSwitch": 5,
+            "boundaryAtIdle": 6,
+            "boundaryAfterWait": 6,
+            "noNewBoundary": true,
+            "idle": true
+          }
+        },
+        "grammar": {
+          "tries": 0,
+          "sentence": "＿＿なぜ鳥は移動するのだろうか。",
+          "cards": [
+            "～は（主题）"
+          ],
+          "first": {
+            "hidden": false,
+            "open": true,
+            "text": "～は（主题）N5助词×提示谈话主题接续名词 + は本句本句中「は」接在「鳥」之后，表示：提示谈话主题。场景介绍已知信息或对比。说明把某事物提为话题，后文对它进行说明。私は学生です。我是学生。本句位置：第 5 词",
+            "active": [
+              "～は（主题）"
+            ]
+          },
+          "collapse": {
+            "hidden": true,
+            "open": false
+          },
+          "scroll": {
+            "scrollLeft": 0,
+            "scrollWidth": 398,
+            "clientWidth": 398
+          },
+          "closed": {
+            "hidden": true,
+            "open": false
+          },
+          "afterAnswer": {
+            "text": "そもそもなぜ鳥は移動するのだろうか。",
+            "words": [
+              {
+                "t": "そもそも",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "な",
+                "gi": 1,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "ぜ",
+                "gi": 2,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "鳥",
+                "gi": 3,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "は",
+                "gi": 4,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "移動",
+                "gi": 5,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "する",
+                "gi": 6,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "の",
+                "gi": 7,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "だろう",
+                "gi": 8,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "か",
+                "gi": 9,
+                "func": true,
+                "unk": false
+              }
+            ],
+            "blank": false,
+            "gramCards": [
+              "～は（主题）"
+            ],
+            "gramCount": "1 项"
+          },
+          "consistency": {
+            "text": "そもそもなぜ鳥は移動するのだろうか。",
+            "expected": [
+              "～は（主题）"
+            ],
+            "shown": [
+              "～は（主题）"
+            ],
+            "match": true
+          }
+        },
+        "continuous": {
+          "flows": [
+            {
+              "before": "硫黄は青い＿＿を上げて燃える。",
+              "after": "そのピアニストはアンコールに応えて２＿＿弾いた。",
+              "changed": true,
+              "blank": true,
+              "grammar": 3,
+              "speaking": 0,
+              "audioIdle": true
+            },
+            {
+              "before": "そのピアニストはアンコールに応えて２＿＿弾いた。",
+              "after": "君に＿＿はずはないのだから。",
+              "changed": true,
+              "blank": true,
+              "grammar": 1,
+              "speaking": 0,
+              "audioIdle": true
+            },
+            {
+              "before": "君に＿＿はずはないのだから。",
+              "after": "レイプ危機運動の内部においては、グリーンサイトによる異議表明は重要な＿＿を持って",
+              "changed": true,
+              "blank": true,
+              "grammar": 3,
+              "speaking": 0,
+              "audioIdle": true
+            }
+          ]
+        },
+        "revisit": {
+          "audio": {
+            "state": "整句朗读",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "sentence": {
+            "text": "それにしても、＿＿というところは、季節の行事にとても敏感です。",
+            "words": [
+              {
+                "t": "それにして",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "も",
+                "gi": 1,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "という",
+                "gi": 4,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "ところ",
+                "gi": 5,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "は",
+                "gi": 6,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "季節",
+                "gi": 8,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "の",
+                "gi": 9,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "行事",
+                "gi": 10,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "に",
+                "gi": 11,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "とても",
+                "gi": 12,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "敏感です",
+                "gi": 13,
+                "func": false,
+                "unk": false
+              }
+            ],
+            "blank": true,
+            "gramCards": [
+              "～は（主题）",
+              "～に（时间・对象・归着点）",
+              "判断句（です／だ）"
+            ],
+            "gramCount": "3 项"
+          },
+          "hlNow": 0
+        }
+      },
+      "console": [],
+      "errors": [],
+      "tts": {
+        "availableJa": true,
+        "availableEn": false,
+        "mock": true
+      },
+      "voices": [
+        {
+          "name": "Mock Japanese (ja-JP)",
+          "lang": "ja-JP",
+          "local": true
+        }
+      ]
+    },
+    "nobnd": {
+      "mode": "nobnd",
+      "steps": {
+        "words": {
+          "initial": {
+            "text": "その＿＿を見せて下さい。",
+            "words": [
+              {
+                "t": "その",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "を",
+                "gi": 2,
+                "func": true,
+                "unk": false
+              },
+              {
+                "t": "見せて",
+                "gi": 3,
+                "func": false,
+                "unk": false
+              },
+              {
+                "t": "下さい",
+                "gi": 4,
+                "func": false,
+                "unk": false
+              }
+            ],
+            "blank": true,
+            "gramCards": [
+              "～を（宾语）",
+              "～てください"
+            ],
+            "gramCount": "2 项"
+          },
+          "shots": [
+            "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-nobnd-01-initial.png",
+            "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-nobnd-02-word-panel.png"
+          ],
+          "probe": [
+            {
+              "word": {
+                "t": "その",
+                "gi": 0,
+                "func": false,
+                "unk": false
+              },
+              "surface": "その",
+              "hidden": false,
+              "open": true,
+              "height": 129,
+              "text": "そのN5未学习×词性连体词那个听单词"
+            },
+            {
+              "word": {
+                "t": "を",
+                "gi": 2,
+                "func": true,
+                "unk": false
+              },
+              "surface": "を",
+              "hidden": false,
+              "open": true,
+              "height": 164,
+              "text": "を×词性助词宾语助词：标记动作直接作用的对象本句中的语法成分：助词。听单词"
+            },
+            {
+              "word": {
+                "t": "見せて",
+                "gi": 3,
+                "func": false,
+                "unk": false
+              },
+              "surface": "見せて",
+              "hidden": false,
+              "open": true,
+              "height": 224,
+              "text": "見せてみせてN5未学习×原形見せるみせる词性动词（一段）显示「見せて」是「見せる」的て形（连接/请求），词尾变化：見せる → 見せて词库JLPT N5 基础听单词"
+            },
+            {
+              "word": {
+                "t": "下さい",
+                "gi": 4,
+                "func": false,
+                "unk": false
+              },
+              "surface": "下さい",
+              "hidden": false,
+              "open": true,
+              "height": 151,
+              "text": "下さいくださいN5未学习×词性惯用表达请词库JLPT N5 基础听单词"
+            }
+          ],
+          "switchStable": true,
+          "hasMeaning": true,
+          "hasFuncInfo": true,
+          "inflected": [
+            {
+              "surface": "見せて",
+              "text": "見せてみせてN5未学习×原形見せるみせる词性动词（一段）显示「見せて」是「見せる」的て形（连接/请求），词尾变化：見せる → 見せて词库JLPT N5 基础听单词"
+            }
+          ],
+          "rapid": {
+            "hidden": false,
+            "open": true,
+            "height": 151,
+            "surface": "下さい",
+            "text": "下さいくださいN5未学习×词性惯用表达请词库JLPT N5 基础听单词"
+          },
+          "rapidStable": true,
+          "toggleClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          },
+          "outsideClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          },
+          "escClose": {
+            "hidden": true,
+            "open": false,
+            "height": 0,
+            "surface": "",
+            "text": ""
+          }
+        },
+        "audio": {
+          "initial": {
+            "state": "整句朗读",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "fallback": {
+            "state": "朗读中",
+            "replayHidden": false,
+            "toggleOn": true,
+            "speaking": 0,
+            "reading": true
+          },
+          "boundaryCount": 0,
+          "hlCount": 0,
+          "honestFallback": true,
+          "end": {
+            "state": "整句朗读",
+            "replayHidden": true,
+            "toggleOn": false,
+            "speaking": 0,
+            "reading": false
+          },
+          "endClean": true
+        }
+      },
+      "console": [],
+      "errors": [],
+      "tts": {
+        "availableJa": true,
+        "availableEn": false,
+        "mock": true
+      },
+      "voices": [
+        {
+          "name": "Mock Japanese (ja-JP)",
+          "lang": "ja-JP",
+          "local": true
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "shots": [
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-01-initial.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-02-word-panel.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-03-audio-unavailable.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-06-grammar.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-real-07-revisit.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-01-initial.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-02-word-panel.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-03-playing.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-04-paused.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-05-answered.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-06-grammar.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-mock-07-revisit.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-nobnd-01-initial.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-nobnd-02-word-panel.png",
+    "F:\\Documents\\Trae-CN\\temp_20261119_02\\.screenshots\\ai-nobnd-03-audio-fallback.png"
+  ],
+  "summary": {
+    "realJapaneseTTS": false,
+    "realJaVoices": [],
+    "realAudioHonestError": true,
+    "mockSync": {
+      "text": "その校舎は夕暮れの中にきらきらと輝いていた。",
+      "boundaryCount": 22,
+      "boundaryCi": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "speakTexts": [
+        "その校舎は夕暮れの中にきらきらと輝いていた。"
+      ],
+      "highlightCount": 10,
+      "finishClean": true,
+      "giSeq": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "mappedSeq": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "orderFollowsSentence": true,
+      "matchesMapping": true,
+      "firstOn": {
+        "on": true,
+        "gi": 0,
+        "w": "その",
+        "t": 19002.400000035763
+      },
+      "firstBoundary": {
+        "type": "boundary",
+        "ci": 0,
+        "len": 1,
+        "t": 18997.5
+      },
+      "latencyMs": 5
+    },
+    "mockSyncPass": true,
+    "mockPauseResume": true,
+    "mockSwitchClean": true,
+    "noBoundaryFallback": true,
+    "wordInteraction": true,
+    "grammarInteraction": true,
+    "pageErrors": [],
+    "allPass": true
+  },
+  "finishedAt": "2026-11-20T10:09:13.398Z"
+}

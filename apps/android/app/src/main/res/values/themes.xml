@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Capacitor BridgeActivity 继承 AppCompatActivity，必须使用 AppCompat 主题。
+         系统栏透明以支持 Edge-to-Edge：页面背景延伸到状态栏 / 导航栏下方，
+         不再出现独立异色横条；图标明暗由 MainActivity 按设计体系设置（浅底深图标）。 -->
+    <style name="Theme.WordFlow" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#F5F5F5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

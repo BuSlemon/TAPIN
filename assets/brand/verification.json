@@ -1,0 +1,680 @@
+{
+  "source": {
+    "path": "f:\\Documents\\Tencent Files\\2456635962\\nt_qq\\nt_data\\Pic\\2026-11\\Ori\\e53a7adb9152e78cd6c24b5c9a20df2e.png",
+    "copy_path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\source\\tapin-logo-original-300.png",
+    "sha256": "76024e6cfe2dc0dc9294cd9f588414db59879ae225ede231a7a4fb1ba9084cba",
+    "copy_sha256": "76024e6cfe2dc0dc9294cd9f588414db59879ae225ede231a7a4fb1ba9084cba",
+    "width": 300,
+    "height": 300,
+    "mode": "RGB",
+    "bbox": [
+      46.74,
+      52.53,
+      258.68,
+      259.85
+    ],
+    "logo_dominant_color": "#FFEC42",
+    "background_color": "#FFFFFF",
+    "note": "原件保持 #FFEC42；衍生素材按指令使用 #FFE600"
+  },
+  "vector": {
+    "svg": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\source\\tapin-logo-vector.svg",
+    "sha256": "8d9e280580eea517dc59cc80769a2d0992e7bc13967588de22e765ae581cd1f5",
+    "method": "50% 覆盖轮廓 + 逐行/逐列亚像素直线拟合（Pillow/numpy/cv2，无生成式 AI）",
+    "epsilon": 1.0,
+    "note": "epsilon 为 50% 覆盖轮廓的 approxPolyDP 参考值；最终顶点来自直线拟合交点",
+    "vertex_counts": [
+      4,
+      4,
+      4
+    ],
+    "polygon_count": 3,
+    "path_count": 2,
+    "line_max_residual_px": [
+      0.0409,
+      0.1024,
+      0.0484
+    ],
+    "iou_300_vs_original_50pct_mask": 0.996484,
+    "intersection": 10202,
+    "union": 10238,
+    "mask_area": 10205,
+    "coverage_area": 10182.095,
+    "render": "8x supersample + BOX area average"
+  },
+  "target_yellow": "#FFE600",
+  "white": "#FFFFFF",
+  "products": [
+    {
+      "name": "tapin-1024.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\tapin-1024.png",
+      "kind": "png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "517901783ae60bd06f851c78c45e2d05e12f78c3d389411672c5f12474bcf4cb",
+      "alpha_range": null,
+      "bbox": [
+        160,
+        179,
+        882,
+        886
+      ],
+      "bbox_ratio": [
+        0.70605,
+        0.69141
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "tapin-512.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\tapin-512.png",
+      "kind": "png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "sha256": "63182dd35a68188ac0ef1da9c478548cc0aa2679a22552d4faf82ebcedf638a2",
+      "alpha_range": null,
+      "bbox": [
+        80,
+        90,
+        440,
+        442
+      ],
+      "bbox_ratio": [
+        0.70508,
+        0.68945
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "pwa-192.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\pwa-192.png",
+      "kind": "png",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB",
+      "sha256": "d92a8c010d108e2464b46c84ea9f9688169f27a523d42edb6b02b0a14bbcffa2",
+      "alpha_range": null,
+      "bbox": [
+        30,
+        34,
+        165,
+        165
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.6875
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "pwa-512.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\pwa-512.png",
+      "kind": "png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "sha256": "63182dd35a68188ac0ef1da9c478548cc0aa2679a22552d4faf82ebcedf638a2",
+      "alpha_range": null,
+      "bbox": [
+        80,
+        90,
+        440,
+        442
+      ],
+      "bbox_ratio": [
+        0.70508,
+        0.68945
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "apple-touch-icon-180.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\apple-touch-icon-180.png",
+      "kind": "png",
+      "width": 180,
+      "height": 180,
+      "mode": "RGB",
+      "sha256": "9b3a1bd8a87c5772c9f51a086b0cc4835b2f56efedfdc13ea5d19577f9eff7cf",
+      "alpha_range": null,
+      "bbox": [
+        28,
+        32,
+        154,
+        155
+      ],
+      "bbox_ratio": [
+        0.70556,
+        0.68889
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "favicon-48.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\favicon-48.png",
+      "kind": "png",
+      "width": 48,
+      "height": 48,
+      "mode": "RGB",
+      "sha256": "3cfcdbac0311ef562bd98f45c8a7df62606154df176cc47103b84b525e6db92d",
+      "alpha_range": null,
+      "bbox": [
+        7,
+        8,
+        40,
+        41
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.70833
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "favicon-32.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\favicon-32.png",
+      "kind": "png",
+      "width": 32,
+      "height": 32,
+      "mode": "RGB",
+      "sha256": "46230775487380027ae79050698ce2c13fc9b9f6503b6f60a784dc698dd9c15a",
+      "alpha_range": null,
+      "bbox": [
+        5,
+        6,
+        27,
+        27
+      ],
+      "bbox_ratio": [
+        0.71875,
+        0.6875
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "favicon-16.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\favicon-16.png",
+      "kind": "png",
+      "width": 16,
+      "height": 16,
+      "mode": "RGB",
+      "sha256": "14d5501307e2fe788272da1cee2f7cd803ba4f332a645ce12a469364fd218d5b",
+      "alpha_range": null,
+      "bbox": [
+        2,
+        3,
+        13,
+        13
+      ],
+      "bbox_ratio": [
+        0.75,
+        0.6875
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.70647,
+        0.69107
+      ]
+    },
+    {
+      "name": "maskable-512.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\pwa-maskable-512.png",
+      "kind": "png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "sha256": "3d67d037f990973fec9cfd4bc1ec9575dd2af7e4ad9479518f78bec87c53fdd0",
+      "alpha_range": null,
+      "bbox": [
+        110,
+        113,
+        401,
+        398
+      ],
+      "bbox_ratio": [
+        0.57031,
+        0.55859
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.5719,
+        0.5594
+      ],
+      "safe_zone": "LOGO 外接矩形对角线 = 0.8×512 安全圆直径，scale=0.8095"
+    },
+    {
+      "name": "android/ic_launcher_foreground-432.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\android\\ic_launcher_foreground-432.png",
+      "kind": "png",
+      "width": 432,
+      "height": 432,
+      "mode": "RGBA",
+      "sha256": "07cf4d8889b10b9a8d70e51ec2853b934f2f4ebe1f84c54e8a969a2f1c78eb89",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_range": "0..255",
+      "bbox": [
+        83,
+        86,
+        348,
+        345
+      ],
+      "bbox_ratio": [
+        0.61574,
+        0.60185
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "transparent（alpha 0）",
+      "corner_rgb_under_alpha": "#FFE600",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.61111,
+        0.59776
+      ],
+      "safe_zone": "LOGO 外接矩形最长边 ≤ 432×66/108=264px，scale=0.8650"
+    },
+    {
+      "name": "android/ic_launcher-432-preview.png",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\android\\ic_launcher-432-preview.png",
+      "kind": "png",
+      "width": 432,
+      "height": 432,
+      "mode": "RGB",
+      "sha256": "f546b4e0e1a3049cacb338bb1ed79ecf70cc490bc11568c525cecc6e34f4bc51",
+      "alpha_range": null,
+      "bbox": [
+        84,
+        87,
+        347,
+        344
+      ],
+      "bbox_ratio": [
+        0.61111,
+        0.59722
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "bbox_ratio_geometry": [
+        0.61111,
+        0.59776
+      ],
+      "safe_zone": "adaptive 前景白底合成预览"
+    },
+    {
+      "name": "favicon.ico",
+      "path": "F:\\Documents\\Trae-CN\\temp_20261119_02\\assets\\brand\\icons\\windows\\tapin.ico",
+      "kind": "ico",
+      "frames": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "e2a5067cda04e59d350e3c36321426c54ee0daf1d1791be72ac274b3dc3b42d6",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "alpha_range": "255..255（无透明）",
+      "bbox": [
+        40,
+        45,
+        220,
+        221
+      ],
+      "bbox_ratio": [
+        0.70703,
+        0.69141
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "每个尺寸独立 8x 超采样 + BOX，PNG 压缩帧",
+      "background_color": "#FFFFFF"
+    }
+  ],
+  "android_products": [
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\drawable\\ic_launcher_foreground.xml",
+      "sha256": "878f88b577023ec0c48ed61b625cf9b48701d464c05d16da8db4768cb5b0870c",
+      "kind": "xml"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\values\\ic_launcher_background.xml",
+      "sha256": "a66ff6dac596df78a17891e7973764195a2132f47bb72a10b71297f1413f2a53",
+      "kind": "xml"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-anydpi-v26\\ic_launcher.xml",
+      "sha256": "e071a8516287e0bacccc1a14a62502f3e1eda8360b2aad3c88c390ccbfa77122",
+      "kind": "xml"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-anydpi-v26\\ic_launcher_round.xml",
+      "sha256": "e071a8516287e0bacccc1a14a62502f3e1eda8360b2aad3c88c390ccbfa77122",
+      "kind": "xml"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "sha256": "3cfcdbac0311ef562bd98f45c8a7df62606154df176cc47103b84b525e6db92d",
+      "width": 48,
+      "height": 48,
+      "mode": "RGB",
+      "alpha_range": null,
+      "bbox": [
+        7,
+        8,
+        40,
+        41
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.70833
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白底方形，标准留白（与原件同构图）"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png",
+      "sha256": "a005f9a5db79caa725d83b3b1c6a04f2c39276dbc37862a65e8a163424d20c30",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_range": "0..255",
+      "bbox": [
+        0,
+        0,
+        47,
+        47
+      ],
+      "bbox_ratio": [
+        1.0,
+        1.0
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "transparent（alpha 0）",
+      "corner_rgb_under_alpha": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白色圆形底，圆外 alpha=0；LOGO 对角线 = 0.86×画布"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "sha256": "0c3da0c36bce1dd1eec7011f82c2c6fe341c2a2fdaf82edea5ef5b4ce6dc63a0",
+      "width": 72,
+      "height": 72,
+      "mode": "RGB",
+      "alpha_range": null,
+      "bbox": [
+        11,
+        13,
+        61,
+        61
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.68056
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白底方形，标准留白（与原件同构图）"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png",
+      "sha256": "79139f0f15e07e21d214bd4fdaecd75dda671dbd9f5f688ae51f956a6d66c8a2",
+      "width": 72,
+      "height": 72,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_range": "0..255",
+      "bbox": [
+        0,
+        0,
+        71,
+        71
+      ],
+      "bbox_ratio": [
+        1.0,
+        1.0
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "transparent（alpha 0）",
+      "corner_rgb_under_alpha": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白色圆形底，圆外 alpha=0；LOGO 对角线 = 0.86×画布"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "sha256": "1f4798da71c14f1ac80653d20c5937baa0968824545689666e457cc9a06dc846",
+      "width": 96,
+      "height": 96,
+      "mode": "RGB",
+      "alpha_range": null,
+      "bbox": [
+        15,
+        17,
+        82,
+        82
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.6875
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白底方形，标准留白（与原件同构图）"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png",
+      "sha256": "19271c4255680999ea97d1aa8a667584dddac2d191b9cf92c15f9ae81cba89d4",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_range": "0..255",
+      "bbox": [
+        0,
+        0,
+        95,
+        95
+      ],
+      "bbox_ratio": [
+        1.0,
+        1.0
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "transparent（alpha 0）",
+      "corner_rgb_under_alpha": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白色圆形底，圆外 alpha=0；LOGO 对角线 = 0.86×画布"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "sha256": "4c51c0b3f2df75e338c25d987fa7e14eb354d28a5661ddec252a79e33c795cc3",
+      "width": 144,
+      "height": 144,
+      "mode": "RGB",
+      "alpha_range": null,
+      "bbox": [
+        22,
+        25,
+        123,
+        124
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.69444
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白底方形，标准留白（与原件同构图）"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png",
+      "sha256": "bbeadefb6462b35f1c5043d6d732e198ff9d5197c13f66a36365ad774c0456bf",
+      "width": 144,
+      "height": 144,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_range": "0..255",
+      "bbox": [
+        0,
+        0,
+        143,
+        143
+      ],
+      "bbox_ratio": [
+        1.0,
+        1.0
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "transparent（alpha 0）",
+      "corner_rgb_under_alpha": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白色圆形底，圆外 alpha=0；LOGO 对角线 = 0.86×画布"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "sha256": "d92a8c010d108e2464b46c84ea9f9688169f27a523d42edb6b02b0a14bbcffa2",
+      "width": 192,
+      "height": 192,
+      "mode": "RGB",
+      "alpha_range": null,
+      "bbox": [
+        30,
+        34,
+        165,
+        165
+      ],
+      "bbox_ratio": [
+        0.70833,
+        0.6875
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白底方形，标准留白（与原件同构图）"
+    },
+    {
+      "name": "apps\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "sha256": "ae747a507ad58b1f4c080c84710477d1311d896b158aa0644a209898da35b6f5",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_range": "0..255",
+      "bbox": [
+        0,
+        0,
+        191,
+        191
+      ],
+      "bbox_ratio": [
+        1.0,
+        1.0
+      ],
+      "logo_dominant_color": "#FFE600",
+      "corner_color": "transparent（alpha 0）",
+      "corner_rgb_under_alpha": "#FFFFFF",
+      "method": "8x 超采样 + BOX 面积平均抗锯齿下采样（矢量多边形）",
+      "safe_zone": "白色圆形底，圆外 alpha=0；LOGO 对角线 = 0.86×画布"
+    }
+  ],
+  "integration": {
+    "web_public": [
+      "apps\\web\\public\\favicon.ico",
+      "apps\\web\\public\\icons\\favicon-16x16.png",
+      "apps\\web\\public\\icons\\favicon-32x32.png",
+      "apps\\web\\public\\icons\\favicon-48x48.png",
+      "apps\\web\\public\\apple-touch-icon.png",
+      "apps\\web\\public\\icons\\icon-192.png",
+      "apps\\web\\public\\icons\\icon-512.png",
+      "apps\\web\\public\\icons\\maskable-512.png",
+      "apps\\web\\public\\icons\\icon-1024.png"
+    ],
+    "android_res": [
+      "apps\\android\\app\\src\\main\\res\\drawable\\ic_launcher_foreground.xml",
+      "apps\\android\\app\\src\\main\\res\\values\\ic_launcher_background.xml",
+      "apps\\android\\app\\src\\main\\res\\mipmap-anydpi-v26\\ic_launcher.xml",
+      "apps\\android\\app\\src\\main\\res\\mipmap-anydpi-v26\\ic_launcher_round.xml",
+      "apps\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "apps\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png"
+    ]
+  },
+  "standard_whitespace": {
+    "note": "标准图标沿用原件 300x300 画布比例，不重新居中/裁切",
+    "source_bbox_ratio": [
+      0.70647,
+      0.69107
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅供系统分享面板读取导出的备份文件，只暴露应用内部缓存目录。 -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="tapin_cache" path="." />
+</paths>

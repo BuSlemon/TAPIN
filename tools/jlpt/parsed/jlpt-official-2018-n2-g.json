@@ -1,0 +1,590 @@
+{
+  "source_id": "jlpt-official-2018-n2-g",
+  "material_id": "jlpt-official-2018-n2-g",
+  "level": "N2",
+  "year": 2018,
+  "section": "g",
+  "parsed_at": "2026-11-20T04:37:37+00:00",
+  "pages": 6,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-33",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 33,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "卒業論文がなかなか書けなくて、一時は（）かけたが、何とか今日無事に提出することができた。",
+      "options": [
+        "あきらめ",
+        "あきらめて",
+        "あきらめる",
+        "あきらめた"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-34",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 34,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "子どものころ、母（）作ったハンバーグが大好きで、よく作ってもらった。",
+      "options": [
+        "の",
+        "との",
+        "によって",
+        "にとって"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-35",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 35,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "多様な情報があふれる現代社会（）、大切なのは、膨大な情報の中から、自分に必要な情報を選ぶ力である。",
+      "options": [
+        "に加えて",
+        "において",
+        "を基にして",
+        "を込めて"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-36",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 36,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "作文が得意な友達に「どうやったらうまくなれるの？」と聞いたら、「たくさん書けば（ ）うまくなるよ。」と言われた。",
+      "options": [
+        "必ずしも",
+        "たとえ",
+        "そのうち",
+        "さっき"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-37",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 37,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "看護師の仕事は夜勤もあって大変だが、自分でこの仕事を選んだ（）、がんばって続けたいと思う。",
+      "options": [
+        "以上",
+        "とたん",
+        "あげくに",
+        "かのようで"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-38",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 38,
+      "page": 1,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（内線電話で）山田「はい、山田です。」木村「受付の木村ですが、Ｘ社の中川様が（ ）。」山田「わかりました。すぐ行きます。」",
+      "options": [
+        "伺いました",
+        "お目にかかりました",
+        "ございました",
+        "お越しになりました"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-39",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 39,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "人は一生のうちどのくらい寝ているのでしょうか。仮に一日８時間寝て、８０歳まで生きる（ ）。すると、睡眠時間は約２３３,６００時間で、約２７年寝ている計算になります。",
+      "options": [
+        "となりました",
+        "とします",
+        "とされていました",
+        "と見られます"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-40",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 40,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "夢を語る（）誰でもできるが、実現させるのは簡単なことではない。",
+      "options": [
+        "だけでは",
+        "だけなら",
+        "ためしか",
+        "ためには"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-41",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 41,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（説明書で）エアコンを掃除するときは、安全上、必ずコンセントを（ ）してください。",
+      "options": [
+        "抜いたことを",
+        "抜いたことが",
+        "抜いてからに",
+        "抜いてからは"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-42",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 42,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私はスピーチが苦手なのに、今度友達の結婚パーティーでスピーチを（）、困っている。",
+      "options": [
+        "しにくくて",
+        "してほしくて",
+        "させてみたくて",
+        "することになってしまって"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-43",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 43,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "せっかく、夕日がきれいなことで有名なＡ海岸に来たのに、急に雨が降り出した。どうも夕日は（ ）。",
+      "options": [
+        "見えてもしかたない",
+        "見られないことだった",
+        "見られそうにない",
+        "見えないことがあった"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p7-44",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 7,
+      "number": 44,
+      "page": 2,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "山川「中村くん、毎日ジョギング（）？」中村「うん、そうなんだよ。」山川「実は、ぼくもなんだよ。走るっていいよね。」",
+      "options": [
+        "しない",
+        "しててもいい",
+        "しちゃえば",
+        "してるんだって"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p8-45",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 8,
+      "number": 45,
+      "page": 3,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "結婚生活を送る★、相手への思いやりの気持ちを持つことだと思う。",
+      "options": [
+        "うえで",
+        "といえば",
+        "大切か",
+        "何が"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p8-46",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 8,
+      "number": 46,
+      "page": 3,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "就職したときに★とうとう壊れたので、買い換えることにした。",
+      "options": [
+        "ずっと",
+        "買って以来",
+        "かばんが",
+        "使っていた"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p8-47",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 8,
+      "number": 47,
+      "page": 3,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "登山には不思議な魅力がある。登っているときはこんなに★ なぜかまた登りたくなる。",
+      "options": [
+        "思うのに",
+        "二度としたくないと",
+        "苦しいことは",
+        "山を下りて何日かすると"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p8-48",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 8,
+      "number": 48,
+      "page": 4,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "彫刻家川村たけるが作る動物の彫刻作品は、形はシンプル★ 生命力にあふれている。",
+      "options": [
+        "動き出し",
+        "そうな",
+        "ながら",
+        "今にも"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p8-49",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 8,
+      "number": 49,
+      "page": 4,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "ビジネスで成功できる人とできない人との違いは、どんなに大変な状況でもあきらめずに ★ と思う。",
+      "options": [
+        "かどうか",
+        "取り組める",
+        "にある",
+        "最後まで"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p9-50",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 9,
+      "number": 50,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n2-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "ご存じなわけだ",
+        "ご存じだろうか",
+        "ご存じのようだ",
+        "ご存じだからだろう"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p9-51",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 9,
+      "number": 51,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n2-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "それに",
+        "しかし",
+        "または",
+        "それどころか"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p9-52",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 9,
+      "number": 52,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n2-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "作成者が理解したのは",
+        "日本で考えられたのが",
+        "ここに生み出したのは",
+        "こうして生まれたのが"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p9-53",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 9,
+      "number": 53,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n2-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "使用されている",
+        "使用した点だ",
+        "使用していける",
+        "使用したいものだ"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n2-g-p9-54",
+      "material_id": "jlpt-official-2018-n2-g",
+      "level": "N2",
+      "section": "g",
+      "problem": 9,
+      "number": 54,
+      "page": 6,
+      "passage_id": "psg-jlpt-official-2018-n2-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "結果として表れるかもしれない",
+        "結果のはずだった",
+        "結果に違いない",
+        "結果でなければならなかった"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "psg-jlpt-official-2018-n2-g-001",
+      "text": "入る最もよいものを、１・２・３・４から一つ選びなさい。以下は、雑誌のコラムである。日本発のトイレマーク公衆トイレの入り口に描かれている男女の絵のマーク。そのマークがあれば、文字で「トイレ」と書かれていなくても、そこがトイレであることがわかる。世界のあちこちで使われているこのトイレマークが実は日本で生まれたものだということを 。トイレマークが生まれたのは、１９６４年の東京オリンピックがきっかけだ。この東京オリンピックは、アルファベットを使わない国での初めての開催であったため、特に問題になったのが、言葉の壁だった。当時、日本国内の案内板は「お手洗い」などと日本語で書かれているものがほとんどだった。 、それでは世界９０数か国から来日する選手たちに理解してもらえない。かといって、参加国すべての国の言葉で書くわけにもいかない。そこで、案内板作成者たちは、あらゆる国の選手が理解できるよう、絵で表すことを考えた。 、トイレマークなのだ。そのほかにも、食堂、シャワー、公衆電話等の施設や設備を表すマークや、水泳、バレーボール等の競技を表すマークも作られた。競技を表すマークは、この東京オリンピックで初めて全面的に導入され、高い評価を受けた。そして、その後のオリンピックでもデザインを変えながら毎回 。トイレマークに代表されるように、東京オリンピックをきっかけに日本で生まれたマークが、言葉の壁を越え、今や新たなコミュニケーション手段として、世界に広がっている。それは、あらゆる人にわかりやすくという思いが世界に届いた 。",
+      "page": 6,
+      "problem": 9
+    }
+  ],
+  "warnings": [],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 22,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 22,
+      "has_text": true
+    },
+    {
+      "page": 3,
+      "rows": 20,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 6,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 21,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 14,
+      "has_text": true
+    }
+  ]
+}

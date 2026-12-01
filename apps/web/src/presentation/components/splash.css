@@ -1,0 +1,35 @@
+/* 启动页覆盖层。
+ *
+ * 几何全部由 SplashIntro.tsx 的 SVG 驱动，这里只负责铺满视口与激活期拦截误点。
+ * 不压制、也不重排页面自身的入场动画：覆盖层下方就是按原方式渲染的真实首页。
+ */
+
+.t-splash {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh; /* 移动端地址栏收放时仍铺满可视区 */
+  z-index: var(--t-z-splash, 120); /* 高于 --t-z-toast(95)，覆盖层必须在最上层 */
+  background: var(--boot-bg);
+  overflow: hidden;
+  /* 激活期拦截误点；覆盖层卸载后自然恢复页面交互 */
+  pointer-events: auto;
+}
+
+.t-splash__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 斜缝始终是最高图层（DOM 中最后一个 path），淡出时只改透明度 */
+.t-splash__seam {
+  will-change: opacity;
+}
+
+/* 真实页面独立淡入：1770ms（947ms 起写入，2217ms 卸载时约 0.98；
+   剩余 0.5s 由 JS 在 .t-app 上行内过渡收尾），结束后变量与标记均被清理。 */
+html[data-splash-state='playing'] .t-app {
+  opacity: var(--tapin-page-fade, 1);
+}

@@ -1,0 +1,73 @@
+{
+  "steps": [
+    {
+      "name": "early-settle",
+      "data": {
+        "total0": 8,
+        "path": "result",
+        "totalCount": 1,
+        "correct": 1,
+        "grade": "SSS",
+        "score": 100,
+        "text": "SSS FULL COMBO! 自由学习 正确率 100% 连击 1 分数 1,000,000 PERFECT 1 GREAT 0 GOOD 0 MISS 0 第一局自由练习成绩，下次显示进步幅度 本次 1 词 · 新词 1（对 1） · +170 EXP 再来一次 返回首页"
+      }
+    },
+    {
+      "name": "trim",
+      "data": {
+        "beforeTrim": 8,
+        "afterTrim": 3
+      }
+    },
+    {
+      "name": "only-new",
+      "data": {
+        "total": 3,
+        "allNew": true,
+        "title": "只学新词"
+      }
+    },
+    {
+      "name": "en-home",
+      "data": {
+        "primary": "新词探索",
+        "topics": [
+          "高考英语",
+          "CET-4 四级",
+          "CET-6 六级",
+          "TEM-4 专四",
+          "TEM-8 专八",
+          "考研英语",
+          "IELTS 雅思",
+          "TOEFL 托福"
+        ],
+        "missing": [
+          "日常生活",
+          "外贸",
+          "旅游",
+          "职场",
+          "购物",
+          "餐饮",
+          "科技",
+          "娱乐",
+          "文化",
+          "学术"
+        ],
+        "total": 9
+      }
+    },
+    {
+      "name": "migrate",
+      "data": {
+        "schema": 2,
+        "dailyMood": true,
+        "freeStats": true,
+        "interest": true,
+        "recLog": true,
+        "prefs": true,
+        "errors": 0
+      }
+    }
+  ],
+  "errors": []
+}

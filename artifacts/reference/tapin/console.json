@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "steps": [
+    "shot T01-home.png",
+    "shot T02-home-hover.png",
+    "shot T03-home-pressed.png",
+    "shot T04-dict.png",
+    "shot T05-dict-words.png",
+    "shot T06-dict-detail.png",
+    "shot T07-study-question.png",
+    "shot T08-option-pressed.png",
+    "shot T09-explain.png",
+    "shot T10-combo-3.png",
+    "shot T10-combo-5.png",
+    "shot T11-result-reveal.png",
+    "shot T12-result.png",
+    "result text: D | 重新学习 | 正确率 | 10% | 连击 | 1 | 分数 | 96,600 | PERFECT | 1 | GREAT | 0 | GOOD | 0 | MISS | 9 | 第一局正式成绩，下次显示进步幅度 | 本次 10 词 · 新词 10（对 1） · +12 EXP | 错词 9 个 · 单独复习 | › | 再来一次 | 返回首页",
+    "shot T13-profile.png",
+    "shot T14-ai.png",
+    "video F:\\Documents\\Trae-CN\\temp_20261119_02\\artifacts\\reference\\video\\tapin-flow.webm"
+  ]
+}

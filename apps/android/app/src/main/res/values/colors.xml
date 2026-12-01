@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知 RemoteViews 配色：日间与设计系统 Token 对齐，夜间单独覆盖。 -->
+<resources>
+    <!-- 信息栏 / 交互栏：有色半透明底块，叠在系统通知表面上 -->
+    <color name="notif_info_bg">#E6E6F4FF</color>
+    <color name="notif_action_bg">#D9FFF9C4</color>
+    <color name="notif_option_bg">#FAFAFA</color>
+    <color name="notif_option_line">#E0E0E0</color>
+    <color name="notif_ink">#333333</color>
+    <color name="notif_ink_2">#666666</color>
+    <color name="notif_ink_3">#717171</color>
+    <color name="notif_brand">#FFEB3B</color>
+    <color name="notif_on_brand">#333333</color>
+    <color name="notif_ripple">#1FFFEB3B</color>
+    <color name="notif_ripple_on_brand">#33000000</color>
+    <color name="notif_correct_ink">#064B28</color>
+    <color name="notif_correct_bg">#EDFFF5</color>
+    <color name="notif_correct_line">#BDFFD3</color>
+    <color name="notif_wrong_ink">#7A1F1F</color>
+    <color name="notif_wrong_bg">#FFDBDB</color>
+    <color name="notif_wrong_line">#FFB3B3</color>
+</resources>

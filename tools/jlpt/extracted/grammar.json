@@ -1,0 +1,1987 @@
+{
+ "generated_at": "2026-11-20T04:55:19+00:00",
+ "bank_size": 37,
+ "occurrences": [
+  {
+   "grammar_id": "te-iru",
+   "name": "～ている",
+   "patterns": [
+    "ています",
+    "ている"
+   ],
+   "level": "N5",
+   "count": 78,
+   "questions": 78,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-26",
+    "q-jlpt-official-2018-n1-g-p5-28",
+    "q-jlpt-official-2018-n1-g-p5-30",
+    "q-jlpt-official-2018-n1-g-p6-40",
+    "q-jlpt-official-2018-n1-r-p8-47",
+    "q-jlpt-official-2018-n1-r-p8-49",
+    "q-jlpt-official-2018-n1-r-p9-50",
+    "q-jlpt-official-2018-n1-r-p9-52",
+    "q-jlpt-official-2018-n1-r-p9-53",
+    "q-jlpt-official-2018-n1-r-p9-56",
+    "q-jlpt-official-2018-n1-r-p9-57",
+    "q-jlpt-official-2018-n1-r-p10-59",
+    "q-jlpt-official-2018-n1-r-p11-63",
+    "q-jlpt-official-2018-n1-r-p11-64",
+    "q-jlpt-official-2018-n1-r-p12-65",
+    "q-jlpt-official-2018-n1-r-p12-66",
+    "q-jlpt-official-2018-n1-r-p12-67",
+    "q-jlpt-official-2018-n1-r-p13-69",
+    "q-jlpt-official-2018-n1-r-p13-70",
+    "q-jlpt-official-2018-n1-v-p1-3",
+    "q-jlpt-official-2018-n1-v-p2-12",
+    "q-jlpt-official-2018-n1-v-p3-18",
+    "q-jlpt-official-2018-n2-g-p7-39",
+    "q-jlpt-official-2018-n2-g-p7-42",
+    "q-jlpt-official-2018-n2-g-p8-47",
+    "q-jlpt-official-2018-n2-g-p8-48",
+    "q-jlpt-official-2018-n2-g-p9-53",
+    "q-jlpt-official-2018-n2-r-p10-57",
+    "q-jlpt-official-2018-n2-r-p10-58",
+    "q-jlpt-official-2018-n2-r-p11-60"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g",
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n1-v",
+    "jlpt-official-2018-n2-g",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n2-v",
+    "jlpt-official-2018-n3-g",
+    "jlpt-official-2018-n3-r",
+    "jlpt-official-2018-n3-v",
+    "jlpt-official-2018-n4-g",
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n4-v",
+    "jlpt-official-2018-n5-r"
+   ],
+   "levels": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "context_fill",
+    "grammar_fill",
+    "kanji_reading",
+    "orthography",
+    "paraphrase",
+    "reading",
+    "sentence_order",
+    "text_grammar",
+    "usage"
+   ]
+  },
+  {
+   "grammar_id": "kara",
+   "name": "～から",
+   "patterns": [
+    "から"
+   ],
+   "level": "N5",
+   "count": 71,
+   "questions": 71,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-27",
+    "q-jlpt-official-2018-n1-r-p8-46",
+    "q-jlpt-official-2018-n1-r-p8-47",
+    "q-jlpt-official-2018-n1-r-p8-48",
+    "q-jlpt-official-2018-n1-r-p9-50",
+    "q-jlpt-official-2018-n1-r-p9-53",
+    "q-jlpt-official-2018-n1-r-p9-56",
+    "q-jlpt-official-2018-n1-r-p9-57",
+    "q-jlpt-official-2018-n1-r-p10-59",
+    "q-jlpt-official-2018-n1-r-p11-63",
+    "q-jlpt-official-2018-n1-r-p11-64",
+    "q-jlpt-official-2018-n1-r-p12-65",
+    "q-jlpt-official-2018-n1-r-p13-69",
+    "q-jlpt-official-2018-n1-v-p2-12",
+    "q-jlpt-official-2018-n1-v-p2-13",
+    "q-jlpt-official-2018-n1-v-p3-14",
+    "q-jlpt-official-2018-n1-v-p3-17",
+    "q-jlpt-official-2018-n1-v-p4-20",
+    "q-jlpt-official-2018-n2-g-p7-35",
+    "q-jlpt-official-2018-n2-g-p7-41",
+    "q-jlpt-official-2018-n2-r-p10-55",
+    "q-jlpt-official-2018-n2-r-p10-58",
+    "q-jlpt-official-2018-n2-r-p11-60",
+    "q-jlpt-official-2018-n2-r-p11-63",
+    "q-jlpt-official-2018-n2-r-p11-66",
+    "q-jlpt-official-2018-n2-r-p12-69",
+    "q-jlpt-official-2018-n2-r-p13-71",
+    "q-jlpt-official-2018-n2-r-p13-72",
+    "q-jlpt-official-2018-n2-r-p14-74",
+    "q-jlpt-official-2018-n2-v-p4-17"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g",
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n1-v",
+    "jlpt-official-2018-n2-g",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n2-v",
+    "jlpt-official-2018-n3-g",
+    "jlpt-official-2018-n3-r",
+    "jlpt-official-2018-n3-v",
+    "jlpt-official-2018-n4-g",
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n4-v",
+    "jlpt-official-2018-n5-g",
+    "jlpt-official-2018-n5-r",
+    "jlpt-official-2018-n5-v"
+   ],
+   "levels": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "context_fill",
+    "grammar_fill",
+    "kanji_reading",
+    "paraphrase",
+    "reading",
+    "sentence_order",
+    "usage"
+   ]
+  },
+  {
+   "grammar_id": "node",
+   "name": "～ので",
+   "patterns": [
+    "ので"
+   ],
+   "level": "N4",
+   "count": 54,
+   "questions": 54,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-30",
+    "q-jlpt-official-2018-n1-g-p5-31",
+    "q-jlpt-official-2018-n1-g-p5-33",
+    "q-jlpt-official-2018-n1-r-p8-46",
+    "q-jlpt-official-2018-n1-r-p8-47",
+    "q-jlpt-official-2018-n1-r-p8-48",
+    "q-jlpt-official-2018-n1-r-p9-50",
+    "q-jlpt-official-2018-n1-r-p9-53",
+    "q-jlpt-official-2018-n1-r-p9-56",
+    "q-jlpt-official-2018-n1-r-p10-59",
+    "q-jlpt-official-2018-n1-r-p12-65",
+    "q-jlpt-official-2018-n1-r-p13-69",
+    "q-jlpt-official-2018-n1-v-p2-12",
+    "q-jlpt-official-2018-n1-v-p4-21",
+    "q-jlpt-official-2018-n2-g-p7-39",
+    "q-jlpt-official-2018-n2-g-p8-46",
+    "q-jlpt-official-2018-n2-r-p10-55",
+    "q-jlpt-official-2018-n2-r-p10-59",
+    "q-jlpt-official-2018-n2-r-p11-60",
+    "q-jlpt-official-2018-n2-r-p11-61",
+    "q-jlpt-official-2018-n2-r-p11-63",
+    "q-jlpt-official-2018-n2-r-p12-69",
+    "q-jlpt-official-2018-n2-r-p13-71",
+    "q-jlpt-official-2018-n2-v-p3-15",
+    "q-jlpt-official-2018-n2-v-p4-18",
+    "q-jlpt-official-2018-n2-v-p4-20",
+    "q-jlpt-official-2018-n2-v-p6-29",
+    "q-jlpt-official-2018-n2-v-p6-30",
+    "q-jlpt-official-2018-n2-v-p6-31",
+    "q-jlpt-official-2018-n3-g-p1-6"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g",
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n1-v",
+    "jlpt-official-2018-n2-g",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n2-v",
+    "jlpt-official-2018-n3-g",
+    "jlpt-official-2018-n3-r",
+    "jlpt-official-2018-n3-v",
+    "jlpt-official-2018-n4-g",
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n4-v",
+    "jlpt-official-2018-n5-g"
+   ],
+   "levels": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "context_fill",
+    "grammar_fill",
+    "reading",
+    "sentence_order",
+    "usage"
+   ]
+  },
+  {
+   "grammar_id": "te-kudasai",
+   "name": "～てください",
+   "patterns": [
+    "てください"
+   ],
+   "level": "N5",
+   "count": 17,
+   "questions": 17,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-41",
+    "q-jlpt-official-2018-n2-r-p10-56",
+    "q-jlpt-official-2018-n3-r-p4-24",
+    "q-jlpt-official-2018-n3-r-p6-34",
+    "q-jlpt-official-2018-n3-v-p5-32",
+    "q-jlpt-official-2018-n4-r-p4-26",
+    "q-jlpt-official-2018-n4-v-p1-4",
+    "q-jlpt-official-2018-n4-v-p2-14",
+    "q-jlpt-official-2018-n4-v-p3-18",
+    "q-jlpt-official-2018-n4-v-p3-19",
+    "q-jlpt-official-2018-n4-v-p5-32",
+    "q-jlpt-official-2018-n5-g-p2-17",
+    "q-jlpt-official-2018-n5-g-p3-23",
+    "q-jlpt-official-2018-n5-r-p4-28",
+    "q-jlpt-official-2018-n5-v-p1-2",
+    "q-jlpt-official-2018-n5-v-p1-11",
+    "q-jlpt-official-2018-n5-v-p2-16"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n3-r",
+    "jlpt-official-2018-n3-v",
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n4-v",
+    "jlpt-official-2018-n5-g",
+    "jlpt-official-2018-n5-r",
+    "jlpt-official-2018-n5-v"
+   ],
+   "levels": [
+    "N2",
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "context_fill",
+    "grammar_fill",
+    "kanji_reading",
+    "reading",
+    "sentence_order",
+    "text_grammar",
+    "usage"
+   ]
+  },
+  {
+   "grammar_id": "sou-da-youtai",
+   "name": "～そうだ（様態）",
+   "patterns": [
+    "そうだ",
+    "そうです"
+   ],
+   "level": "N4",
+   "count": 16,
+   "questions": 16,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-32",
+    "q-jlpt-official-2018-n1-g-p6-36",
+    "q-jlpt-official-2018-n1-r-p9-53",
+    "q-jlpt-official-2018-n1-r-p11-63",
+    "q-jlpt-official-2018-n1-v-p4-25",
+    "q-jlpt-official-2018-n2-r-p12-69",
+    "q-jlpt-official-2018-n3-g-p1-12",
+    "q-jlpt-official-2018-n3-g-p1-13",
+    "q-jlpt-official-2018-n3-g-p2-14",
+    "q-jlpt-official-2018-n3-r-p4-27",
+    "q-jlpt-official-2018-n3-r-p6-34",
+    "q-jlpt-official-2018-n4-g-p1-14",
+    "q-jlpt-official-2018-n4-r-p4-29",
+    "q-jlpt-official-2018-n4-r-p5-30",
+    "q-jlpt-official-2018-n4-v-p5-31",
+    "q-jlpt-official-2018-n5-g-p1-10"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g",
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n1-v",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n3-g",
+    "jlpt-official-2018-n3-r",
+    "jlpt-official-2018-n4-g",
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n4-v",
+    "jlpt-official-2018-n5-g"
+   ],
+   "levels": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "grammar_fill",
+    "reading",
+    "sentence_order",
+    "usage"
+   ]
+  },
+  {
+   "grammar_id": "te-shimau",
+   "name": "～てしまう",
+   "patterns": [
+    "てしまう",
+    "てしまった"
+   ],
+   "level": "N4",
+   "count": 15,
+   "questions": 15,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p8-46",
+    "q-jlpt-official-2018-n1-r-p9-56",
+    "q-jlpt-official-2018-n1-r-p10-59",
+    "q-jlpt-official-2018-n1-r-p12-65",
+    "q-jlpt-official-2018-n1-v-p1-5",
+    "q-jlpt-official-2018-n2-r-p12-69",
+    "q-jlpt-official-2018-n2-v-p4-17",
+    "q-jlpt-official-2018-n3-g-p1-3",
+    "q-jlpt-official-2018-n3-r-p4-25",
+    "q-jlpt-official-2018-n3-r-p4-26",
+    "q-jlpt-official-2018-n3-r-p5-28",
+    "q-jlpt-official-2018-n3-r-p5-31",
+    "q-jlpt-official-2018-n3-r-p6-34",
+    "q-jlpt-official-2018-n3-v-p3-20",
+    "q-jlpt-official-2018-n3-v-p5-35"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n1-v",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n2-v",
+    "jlpt-official-2018-n3-g",
+    "jlpt-official-2018-n3-r",
+    "jlpt-official-2018-n3-v"
+   ],
+   "levels": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "types": [
+    "context_fill",
+    "grammar_fill",
+    "kanji_reading",
+    "reading",
+    "usage"
+   ]
+  },
+  {
+   "grammar_id": "nakereba",
+   "name": "～なければならない",
+   "patterns": [
+    "なければならない"
+   ],
+   "level": "N4",
+   "count": 6,
+   "questions": 6,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p9-50",
+    "q-jlpt-official-2018-n1-r-p9-56",
+    "q-jlpt-official-2018-n1-r-p10-59",
+    "q-jlpt-official-2018-n1-r-p13-70",
+    "q-jlpt-official-2018-n3-r-p4-24",
+    "q-jlpt-official-2018-n3-r-p7-39"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n3-r"
+   ],
+   "levels": [
+    "N1",
+    "N3"
+   ],
+   "types": [
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "you-ni-naru",
+   "name": "～ようになる",
+   "patterns": [
+    "ようになる"
+   ],
+   "level": "N4",
+   "count": 5,
+   "questions": 5,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p8-47",
+    "q-jlpt-official-2018-n1-r-p12-65",
+    "q-jlpt-official-2018-n2-r-p10-59",
+    "q-jlpt-official-2018-n2-r-p11-66",
+    "q-jlpt-official-2018-n2-r-p14-75"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-r"
+   ],
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "types": [
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "nagara",
+   "name": "～ながら",
+   "patterns": [
+    "ながら"
+   ],
+   "level": "N4",
+   "count": 4,
+   "questions": 4,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p10-59",
+    "q-jlpt-official-2018-n2-r-p11-66",
+    "q-jlpt-official-2018-n4-r-p5-30",
+    "q-jlpt-official-2018-n5-g-p1-13"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n5-g"
+   ],
+   "levels": [
+    "N1",
+    "N2",
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "grammar_fill",
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "koto-ga-aru",
+   "name": "～ことがある",
+   "patterns": [
+    "ことがある"
+   ],
+   "level": "N4",
+   "count": 3,
+   "questions": 3,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p11-63",
+    "q-jlpt-official-2018-n3-r-p5-28",
+    "q-jlpt-official-2018-n3-r-p6-34"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n3-r"
+   ],
+   "levels": [
+    "N1",
+    "N3"
+   ],
+   "types": [
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "uchi-ni",
+   "name": "～うちに",
+   "patterns": [
+    "うちに"
+   ],
+   "level": "N3",
+   "count": 2,
+   "questions": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-34",
+    "q-jlpt-official-2018-n1-r-p8-46"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g",
+    "jlpt-official-2018-n1-r"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill",
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "te-miru",
+   "name": "～てみる",
+   "patterns": [
+    "てみる",
+    "てみます"
+   ],
+   "level": "N4",
+   "count": 2,
+   "questions": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p8-46",
+    "q-jlpt-official-2018-n3-r-p6-34"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n3-r"
+   ],
+   "levels": [
+    "N1",
+    "N3"
+   ],
+   "types": [
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "ni-chigai-nai",
+   "name": "～に違いない",
+   "patterns": [
+    "に違いない",
+    "にちがいない"
+   ],
+   "level": "N2",
+   "count": 2,
+   "questions": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p9-53",
+    "q-jlpt-official-2018-n2-g-p9-54"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "types": [
+    "reading",
+    "text_grammar"
+   ]
+  },
+  {
+   "grammar_id": "te-kara",
+   "name": "～てから",
+   "patterns": [
+    "てから"
+   ],
+   "level": "N5",
+   "count": 2,
+   "questions": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-41",
+    "q-jlpt-official-2018-n4-g-p2-17"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g",
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N2",
+    "N4"
+   ],
+   "types": [
+    "grammar_fill",
+    "sentence_order"
+   ]
+  },
+  {
+   "grammar_id": "te-oku",
+   "name": "～ておく",
+   "patterns": [
+    "ておく",
+    "ておきます"
+   ],
+   "level": "N4",
+   "count": 2,
+   "questions": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-r-p10-55",
+    "q-jlpt-official-2018-n3-g-p1-11"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-r",
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N2",
+    "N3"
+   ],
+   "types": [
+    "grammar_fill",
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "naide-kudasai",
+   "name": "～ないでください",
+   "patterns": [
+    "ないでください"
+   ],
+   "level": "N5",
+   "count": 2,
+   "questions": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-v-p1-8",
+    "q-jlpt-official-2018-n5-v-p2-19"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-v",
+    "jlpt-official-2018-n5-v"
+   ],
+   "levels": [
+    "N4",
+    "N5"
+   ],
+   "types": [
+    "context_fill",
+    "kanji_reading"
+   ]
+  },
+  {
+   "grammar_id": "te-aru",
+   "name": "～てある",
+   "patterns": [
+    "てある",
+    "てあります"
+   ],
+   "level": "N4",
+   "count": 1,
+   "questions": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p9-56"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "koto-ni-naru",
+   "name": "～ことになる",
+   "patterns": [
+    "ことになる",
+    "ことになりました"
+   ],
+   "level": "N3",
+   "count": 1,
+   "questions": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-r-p10-59"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "reading"
+   ]
+  },
+  {
+   "grammar_id": "you-ni-suru",
+   "name": "～ようにする",
+   "patterns": [
+    "ようにする",
+    "ようにしています"
+   ],
+   "level": "N3",
+   "count": 1,
+   "questions": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-r-p12-69"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-r"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "reading"
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "pattern": "しかし",
+   "count": 2,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p9-51",
+    "q-jlpt-official-2018-n4-g-p3-21"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g",
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N2",
+    "N4"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "よそに",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-26"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "もっとも",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-28"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "おいでになり",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-29"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "に越したことはありません",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-30"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "次第では",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-31"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "知られては",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-32"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "なるものと思われる",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-34"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "辞めさせてもらおうかと思って",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p5-35"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "こちらにいえるとは限らない",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p7-41"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "そういう",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p7-42"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "トイレのことだ",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p7-43"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "ところがである",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n1-g-p7-44"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g"
+   ],
+   "levels": [
+    "N1"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "において",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-35"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "お越しになりました",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-38"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "とします",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-39"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "だけなら",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-40"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "することになってしまって",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-42"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "見られそうにない",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-43"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "してるんだって",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p7-44"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "こうして生まれたのが",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n2-g-p9-52"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-g"
+   ],
+   "levels": [
+    "N2"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "として",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-1"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "としたら",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "どうしても",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-3"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "行われます",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-5"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "申します",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-7"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "寝られないと",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-9"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "利用したくても",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-10"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "行ってしまいましょうか",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p1-13"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "けれども",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p3-19"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "言ってしまいました",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p3-20"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "広がって",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p3-21"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "持つのかもしれません",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n3-g-p3-22"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g"
+   ],
+   "levels": [
+    "N3"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "によって",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-5"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "だれでも",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-6"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "どうやって",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-7"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "もうすぐ",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-8"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "切るのに",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-12"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "遅れるかもしれません",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-13"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "持ってきてもらえますか",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p1-15"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "教えてもらいました",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p3-23"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "泳げるようになりました",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p3-24"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "練習したいです",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n4-g-p3-25"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g"
+   ],
+   "levels": [
+    "N4"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "は／は",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n5-g-p1-7"
+   ],
+   "materials": [
+    "jlpt-official-2018-n5-g"
+   ],
+   "levels": [
+    "N5"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "いかが",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n5-g-p1-10"
+   ],
+   "materials": [
+    "jlpt-official-2018-n5-g"
+   ],
+   "levels": [
+    "N5"
+   ],
+   "types": [
+    "grammar_fill"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  },
+  {
+   "pattern": "飲みに行きます",
+   "count": 1,
+   "question_ids": [
+    "q-jlpt-official-2018-n5-g-p3-26"
+   ],
+   "materials": [
+    "jlpt-official-2018-n5-g"
+   ],
+   "levels": [
+    "N5"
+   ],
+   "types": [
+    "text_grammar"
+   ],
+   "review_status": "pending",
+   "confidence": "C"
+  }
+ ],
+ "collocations": [
+  {
+   "noun": "筆者",
+   "particle": "に",
+   "verb": "よる",
+   "count": 8,
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "筆者による"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "考え",
+   "particle": "に",
+   "verb": "合う",
+   "count": 7,
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "考えに合う"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "言葉",
+   "particle": "が",
+   "verb": "ある",
+   "count": 3,
+   "levels": [
+    "N1",
+    "N3"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n3-r"
+   ],
+   "surfaces": [
+    "言葉があり",
+    "言葉がある"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "時間",
+   "particle": "を",
+   "verb": "かける",
+   "count": 2,
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-g",
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "時間をかけ"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "人間",
+   "particle": "と",
+   "verb": "暮らす",
+   "count": 2,
+   "levels": [
+    "N1"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r"
+   ],
+   "surfaces": [
+    "人間と暮らす"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "必要",
+   "particle": "と",
+   "verb": "する",
+   "count": 2,
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "必要とし",
+    "必要とする"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "気持ち",
+   "particle": "を",
+   "verb": "持つ",
+   "count": 2,
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-g"
+   ],
+   "surfaces": [
+    "気持ちを持っ",
+    "気持ちを持つ"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "役割",
+   "particle": "を",
+   "verb": "持つ",
+   "count": 2,
+   "levels": [
+    "N1",
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "役割を持っ"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "大学",
+   "particle": "に",
+   "verb": "行く",
+   "count": 2,
+   "levels": [
+    "N1",
+    "N5"
+   ],
+   "materials": [
+    "jlpt-official-2018-n1-r",
+    "jlpt-official-2018-n5-r"
+   ],
+   "surfaces": [
+    "大学に行き",
+    "大学に行く"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "個性",
+   "particle": "を",
+   "verb": "磨く",
+   "count": 2,
+   "levels": [
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "個性を磨く"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "必要",
+   "particle": "に",
+   "verb": "なる",
+   "count": 2,
+   "levels": [
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "必要になり",
+    "必要になる"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "誤解",
+   "particle": "が",
+   "verb": "生じる",
+   "count": 2,
+   "levels": [
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "誤解が生じ",
+    "誤解が生じる"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "ビュッフェ",
+   "particle": "に",
+   "verb": "行く",
+   "count": 2,
+   "levels": [
+    "N2"
+   ],
+   "materials": [
+    "jlpt-official-2018-n2-r"
+   ],
+   "surfaces": [
+    "ビュッフェに行き"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "食事",
+   "particle": "を",
+   "verb": "する",
+   "count": 2,
+   "levels": [
+    "N3"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-g",
+    "jlpt-official-2018-n3-v"
+   ],
+   "surfaces": [
+    "食事をし"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "電話",
+   "particle": "を",
+   "verb": "持つ",
+   "count": 2,
+   "levels": [
+    "N3"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-r"
+   ],
+   "surfaces": [
+    "電話を持っ"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "電話",
+   "particle": "に",
+   "verb": "出る",
+   "count": 2,
+   "levels": [
+    "N3"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-r"
+   ],
+   "surfaces": [
+    "電話に出"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "ポスター",
+   "particle": "を",
+   "verb": "見る",
+   "count": 2,
+   "levels": [
+    "N3"
+   ],
+   "materials": [
+    "jlpt-official-2018-n3-r"
+   ],
+   "surfaces": [
+    "ポスターを見"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "けが",
+   "particle": "を",
+   "verb": "する",
+   "count": 2,
+   "levels": [
+    "N4"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g",
+    "jlpt-official-2018-n4-v"
+   ],
+   "surfaces": [
+    "けがをし"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "アルバイト",
+   "particle": "を",
+   "verb": "する",
+   "count": 2,
+   "levels": [
+    "N4"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-g",
+    "jlpt-official-2018-n4-v"
+   ],
+   "surfaces": [
+    "アルバイトをし"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "メモ",
+   "particle": "を",
+   "verb": "読む",
+   "count": 2,
+   "levels": [
+    "N4",
+    "N5"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n5-r"
+   ],
+   "surfaces": [
+    "メモを読ん"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "さん",
+   "particle": "が",
+   "verb": "書く",
+   "count": 2,
+   "levels": [
+    "N4",
+    "N5"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-r",
+    "jlpt-official-2018-n5-r"
+   ],
+   "surfaces": [
+    "さんが書い"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  },
+  {
+   "noun": "お礼",
+   "particle": "を",
+   "verb": "言う",
+   "count": 2,
+   "levels": [
+    "N4"
+   ],
+   "materials": [
+    "jlpt-official-2018-n4-r"
+   ],
+   "surfaces": [
+    "お礼を言い"
+   ],
+   "review_status": "pending",
+   "confidence": "C",
+   "kind": "collocation"
+  }
+ ]
+}

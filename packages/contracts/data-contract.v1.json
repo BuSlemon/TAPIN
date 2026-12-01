@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-22",
+  "policy": {
+    "events": "只追加；禁止覆盖或删除历史事件",
+    "idempotency": "idempotencyKey 全局唯一；重复写入必须返回已存在事件，且不得重复入队 Outbox",
+    "timestamps": "本地存储统一使用 epoch 毫秒；跨端传输时使用 ISO-8601 UTC 字符串",
+    "change": "只增不改；破坏性变更必须升 v2 并同步更新两端契约测试"
+  },
+  "eventEnvelope": {
+    "schemaVersion": 1,
+    "userId": "local-user",
+    "required": [
+      "id",
+      "eventType",
+      "schemaVersion",
+      "userId",
+      "deviceId",
+      "sessionId",
+      "occurredAt",
+      "idempotencyKey",
+      "source"
+    ],
+    "optional": [
+      "wordId",
+      "lang",
+      "kind",
+      "type",
+      "correct",
+      "skipped",
+      "hintUsed",
+      "timeMs",
+      "masteryBefore",
+      "masteryAfter",
+      "dueAt",
+      "at",
+      "questionId",
+      "answer",
+      "correctAnswer",
+      "typeLabel"
+    ],
+    "occurredAtAlias": "at",
+    "notes": [
+      "occurredAt 为事件发生时间的规范字段名；v1 本地存储同时写 at（同值），兼容既有统计读取路径。",
+      "eventType 表示事件类型；历史 type 字段专用于题型（meaning/reverse 等），v1 禁止复用 type 表示事件类型。",
+      "sessionId 在非会话事件（通知、AI 训练）中允许为空字符串。"
+    ]
+  },
+  "eventTypes": {
+    "ANSWER_SUBMITTED": {
+      "description": "正式学习 / 复习答题",
+      "requiresSession": true,
+      "webWriters": ["apps/web/src/infrastructure/local/review.ts"],
+      "androidWriters": ["apps/android/.../data/WordRepository.kt"]
+    },
+    "EXTRA_ANSWER_SUBMITTED": {
+      "description": "EXTRA STAGE 追加题",
+      "requiresSession": true,
+      "webWriters": ["apps/web/src/infrastructure/local/review.ts"],
+      "androidWriters": ["apps/android/.../data/WordRepository.kt"]
+    },
+    "NOTIFICATION_ANSWERED": {
+      "description": "通知栏快速学习答题",
+      "requiresSession": false,
+      "webWriters": ["apps/web/src/infrastructure/local/notification.ts"],
+      "androidWriters": ["apps/android/.../data/WordRepository.kt"]
+    },
+    "AI_TRAINING_ANSWERED": {
+      "description": "AI 情景训练答题",
+      "requiresSession": false,
+      "webWriters": ["apps/web/src/infrastructure/local/ai-training.ts"],
+      "androidWriters": []
+    }
+  },
+  "entities": {
+    "progress": {
+      "web": {
+        "table": "progress",
+        "primaryKey": "wordId",
+        "indexes": ["lang", "state", "dueAt", "[lang+state]", "[lang+dueAt]"]
+      },
+      "android": {
+        "table": "progress",
+        "primaryKey": "wordId",
+        "requiredColumns": [
+          "wordId",
+          "lang",
+          "state",
+          "mastery",
+          "streak",
+          "formalAttempts",
+          "formalCorrect",
+          "formalWrong",
+          "notifAttempts",
+          "notifCorrect",
+          "notifWrong",
+          "dueAt",
+          "lastStudiedAt",
+          "hidden",
+          "starred"
+        ],
+        "indexes": []
+      }
+    },
+    "sessions": {
+      "web": {
+        "table": "sessions",
+        "primaryKey": "id",
+        "indexes": ["lang", "kind", "finishedAt", "[lang+finishedAt]"]
+      },
+      "android": {
+        "table": "sessions",
+        "primaryKey": "id",
+        "requiredColumns": [
+          "id",
+          "lang",
+          "kind",
+          "dictId",
+          "startedAt",
+          "finishedAt",
+          "status",
+          "questionCount",
+          "correctCount"
+        ],
+        "indexes": ["lang", "finishedAt"]
+      }
+    },
+    "settlements": {
+      "web": {
+        "table": "settlements",
+        "primaryKey": "id",
+        "indexes": ["sessionId", "lang", "createdAt"]
+      },
+      "android": {
+        "table": "settlements",
+        "primaryKey": "id",
+        "requiredColumns": [
+          "id",
+          "sessionId",
+          "lang",
+          "date",
+          "kind",
+          "dictId",
+          "formalScore",
+          "formalGrade",
+          "finalScore",
+          "finalGrade",
+          "correctCount",
+          "totalCount",
+          "wrongCount",
+          "skipped",
+          "hintCount",
+          "maxCombo",
+          "fullCombo",
+          "elapsedMs",
+          "expGained",
+          "extraEligible",
+          "extraSettled",
+          "settled",
+          "createdAt"
+        ],
+        "indexes": []
+      }
+    },
+    "events": {
+      "web": {
+        "table": "events",
+        "primaryKey": "id",
+        "indexes": [
+          "sessionId",
+          "wordId",
+          "lang",
+          "at",
+          "source",
+          "&idempotencyKey",
+          "eventType",
+          "deviceId"
+        ]
+      },
+      "android": {
+        "table": "events",
+        "primaryKey": "id",
+        "requiredColumns": [
+          "id",
+          "eventType",
+          "schemaVersion",
+          "userId",
+          "deviceId",
+          "sessionId",
+          "wordId",
+          "lang",
+          "kind",
+          "type",
+          "correct",
+          "skipped",
+          "hintUsed",
+          "timeMs",
+          "masteryBefore",
+          "masteryAfter",
+          "dueAt",
+          "occurredAt",
+          "at",
+          "source",
+          "idempotencyKey"
+        ],
+        "indexes": ["sessionId", "wordId", "lang", "at", "source", "eventType", "deviceId"],
+        "uniqueIndexes": [["idempotencyKey"]]
+      }
+    },
+    "sync_outbox": {
+      "web": {
+        "table": "sync_outbox",
+        "primaryKey": "eventId",
+        "indexes": ["idempotencyKey", "type", "createdAt", "sentAt"]
+      },
+      "android": {
+        "table": "sync_outbox",
+        "primaryKey": "eventId",
+        "requiredColumns": [
+          "eventId",
+          "idempotencyKey",
+          "type",
+          "createdAt",
+          "sentAt",
+          "attempts",
+          "lastError"
+        ],
+        "indexes": ["createdAt", "sentAt"],
+        "uniqueIndexes": [["idempotencyKey"]]
+      }
+    },
+    "sync_cursor": {
+      "web": {
+        "table": "sync_cursor",
+        "primaryKey": "id",
+        "indexes": []
+      },
+      "android": {
+        "table": "sync_cursor",
+        "primaryKey": "id",
+        "requiredColumns": ["id", "cursor", "updatedAt"],
+        "indexes": []
+      }
+    },
+    "notification_task": {
+      "web": {
+        "table": null,
+        "note": "Web 端通知任务保存在 state（notifCurrent / notifHistory / notifStats），不建表；原生壳由 Web 预生成任务并写入 Android 表。"
+      },
+      "android": {
+        "table": "notification_task",
+        "primaryKey": "id",
+        "requiredColumns": [
+          "id",
+          "wordId",
+          "lang",
+          "type",
+          "typeLabel",
+          "prompt",
+          "question",
+          "optionsJson",
+          "answerId",
+          "answerText",
+          "spelling",
+          "definition",
+          "createdAt",
+          "scheduledAt",
+          "status"
+        ],
+        "indexes": ["status", "scheduledAt", "wordId"]
+      }
+    },
+    "notification_reply": {
+      "web": {
+        "table": null,
+        "note": "Web 端作答直接进入事件与统计；原生壳的回复先落 Android 表，由 Web 前台恢复时幂等合并。"
+      },
+      "android": {
+        "table": "notification_reply",
+        "primaryKey": "taskId",
+        "requiredColumns": [
+          "taskId",
+          "wordId",
+          "lang",
+          "questionType",
+          "optionId",
+          "correctAnswerId",
+          "correct",
+          "shownAt",
+          "answeredAt"
+        ],
+        "indexes": ["consumedAt", "answeredAt"]
+      }
+    }
+  },
+  "knownDifferences": [
+    "设置存储：Web 使用 state.settings，Android 使用 SharedPreferences（阶段 4 再统一）。",
+    "词库规模：Web 使用构建期词库，Android 目前仅 8 条种子词（阶段 7 接入全量词库）。",
+    "通知任务与回复：Web 存于 state；Android 使用 notification_task / notification_reply 两表承接原生推送与作答回传。",
+    "同步发送与账号体系未实现（阶段 6）；sync_outbox 当前只入队不发送。",
+    "Web 历史事件可能缺少 idempotencyKey（v2 及更早数据），唯一索引自动忽略无键记录。"
+  ]
+}

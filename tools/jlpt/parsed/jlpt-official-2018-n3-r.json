@@ -1,0 +1,496 @@
+{
+  "source_id": "jlpt-official-2018-n3-r",
+  "material_id": "jlpt-official-2018-n3-r",
+  "level": "N3",
+  "year": 2018,
+  "section": "r",
+  "parsed_at": "2026-11-20T04:37:38+00:00",
+  "pages": 12,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n3-r-p4-24",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 4,
+      "number": 24,
+      "page": 1,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "最もよいものを一つえらびなさい。これは大学から学生に届いたメールである。あて先 : kinkyu@oyama-daigaku.ac.jp送信日時 : ２０１６年１２月１日７ : ００学生のみなさん現在、大雪のため、多くの公共交通機関が止まっています。そのため、午前の授業は行われません。午後の授業は、１０時までに公共交通機関が動き始めれば、いつもの通り行います。授業を行うかどうか１０時にメールでお知らせしますので、必ず確認してください。なお、クラブ活動やサークル活動なども、午前中は中止してください。大山大学 事務室このメールからわかることは何か。",
+      "options": [
+        "今日の午前の授業は、",
+        "時から始まる。",
+        "午前も午後も、今日はクラブ活動を中止しなければならない。",
+        "今日の午後の授業があるかどうか、",
+        "時に事務室からメールが届く。"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage",
+        "stem-vertical-skipped",
+        "options-incomplete"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p4-25",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 4,
+      "number": 25,
+      "page": 1,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "「携帯電話は持っていないんです。」私がそう言うと、たいていの人は驚く。「あったら便利ですよ。」と言われるが、それは私もよくわかっている。実は、私も以前、携帯電話を持っていた。しかし、いつどこにいても電話に出なければいけない気がして、それが嫌で持つのをやめてしまったのだ。すると、とても気持ちが楽になった。最近は料金が安いものもあるようだし、携帯電話がない生活には不便なこともある。それでも、私は今のままでいいと思っている。携帯電話について、「私」はどのように考えているか。",
+      "options": [
+        "時に事務室からメールが届いたら、今日の午後の授業はある。",
+        "便利だと言う人もいるが、自分はそう思わないので、今は持つつもりはない。",
+        "便利だと思うが、いつも電話を気にする生活は嫌なので、今は持つつもりはない。",
+        "持っていると便利だし、最近は料金が安くなったので、もう一度持つつもりだ。"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p4-26",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 4,
+      "number": 26,
+      "page": 2,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "「携帯電話は持っていないんです。」私がそう言うと、たいていの人は驚く。「あったら便利ですよ。」と言われるが、それは私もよくわかっている。実は、私も以前、携帯電話を持っていた。しかし、いつどこにいても電話に出なければいけない気がして、それが嫌で持つのをやめてしまったのだ。すると、とても気持ちが楽になった。最近は料金が安いものもあるようだし、携帯電話がない生活には不便なこともある。それでも、私は今のままでいいと思っている。携帯電話について、「私」はどのように考えているか。",
+      "options": [
+        "持ちたくはなかったが、ないと不便なので、もう一度持つつもりだ。",
+        "冬に販売機で冷たい物を買って飲んだ飲料会社の社長が、客が気の毒だと感じたから",
+        "冷たい物が買える販売機があれば便利だろうと、飲料会社の社長が考えたから",
+        "温かい物が買える販売機が欲しいと、飲料会社の社長が運転手たちに言われたから"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p4-27",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 4,
+      "number": 27,
+      "page": 3,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "日本には飲み物の自動販売機がたくさんある。缶コーヒーやペットボトルのお茶などは、一台の販売機で温かい物か冷たい物かを選べるので、便利だ。しかし、最初のころの自動販売機は、冷たい物しか売ることができなかった。ある冬の日、高速道路の駐車場で、トラックの運転手たちが自動販売機で買ったジュースを飲んでいた。みんなとても寒そうだったので、それを見た飲料会社の社長が、冬には温かい物を飲んでほしいと考えた。それから１０年近くかけて作られたのが、今の販売機なのだそうだ。今の販売機が作られることになったのは、どうしてか。",
+      "options": [
+        "温かい物も買える販売機があれば喜ばれるだろうと、飲料会社の社長が考えたから",
+        "時ごろまでに、説明会に参加した企業のリストを準備しておく。",
+        "午後の会議までに、説明会の報告資料をわかりやすく書き直す。",
+        "午後の会議までに報告資料を直し、会議で説明会について報告する。"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p5-28",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 5,
+      "number": 28,
+      "page": 5,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "最もよいものを一つえらびなさい。私は本が好きで、よく本を買うのですが、先日 失敗をしてしまいました。家で買ったばかりの本を読んでいたら、前に読んだことがあるような気がしてきたのです。もしかしたら持っている本かもしれないと思って本棚を探してみたら、やっぱりありました。そして、その本を読んだことも思い出したのです。私はたまにこんな失敗をします。読んだことがある本なのに、買ったことも内容も忘れているのです。それが面白くない本だったときは、つまらない本のために二度もお金を払ったことが悔しくなります。でも、面白くて感動した本だったときには、悔しいだけではなく 自分が嫌になります。いいと思った本のことを忘れてしまった自分が情けないのです。これからも同じようなことをしてしまうかもしれません。でも、本を読むのは楽しいので、本屋通いはやめられそうもありません。失敗とあるが、どのようなことか。",
+      "options": [
+        "買ったばかりの本を本棚に入れたまま、読むのを忘れてしまったこと",
+        "前に読んだことを忘れて、同じ本をまた買ってしまったこと",
+        "持っていない本なのに、本棚にあるはずだと思って探してしまったこと",
+        "初めて読む本なのに、前に読んだことがあると思ってしまったこと"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p5-29",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 5,
+      "number": 29,
+      "page": 5,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "自分が嫌になりますとあるが、それはなぜか。",
+      "options": [
+        "前に読んで面白いと思った本なのに、もう一度読んだら、つまらないと感じたから",
+        "前に読んでつまらないと思った本なのに、もう一度読んだら、面白いと感じたから",
+        "一度読んで面白いと思った本なのに、その本のことを覚えていなかったから",
+        "一度読んでつまらないと思った本なのに、二度もお金を払ってしまったから"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p5-30",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 5,
+      "number": 30,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "本を買うことについて、「私」はどう思っているか。",
+      "options": [
+        "これからは失敗しないように、よく調べてから本を買うようになるだろう。",
+        "同じ失敗を繰り返さないために、なるべく本屋に通わないようにするだろう。",
+        "本を好きになるために、これからも失敗を気にせずに本屋通いをするだろう。",
+        "失敗することもあるかもしれないが、これからも自分は本を買い続けるだろう。"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p5-31",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 5,
+      "number": 31,
+      "page": 7,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "突然の雨で、傘がなくて困ったり、慌てて傘を買ったのにすぐ晴れてしまった、という経験をした人は多いだろう。必要な時だけ傘が借りられたら、どんなに便利だろうか。実は、それが可能な町がある。この町は、「弁当を忘れても傘を忘れるな」という言葉があるように、とても雨が多い。そして、観光客の多い町でもある。傘がなくてもみんなが困らないように、最近、この町のあるグループが「貸し傘」活動を始めた。この傘は、観光客でも市民でも無料で自由に利用できる。現在、４,５００本以上がバス停やスーパー、公共の建物などの「貸し傘」用の傘立てに置いてあって、必要な時はそれを借りることができる。返すのは借りたのと同じ傘立てでなくてもいい。「貸し傘」を始めたグループでは、借りた傘は大切に使い、きちんと返してほしいと言っている。また、どこかに置いたままの「貸し傘」を見つけたら傘立てに戻すなどの協力もしてほしいと呼びかけている。それとあるが、何か。",
+      "options": [
+        "突然雨が降った時に、すぐに傘を買うこと",
+        "買っても使わなかった傘を、店に返すこと",
+        "使いたい時にだけ、傘を借りて使うこと",
+        "雨の日に、傘をささずに観光をすること"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p5-32",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 5,
+      "number": 32,
+      "page": 7,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "「貸し傘」についての説明で、合っているものはどれか。",
+      "options": [
+        "この町に来た観光客だけが利用できる。",
+        "「貸し傘」のグループのメンバーだけが利用できる。",
+        "観光客なら、利用した傘を記念に持ち帰ってもいい。",
+        "利用した後は、「貸し傘」用の傘立てのどれかに返せばいい。"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p5-33",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 5,
+      "number": 33,
+      "page": 7,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "「貸し傘」を始めたグループが、利用する人にしてほしいと言っていることは何か。",
+      "options": [
+        "傘を大事に扱い、「貸し傘」の活動がうまくいくように協力してほしい。",
+        "傘をどんどん借りて、「貸し傘」の利用者が増えるように協力してほしい。",
+        "「貸し傘」の傘が不足しないように、不要な傘を集めるのに協力してほしい。",
+        "「貸し傘」の傘が返しやすくなるように、傘立てを増やすことに協力してほしい。"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p6-34",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 6,
+      "number": 34,
+      "page": 9,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "よいものを一つえらびなさい。先日、テレビであるタクシー会社の話が紹介されていた。タクシーの運転手は、利用者から「急いでください。」と言われることが多いので、急ぐことがサービスになると思っている人が多い。それで、走り出してすぐにスピードを上げたり、前の車が遅いときは追い越したりしていた。ところが、その会社が利用者にアンケート調査を行ってみると、７０%以上の人が「ゆっくり走ってほしいと思ったことがある」と答えたそうだ。「 驚きました。多くのお客様が希望しているサービスは、私たちが考えていたのとは反対のものだったんです。」と会社の人は話していた。会社は、この結果から、必ずしも急ぐ必要がある人ばかりではないと気がついた。急ごうとすると、どうしても車が大きく揺れてしまうことがある。小さい子供を連れた人や車に酔いやすい人など、ゆっくり丁寧に運転してほしいと思う利用者もいるのだ。しかし、急いでくれている運転手に「急がなくてもいいから、丁寧に運転してください。」とは言いにくい人が多いのだろうと考えた。そこで、この会社では、利用者が座る席の前にボタンをつけ、利用者がそのボタンを押せば、いつもよりゆっくり丁寧に運転するというサービスを開始した。これなら、希望を言い出しにくい人でも、遠慮なく希望を運転手に伝えることができる。このサービスを喜ぶ利用者は多く、会社のイメージも上がって、予約が１５%もアップしたそうだ。それに、丁寧に運転するとガソリンの消費量も減り、環境にも優しい。そう考えると、これは 素晴らしいアイディアなのではないだろうか。このタクシー会社が調査をして、わかったことはどのようなことか。",
+      "options": [
+        "急ぐことが利用者へのサービスになると思っている運転手が多い。",
+        "スピードを急に上げたり、前の車を追い越したりする運転手が多い。",
+        "運転手は丁寧な運転をしてくれていると考えている利用者が多い。",
+        "ゆっくり運転してもらいたいと思ったことがある利用者が多い。"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p6-35",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 6,
+      "number": 35,
+      "page": 10,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "驚きましたとあるが、なぜ驚いたのか。",
+      "options": [
+        "アンケートで、満足している利用者が思った以上に多いことがわかったから",
+        "アンケートに答えてくれた利用者が、期待したよりずっと多かったから",
+        "アンケートを行っても、利用者の本当の希望はわからなかったから",
+        "アンケートでわかった利用者の希望が、予想と違っていたから"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p6-36",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 6,
+      "number": 36,
+      "page": 10,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "このタクシー会社が、ボタンを使って利用者の希望を聞けるようにしたのはなぜか。",
+      "options": [
+        "運転手に直接希望を言いにくいと感じている利用者が多いようだから",
+        "運転中に利用者の声がよく聞こえない運転手が多いようだから",
+        "ボタンをつけてほしいという希望を持つ利用者が多いようだから",
+        "利用者となるべく話をしたくないと考える運転手が多いようだから"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p6-37",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 6,
+      "number": 37,
+      "page": 10,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "素晴らしいアイディアとあるが、この文章を書いた人は、なぜそのように言っているのか。",
+      "options": [
+        "利用者は多少減ってしまうが、環境に優しいサービスだから",
+        "会社と利用者がいっしょに考えた、環境に優しいサービスだから",
+        "利用者、会社の両方にいい点があり、環境にも優しいサービスだから",
+        "会社の支出は増えるが、利用者や環境に優しいサービスだから"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p7-38",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 7,
+      "number": 38,
+      "page": 11,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "答えは、１・２・３・４から最もよいものを一つえらびなさい。今日は日曜日である。ソフィさんは１４時に入園し、このポスターを見た。動物園が昼間に行っている案内や教室の中で、今から参加できるものはどれか。",
+      "options": [
+        "Ａだけ",
+        "ＡとＢ",
+        "ＡとＢとＣ",
+        "ＢとＤ"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n3-r-p7-39",
+      "material_id": "jlpt-official-2018-n3-r",
+      "level": "N3",
+      "section": "r",
+      "problem": 7,
+      "number": 39,
+      "page": 11,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "カクさんは８月９日の昼に動物園に来て、園内でポスターを見て、その日の「夜の動物園」も見たくなった。「夜の動物園」を見るために、カクさんがしなければならないことはどれか。",
+      "options": [
+        "時半までに、もう一度入園する。",
+        "昼とは別に入園料を払って、もう一度入園する。",
+        "東口から、もう一度入園する。",
+        "外で食事をすませてから、もう一度入園する。"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    }
+  ],
+  "passages": [],
+  "warnings": [
+    "第5页 読解 問題4 选项组多于正答表题数，已忽略多余组"
+  ],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 19,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 13,
+      "has_text": true
+    },
+    {
+      "page": 3,
+      "rows": 13,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 7,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 26,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 5,
+      "has_text": true
+    },
+    {
+      "page": 7,
+      "rows": 27,
+      "has_text": true
+    },
+    {
+      "page": 8,
+      "rows": 0,
+      "has_text": false
+    },
+    {
+      "page": 9,
+      "rows": 28,
+      "has_text": true
+    },
+    {
+      "page": 10,
+      "rows": 16,
+      "has_text": true
+    },
+    {
+      "page": 11,
+      "rows": 15,
+      "has_text": true
+    },
+    {
+      "page": 12,
+      "rows": 28,
+      "has_text": true
+    }
+  ]
+}

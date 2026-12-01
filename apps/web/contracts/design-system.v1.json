@@ -1,0 +1,240 @@
+{
+  "schema": "tapin.design-system.v1",
+  "version": "2.2.0",
+  "status": "approved",
+  "date": "2026-11-28",
+  "owner": "C4.2",
+  "sourceOfTruth": "apps/web/public/css/tapin-tokens.css",
+  "sourceLines": "1-474",
+  "basis": "TAPIN UI.sketch（2026-11，黄色体系，桌面 1920×1080）",
+  "rules": {
+    "singleSource": "所有颜色、字号、间距、切角、阴影、层级必须引用 Token",
+    "noPrivatePalette": true,
+    "shadowPolicy": "阴影只引用 --t-shadow-* 梯级，禁止手写 rgba 阴影",
+    "noGenericSaaS": true,
+    "gradeThresholdsOwnedBy": "packages/core/src/scoring/index.ts",
+    "darkThemeCompensation": "theme-dark.css 仅做暗色补偿且色值走 Token；仅实心提示条（error/success）保留主题层专有色",
+    "alphaChannel": "半透明统一使用 rgba(var(--t-*-rgb), α)，禁止组件私有 rgba 色值"
+  },
+  "residualPolicy": {
+    "auditDate": "2026-11-28",
+    "residualHexInCss": 6,
+    "allowed": [
+      "彩色底上的纯白描边（2 处，pages-account 头像环）",
+      "暗色实心提示条红/绿专有色（4 处，theme-dark 主题层）"
+    ],
+    "forbidden": ["组件私有品牌色", "组件私有中性色", "手写阴影"]
+  },
+  "color": {
+    "base": {
+      "paper": { "token": "--t-paper", "value": "#f5f5f5" },
+      "paper2": { "token": "--t-paper-2", "value": "#ececec" },
+      "surface": { "token": "--t-surface", "value": "#ffffff" },
+      "surface2": { "token": "--t-surface-2", "value": "#fafafa" },
+      "ink": { "token": "--t-ink", "value": "#333333" },
+      "ink2": { "token": "--t-ink-2", "value": "#666666" },
+      "ink3": { "token": "--t-ink-3", "value": "#717171" },
+      "ink4": { "token": "--t-ink-4", "value": "#999999" },
+      "line": { "token": "--t-line", "value": "#e0e0e0" },
+      "lineSoft": { "token": "--t-line-soft", "value": "#f0f0f0" },
+      "lineStrong": { "token": "--t-line-strong", "value": "#cccccc" }
+    },
+    "brand": {
+      "brand": { "token": "--t-brand", "value": "#ffeb3b" },
+      "bright": { "token": "--t-brand-bright", "value": "#ffe600" },
+      "deep": { "token": "--t-brand-deep", "value": "#8a6a00" },
+      "amber": { "token": "--t-brand-amber", "value": "#f8a900" },
+      "soft": { "token": "--t-brand-soft", "value": "#fff9c4" },
+      "pale": { "token": "--t-brand-pale", "value": "#fffdf2" },
+      "text": { "token": "--t-brand-text", "value": "var(--t-brand-deep)" }
+    },
+    "alpha": {
+      "inkRgb": { "token": "--t-ink-rgb", "value": "51, 51, 51" },
+      "brandRgb": { "token": "--t-brand-rgb", "value": "255, 235, 59" },
+      "brandBrightRgb": { "token": "--t-brand-bright-rgb", "value": "255, 230, 0" },
+      "brandAmberRgb": { "token": "--t-brand-amber-rgb", "value": "248, 169, 0" },
+      "brandDeepRgb": { "token": "--t-brand-deep-rgb", "value": "138, 106, 0" },
+      "wrongRgb": { "token": "--t-wrong-rgb", "value": "207, 63, 63" }
+    },
+    "rail": {
+      "bg": "--t-rail-bg",
+      "item": "--t-rail-item",
+      "itemActive": "--t-rail-item-active",
+      "accent": "--t-rail-accent",
+      "marker": "--t-rail-marker",
+      "hover": "--t-rail-hover",
+      "divider": "--t-rail-divider"
+    },
+    "choice": {
+      "note": "练习选项卡三档（底/悬浮/标签条），取自 Sketch 学习页实测",
+      "red": { "base": "--t-choice-red", "hover": "--t-choice-red-hover", "tag": "--t-choice-red-tag", "light": ["#fff2f2", "#ffcfcf", "#cc5252"] },
+      "green": { "base": "--t-choice-green", "hover": "--t-choice-green-hover", "tag": "--t-choice-green-tag", "light": ["#f8fff2", "#e9ffd6", "#52cca7"] },
+      "cyan": { "base": "--t-choice-cyan", "hover": "--t-choice-cyan-hover", "tag": "--t-choice-cyan-tag", "light": ["#f2fffe", "#cffffb", "#52b8cc"] },
+      "violet": { "base": "--t-choice-violet", "hover": "--t-choice-violet-hover", "tag": "--t-choice-violet-tag", "light": ["#f2f2ff", "#e6e6ff", "#c452cc"] },
+      "quizBase": { "token": "--t-quiz-base", "value": "#f2f2f2" }
+    },
+    "semantic": {
+      "correct": { "token": "--t-correct", "value": "#1f9d5c" },
+      "correctBright": { "token": "--t-correct-bright", "value": "#43cf7c" },
+      "correctDeep": { "token": "--t-correct-deep", "value": "#064b28" },
+      "correctSoft": { "token": "--t-correct-soft", "value": "#edfff5" },
+      "wrong": { "token": "--t-wrong", "value": "#cf3f3f" },
+      "wrongBright": { "token": "--t-wrong-bright", "value": "#ff4f4f" },
+      "wrongDeep": { "token": "--t-wrong-deep", "value": "#7a1f1f" },
+      "wrongSoft": { "token": "--t-wrong-soft", "value": "#ffdbdb" },
+      "combo": { "token": "--t-combo", "value": "#f8a900" },
+      "comboHot": { "token": "--t-combo-hot", "value": "#ff7700" },
+      "info": { "token": "--t-info", "value": "#326a9b" },
+      "infoBright": { "token": "--t-info-bright", "value": "#2b99ff" },
+      "infoDeep": { "token": "--t-info-deep", "value": "#1b4666" },
+      "infoSoft": { "token": "--t-info-soft", "value": "#e6f4ff" },
+      "warning": { "token": "--t-warning", "value": "#926512" },
+      "warningBright": { "token": "--t-warning-bright", "value": "#f8a900" },
+      "warningDeep": { "token": "--t-warning-deep", "value": "#5c3f07" },
+      "warningSoft": { "token": "--t-warning-soft", "value": "#fff8e3" },
+      "disabled": { "token": "--t-disabled", "value": "#cccccc" }
+    },
+    "pageAccent": [
+      { "page": "home", "accent": "--t-brand", "tint": "--t-brand-pale" },
+      { "page": "dict", "accent": "--t-cyan", "tint": "#edfaff" },
+      { "page": "study", "accent": "--t-violet", "tint": "#f7efff" },
+      { "page": "review", "accent": "--t-violet", "tint": "#f7efff" },
+      { "page": "result", "accent": "--t-brand", "tint": "--t-brand-pale" },
+      { "page": "extra", "accent": "--t-lemon", "tint": "#fff8e3" },
+      { "page": "profile", "accent": "--t-mint", "tint": "#effff8" },
+      { "page": "settings", "accent": "--t-brand", "tint": "--t-brand-pale" },
+      { "page": "plan", "accent": "--t-brand", "tint": "--t-brand-pale" },
+      { "page": "stats", "accent": "--t-brand", "tint": "--t-brand-pale" },
+      { "page": "ai", "accent": "--t-lemon", "tint": "#fff8e3" },
+      { "page": "exam", "accent": "--t-brand", "tint": "--t-brand-pale" },
+      { "page": "kb", "accent": "--t-brand", "tint": "--t-brand-pale" }
+    ],
+    "grade": {
+      "model": "13档，阈值归 domain/scoring，禁止 UI 重算",
+      "tones": {
+        "rainbow": { "token": "--t-grade-rainbow", "value": "#ff5f8f", "grades": ["SSS+"] },
+        "gold": { "token": "--t-grade-gold", "value": "#f8a900", "grades": ["SSS", "SS"] },
+        "cyan": { "token": "--t-grade-cyan", "value": "#00b8d9", "grades": ["S+", "S", "S-"] },
+        "violet": { "token": "--t-grade-violet", "value": "#9c49eb", "grades": ["A+", "A", "A-"] },
+        "blue": { "token": "--t-grade-blue", "value": "#2b7fd4", "grades": ["B+", "B"] },
+        "dim": { "token": "--t-grade-dim", "value": "#8a8a8a", "grades": ["C", "D"] }
+      },
+      "rainbowGradientAllowedFor": ["SSS+"]
+    },
+    "gradient": {
+      "brand": { "token": "--t-grad-brand", "value": "linear-gradient(90deg, var(--t-brand-bright) 0%, var(--t-brand-amber) 100%)" },
+      "brandV": { "token": "--t-grad-brand-v", "value": "linear-gradient(180deg, var(--t-lemon-bright) 0%, var(--t-brand) 100%)" },
+      "orange": { "token": "--t-grad-orange", "value": "linear-gradient(180deg, #ff7700 0%, #ffba3b 100%)" },
+      "blue": { "token": "--t-grad-blue", "value": "linear-gradient(180deg, #2b99ff 0%, #4ed7f2 100%)" },
+      "cyan": { "token": "--t-grad-cyan", "value": "linear-gradient(180deg, #07a5fa 0%, #0cf7e8 100%)" },
+      "green": { "token": "--t-grad-green", "value": "linear-gradient(180deg, #43cf7c 0%, #6ee69e 100%)" },
+      "violet": { "token": "--t-grad-violet", "value": "linear-gradient(180deg, #9c49eb 0%, #da40f5 100%)" },
+      "rainbow": { "token": "--t-grad-rainbow", "value": "linear-gradient(90deg, #ff5f8f 0%, #f8a900 25%, #43cf7c 50%, #2b99ff 75%, #9c49eb 100%)" },
+      "graphite": { "token": "--t-grad-graphite", "value": "linear-gradient(145deg, #3a3a3a 0%, #1f1f1f 100%)", "note": "深色展示卡，双主题通用以保证白字对比度" }
+    },
+    "overlay": {
+      "scrim": { "token": "--t-scrim", "value": "rgba(0,0,0,0.45)" },
+      "focus": { "token": "--t-focus", "value": "var(--t-info-bright)" },
+      "overlaySurface": { "token": "--t-overlay-surface", "value": "var(--t-surface)" },
+      "navBg": { "token": "--t-nav-bg", "value": "rgba(255,255,255,0.92)" }
+    }
+  },
+  "typography": {
+    "families": {
+      "cn": "--t-font-cn",
+      "ja": "--t-font-ja",
+      "en": "--t-font-en",
+      "num": "--t-font-num"
+    },
+    "sizes": {
+      "displayXxl": { "token": "--t-fs-display-xxl", "px": 144, "lineHeight": 1.05, "weight": 900 },
+      "displayXl": { "token": "--t-fs-display-xl", "px": 60, "lineHeight": 1.05, "weight": 900 },
+      "displayL": { "token": "--t-fs-display-l", "px": 48, "lineHeight": 1.15, "weight": 800 },
+      "displayM": { "token": "--t-fs-display-m", "px": 36, "lineHeight": 1.15, "weight": 800 },
+      "brand": { "token": "--t-fs-brand", "px": 30, "lineHeight": 1.15, "weight": 900 },
+      "pageTitle": { "token": "--t-fs-page-title", "px": 28, "lineHeight": 1.33, "weight": 700 },
+      "stat": { "token": "--t-fs-stat", "px": 28, "lineHeight": 1.15, "weight": 800 },
+      "h2": { "token": "--t-fs-h2", "px": 24, "lineHeight": 1.35, "weight": 700 },
+      "h3": { "token": "--t-fs-h3", "px": 20, "lineHeight": 1.35, "weight": 600 },
+      "h4": { "token": "--t-fs-h4", "px": 18, "lineHeight": 1.35, "weight": 600 },
+      "body": { "token": "--t-fs-body", "px": 16, "lineHeight": 1.5, "weight": 400 },
+      "sm": { "token": "--t-fs-sm", "px": 14, "lineHeight": 1.5, "weight": 400 },
+      "xs": { "token": "--t-fs-xs", "px": 12, "lineHeight": 1.4, "weight": 500 },
+      "caption": { "token": "--t-fs-caption", "px": 10, "lineHeight": 1.4, "weight": 600 }
+    },
+    "letterSpacing": {
+      "display": "-0.02em",
+      "title": "-0.01em",
+      "body": "0",
+      "label": "0.04em"
+    },
+    "numeric": {
+      "fontVariant": "tabular-nums",
+      "font": "--t-font-num"
+    }
+  },
+  "space": {
+    "scalePx": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+    "tokens": ["--t-space-1", "--t-space-2", "--t-space-3", "--t-space-4", "--t-space-5", "--t-space-6", "--t-space-8", "--t-space-10", "--t-space-12"]
+  },
+  "geometry": {
+    "cuts": {
+      "xs": "--t-cut-xs",
+      "sm": "--t-cut-sm",
+      "md": "--t-cut",
+      "lg": "--t-cut-lg",
+      "xl": "--t-cut-xl"
+    },
+    "cutValuesPx": { "xs": 2, "sm": 5, "md": 8, "lg": 12, "xl": 16 },
+    "note": "Sketch 卡片以 0–5px 为主，--t-cut-sm=5px 为卡片基准；8/12/16 仅用于弹窗与大面板",
+    "decorativeLayer": { "pointerEvents": "none", "maxOpacity": 0.18 }
+  },
+  "shadow": {
+    "surface": { "token": "--t-shadow-surface", "value": "0 1px 1px rgba(0, 0, 0, 0.25)" },
+    "card": { "token": "--t-shadow-card", "value": "0 2px 4px rgba(0, 0, 0, 0.25)" },
+    "elevated": { "token": "--t-shadow-elevated", "value": "0 4px 12px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12)" },
+    "float": { "token": "--t-shadow-float", "value": "0 8px 24px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.12)" },
+    "modal": { "token": "--t-shadow-modal", "value": "0 24px 64px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(0, 0, 0, 0.12)" },
+    "nav": { "token": "--t-shadow-nav", "value": "0 1px 1px rgba(0, 0, 0, 0.25)" }
+  },
+  "layout": {
+    "navHeightPx": 64,
+    "railWidthPx": 120,
+    "railWidthOpenPx": 210,
+    "pageXPx": 36,
+    "pageXBarePx": 28,
+    "contentMaxPx": 1280,
+    "safeArea": ["--t-sat", "--t-sab"],
+    "breakpointsPx": { "sm": 768, "md": 1024 },
+    "shells": {
+      "S1": "页面头 + 滚动内容 + 底部导航",
+      "S2": "进度/返回 + 主内容 + 底部操作，无导航",
+      "S3": "返回 + 标题 + 滚动详情 + 可选底部操作"
+    }
+  },
+  "zIndex": {
+    "bg": 0,
+    "content": 10,
+    "header": 20,
+    "nav": 40,
+    "fx": 70,
+    "sheet": 80,
+    "toast": 95,
+    "splash": 120
+  },
+  "states": {
+    "interactive": ["default", "hover", "pressed", "focus-visible", "disabled", "loading", "error"],
+    "optional": ["selected", "empty"],
+    "selectedMustNotRelyOnColorOnly": true
+  },
+  "forbidden": [
+    "私有色值/字号/间距",
+    "阶梯外时长",
+    "手写阴影或叠加阴影自造层级",
+    "评级色用于非评级",
+    "emoji 作为 UI 图标",
+    "10px 承载正文",
+    "装饰层拦截指针",
+    "卡片圆角超过 --t-cut-sm（弹窗与大面板除外）"
+  ]
+}

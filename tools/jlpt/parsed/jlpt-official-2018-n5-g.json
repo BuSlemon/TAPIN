@@ -1,0 +1,701 @@
+{
+  "source_id": "jlpt-official-2018-n5-g",
+  "material_id": "jlpt-official-2018-n5-g",
+  "level": "N5",
+  "year": 2018,
+  "section": "g",
+  "parsed_at": "2026-11-20T04:37:38+00:00",
+  "pages": 9,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-1",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 1,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私はあしたのひこうき（）国へ帰ります。",
+      "options": [
+        "に",
+        "で",
+        "か",
+        "を"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-2",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 2,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "先週デパートでかばん（）くつなどを買いました。",
+      "options": [
+        "は",
+        "も",
+        "へ",
+        "や"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-3",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 3,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私は毎朝時ごろ家（）出ます。",
+      "options": [
+        "を",
+        "と",
+        "が",
+        "で"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-4",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 4,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "きのうスーパーで田中さん（）会いました。",
+      "options": [
+        "を",
+        "の",
+        "で",
+        "に"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-5",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 5,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私のうちのほんだなは、きょねん父（）作りました。",
+      "options": [
+        "や",
+        "が",
+        "を",
+        "で"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-6",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 6,
+      "page": 3,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "今日やおやでりんごを買いました。五つ（）",
+      "options": [
+        "円でした。",
+        "に",
+        "と",
+        "で"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-7",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 7,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "きのう（）少し寒かったですが、今日（）寒くないです。",
+      "options": [
+        "は／は",
+        "に／に",
+        "も／も",
+        "を／を"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-8",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 8,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "南町は、海がきれい（）、静かです。",
+      "options": [
+        "も",
+        "や",
+        "で",
+        "と"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-9",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 9,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "前川「林さん、（）にあるカメラは林さんのですか。」林「いいえ。田中さんのですよ。」",
+      "options": [
+        "そこ",
+        "どこ",
+        "その",
+        "どの"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-10",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 10,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "Ａ「先週はじめてスキーをしました。」Ｂ 「そうですか。（ ）でしたか。」Ａ 「とても 楽しかったです。」",
+      "options": [
+        "いくつ",
+        "いかが",
+        "どなた",
+        "どちら"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-11",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 11,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "森「ケンさん、大学のじゅぎょうは始まりましたか。」ケン「いいえ、（ ）です。来週 始まります。」",
+      "options": [
+        "よく",
+        "もう",
+        "ちょっと",
+        "まだ"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-12",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 12,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（びょういんで）いしゃ「今日から 一週間 薬を 飲んで、来週の 月曜日に（ ）来て ください。」",
+      "options": [
+        "たくさん",
+        "あまり",
+        "また",
+        "だんだん"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-13",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 13,
+      "page": 4,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "父は毎朝コーヒーを（）ながら新聞を読みます。",
+      "options": [
+        "飲む",
+        "飲み",
+        "飲んで",
+        "飲んだ"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-14",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 14,
+      "page": 5,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "私は小さいとき、なっとうが好き（）でした。",
+      "options": [
+        "ない",
+        "じゃない",
+        "ありません",
+        "じゃありません"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-15",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 15,
+      "page": 5,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "（ケーキ屋で）店の 人「いらっしゃいませ。」山下 「すみません、いちごの ケーキを 二つ（ ）。」",
+      "options": [
+        "円です。」",
+        "ありますか",
+        "どうぞ",
+        "ください"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p1-16",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 1,
+      "number": 16,
+      "page": 5,
+      "passage_id": null,
+      "type": "grammar_fill",
+      "type_zh": "语法选择",
+      "stem": "リー「日曜日に、私の家でアンさんとべんきょうをします。キムさんも（ ）。」キム「あ、行きたいです。」",
+      "options": [
+        "来ませんか",
+        "来ていますか",
+        "来ませんでしたか",
+        "来ていましたか"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p2-17",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 2,
+      "number": 17,
+      "page": 6,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "（タクシーの中で）Ａ 「すみません、つぎの ★ まがってください。」Ｂ 「はい、わかりました。」",
+      "options": [
+        "に",
+        "しんごう",
+        "右",
+        "を"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p2-18",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 2,
+      "number": 18,
+      "page": 7,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "私は日曜日に兄★出かけました。",
+      "options": [
+        "の",
+        "と",
+        "子ども",
+        "いっしょに"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p2-19",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 2,
+      "number": 19,
+      "page": 7,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "きのう買ったおかしは★でした。",
+      "options": [
+        "色",
+        "きれい",
+        "が",
+        "まるくて"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p2-20",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 2,
+      "number": 20,
+      "page": 7,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "駅の★でざっしを買いました。",
+      "options": [
+        "に",
+        "ある",
+        "近く",
+        "本屋"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p2-21",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 2,
+      "number": 21,
+      "page": 7,
+      "passage_id": null,
+      "type": "sentence_order",
+      "type_zh": "句子排序",
+      "stem": "先週★のこうちゃはとてもおいしかったです。",
+      "options": [
+        "もらった",
+        "ともだち",
+        "外国",
+        "に"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": []
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p3-22",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 3,
+      "number": 22,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n5-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "だから",
+        "でも",
+        "いつも",
+        "もっと"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p3-23",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 3,
+      "number": 23,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n5-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "教えてください",
+        "教えたいです",
+        "教えますよ",
+        "教えています"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p3-24",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 3,
+      "number": 24,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n5-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "入るからです",
+        "入ったからです",
+        "入ります",
+        "入りました"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p3-25",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 3,
+      "number": 25,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n5-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "から",
+        "と",
+        "の",
+        "より"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n5-g-p3-26",
+      "material_id": "jlpt-official-2018-n5-g",
+      "level": "N5",
+      "section": "g",
+      "problem": 3,
+      "number": 26,
+      "page": 9,
+      "passage_id": "psg-jlpt-official-2018-n5-g-001",
+      "type": "text_grammar",
+      "type_zh": "文章语法",
+      "stem": "",
+      "options": [
+        "飲んで行きます",
+        "飲んで来ます",
+        "飲みに行きます",
+        "飲みに来ます"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-from-passage"
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "psg-jlpt-official-2018-n5-g-001",
+      "text": "いみをかんがえて、１・２・３・４からいちばんいいものを一つ えらんで ください。ニンさんと メイさんは「私の 好きな 飲み物」の さくぶんを書いて、クラスの みんなの 前で 読みます。ニンさんの さくぶん私の 好きな 飲み物は くだものの ジュースです。大好きな ジュースはすいかジュースです。私の 国では いろいろな 店に あります。 、日本では 売って いる 店を 知りません。日本で 好きな ジュースはりんごジュースです。毎日 飲みます。みなさんは 何の ジュースが 好きですか。好きな ジュースを 。メイさんの さくぶん私は きっさてんで 飲む コーヒーが 大好きです。先週も きっさてんでおいしい コーヒーを 飲みました。先週の 土曜日は いい 天気でした。昼に 買い物を してから、きっさてんに 。名前は「はな」です。「はな」 コーヒーは安かったです。私は はい 飲みました。来週も「はな」に コーヒーを。",
+      "page": 9,
+      "problem": 3
+    }
+  ],
+  "warnings": [],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 28,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 0,
+      "has_text": false
+    },
+    {
+      "page": 3,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 21,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 14,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 7,
+      "rows": 10,
+      "has_text": true
+    },
+    {
+      "page": 8,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 9,
+      "rows": 13,
+      "has_text": true
+    }
+  ]
+}

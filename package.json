@@ -1,0 +1,21 @@
+{
+  "name": "tapin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @tapin/web",
+    "sync:legacy": "npm run sync:legacy -w @tapin/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build -w @tapin/web",
+    "preview": "npm run preview -w @tapin/web",
+    "e2e": "npm run e2e -w @tapin/web",
+    "android:sync": "npm run native:sync -w @tapin/web",
+    "android:apk": "cd apps/android && gradlew.bat :app:assembleDebug"
+  }
+}

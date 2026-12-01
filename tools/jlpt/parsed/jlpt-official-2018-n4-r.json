@@ -1,0 +1,321 @@
+{
+  "source_id": "jlpt-official-2018-n4-r",
+  "material_id": "jlpt-official-2018-n4-r",
+  "level": "N4",
+  "year": 2018,
+  "section": "r",
+  "parsed_at": "2026-11-20T04:37:38+00:00",
+  "pages": 8,
+  "questions": [
+    {
+      "id": "q-jlpt-official-2018-n4-r-p4-26",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 4,
+      "number": 26,
+      "page": 1,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "１・２・３・４から、いちばんいいものを一つえらんでください。このお知らせが日本語学校の教室にあります。わす忘れ物がありました忘れた人は、先生たちの部屋へ取りに来てください。辞書（ 教室にありました）帽子（食堂にありました）月 日（月）から 日（水）までは、試験中ですから、先生たちの部屋には入れません。教室でクラスの先生に言ってください。年 月 日（木）大西日本語学校試験中の 日間に忘れ物を取りに行きたい人は、どうしなければなりませんか。",
+      "options": [
+        "試験が終わるまで待ちます。",
+        "先生たちの部屋へ取りに行きます。",
+        "忘れ物があった場所へ取りに行きます。",
+        "教室で、自分のクラスの先生に話します。"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p4-27",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 4,
+      "number": 27,
+      "page": 2,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "アイスクリームは、夏に食べるととてもおいしいですが、私は寒い冬でも時々食べます。夏は毎日食べるので安いものしか買いませんが、冬は高いものを買います。暖かい部屋でいいアイスクリームを食べるのが、私の楽しみなのです。私の楽しみは何ですか。",
+      "options": [
+        "冬に暖かい部屋で毎日アイスクリームを食べること",
+        "冬に暖かい部屋で高いアイスクリームを食べること",
+        "夏に毎日アイスクリームを食べること",
+        "夏に高いアイスクリームを食べること"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p4-28",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 4,
+      "number": 28,
+      "page": 3,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "（日本語学校で）高田先生の机の上に、このメモがあります。このメモを読んで、高田先生は林さんに何を知らせなければなりませんか。",
+      "options": [
+        "工場見学に行く人の数だけ",
+        "工場見学に行く日と時間だけ",
+        "工場見学に行く日と時間と、行く人の数",
+        "工場見学に行く日と時間が、いつごろ決まるか"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p4-29",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 4,
+      "number": 29,
+      "page": 4,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "昨日初めて黒い消しゴムを買いました。レジの人が「白いのは、使うと消しゴムが黒く汚れて嫌だと言う人が多いから、黒いのを作ったそうですよ。」と教えてくれました。私は色がかっこいいから買ったので、理由を聞いて面白いなと思いました。「私」はどうして黒い消しゴムを買いましたか。",
+      "options": [
+        "黒い消しゴムは、使った後で消しゴムが黒く汚れないから",
+        "黒い消しゴムを買う人が多いと店の人に聞いたから",
+        "黒い消しゴムのほうが字をきれいに消せるから",
+        "黒い消しゴムは、色がかっこいいと思ったから"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p5-30",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 5,
+      "number": 30,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "１・２・３・４から、いちばんいいものを一つえらんでください。これはケイティさんが書いた作文です。東京駅で会った人ケイティ・ワン先週、私は友達の家に遊びに行きました。行くときに、東京駅で電車を乗り換えなければならなかったのですが、東京駅は広すぎて、乗り換える電車の場所がわかりませんでした。それで、メモを持って駅の中を行ったり来たりしていました。「どうしよう。」と思って困っていたとき、山田さんという女の人が声をかけてくれました。山田さんは駅の中にある喫茶店でお茶を飲みながら、私が行ったり来たりしているのを見ていたそうです。「どうしたんですか。」と聞かれたので、「電車の場所がわからないんです。」と答えました。山田さんは私が乗る電車のところまで一緒に行ってくれました。山田さんは仕事で東京に来ていて、今から京都に帰ると言いました。私は「時間は大丈夫ですか。」と聞きました。山田さんは「京都に行く新幹線はたくさんあるから、次のでも大丈夫です。私も、外国に住んでいたとき、いろいろな人に親切にしてもらいましたから。」と言いました。私は「本当にありがとうございます。」と お礼を言いました。電車に乗って、一人になった私は、山田さんの言葉を思い出して、心が温かくなりました。そして、私も山田さんみたいに（ ）と思いました。なぜ 「どうしよう。」と思いましたか。",
+      "options": [
+        "友達が見つからないから",
+        "間違えて東京駅で電車を降りてしまったから",
+        "乗りたい電車の場所がわからないから",
+        "知らない女の人に声をかけられたから"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p5-31",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 5,
+      "number": 31,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "なぜ山田さんは「私」に声をかけましたか。",
+      "options": [
+        "「私」が行ったり来たりしているのを見たから",
+        "「私」と一緒にお茶を飲みたいと思ったから",
+        "「私」を山田さんの友達と間違えたから",
+        "「私」が落としたメモを拾ったから"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p5-32",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 5,
+      "number": 32,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "なぜ お礼を言いましたか。",
+      "options": [
+        "山田さんが、京都に行く新幹線がたくさんあると「私」に教えてくれたから",
+        "山田さんが、帰りが遅くなるかもしれないのに、「私」を案内してくれたから",
+        "山田さんが、「私」が乗る予定の電車の時間のことを心配してくれたから",
+        "山田さんが、「私」の国のいろいろな人に親切にしてくれたと聞いたから"
+      ],
+      "answer": 2,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p5-33",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 5,
+      "number": 33,
+      "page": 6,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "（ ）に入れるのに、いちばんいい文はどれですか。",
+      "options": [
+        "仕事を頑張ろう",
+        "外国に住んでみたい",
+        "困っている人に親切にしよう",
+        "東京駅のことをよく知りたい"
+      ],
+      "answer": 3,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p6-34",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 6,
+      "number": 34,
+      "page": 7,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "１・２・３・４から、いちばんいいものを一つえらんでください。ハメスさんとマリアさんは、「春を楽しもう」に行きたいと思っています。",
+      "options": [
+        "月に行われるもので、お店の中で音楽を聞きながら、お昼に食事ができるものがいいです。ハメスさんたちが選べるのは、どれですか。",
+        "と",
+        "と",
+        "と"
+      ],
+      "answer": 4,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage"
+      ]
+    },
+    {
+      "id": "q-jlpt-official-2018-n4-r-p6-35",
+      "material_id": "jlpt-official-2018-n4-r",
+      "level": "N4",
+      "section": "r",
+      "problem": 6,
+      "number": 35,
+      "page": 7,
+      "passage_id": null,
+      "type": "reading",
+      "type_zh": "阅读理解",
+      "stem": "ジーナさんは、「春を楽しもう」に行こうと思っています。土曜日に行きたいですが、集まる時間が 時より早いものには行けません。料金は 円以下がいいです。ジーナさんが選べるのは、どれですか。",
+      "options": [
+        "と",
+        "と",
+        "と",
+        "月と",
+        "月の予定"
+      ],
+      "answer": 1,
+      "answer_source": "official-answer-table",
+      "answer_confidence": "A",
+      "review_status": "auto",
+      "flags": [
+        "stem-includes-passage",
+        "options-incomplete"
+      ]
+    }
+  ],
+  "passages": [],
+  "warnings": [
+    "第8页 読解 問題6 选项组多于正答表题数，已忽略多余组",
+    "第8页 読解 問題6 选项组多于正答表题数，已忽略多余组",
+    "第8页 読解 問題6 选项组多于正答表题数，已忽略多余组"
+  ],
+  "page_stats": [
+    {
+      "page": 1,
+      "rows": 18,
+      "has_text": true
+    },
+    {
+      "page": 2,
+      "rows": 9,
+      "has_text": true
+    },
+    {
+      "page": 3,
+      "rows": 8,
+      "has_text": true
+    },
+    {
+      "page": 4,
+      "rows": 10,
+      "has_text": true
+    },
+    {
+      "page": 5,
+      "rows": 25,
+      "has_text": true
+    },
+    {
+      "page": 6,
+      "rows": 20,
+      "has_text": true
+    },
+    {
+      "page": 7,
+      "rows": 16,
+      "has_text": true
+    },
+    {
+      "page": 8,
+      "rows": 37,
+      "has_text": true
+    }
+  ]
+}

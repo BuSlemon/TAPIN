@@ -1,0 +1,157 @@
+{
+  "jmdict_common": {
+    "repo": "scriptin/jmdict-simplified",
+    "license": "CC BY-SA 4.0",
+    "attribution": "JMdict, Electronic Dictionary Research and Development Group",
+    "downloaded_at": "2026-11-20T01:30:44.289364+00:00",
+    "release": "3.6.2+20261116213322",
+    "asset": "jmdict-eng-common-3.6.2+20261116213322.json.zip",
+    "size": 1448314,
+    "sha256": "02dd1b410cbe56dd34c931f08ae3cd7079cb12508a208da0432e959266ea5d1a",
+    "path": ".cache\\jmdict_common.bin"
+  },
+  "jmdict_examples": {
+    "repo": "scriptin/jmdict-simplified",
+    "license": "CC BY-SA 4.0",
+    "attribution": "JMdict example sentences (Tatoeba-derived), EDRDG",
+    "downloaded_at": "2026-11-20T01:30:44.319238+00:00",
+    "release": "3.6.2+20261116213322",
+    "asset": "jmdict-examples-eng-3.6.2+20261116213322.json.zip",
+    "size": 14182515,
+    "sha256": "477e868ef421caae5d796f2bffd626ad73fa3f7032a404b7d9d7944b0e8235c5",
+    "path": ".cache\\jmdict_examples.bin"
+  },
+  "kanjidic2": {
+    "repo": "scriptin/jmdict-simplified",
+    "license": "CC BY-SA 4.0",
+    "attribution": "KANJIDIC2, Electronic Dictionary Research and Development Group",
+    "downloaded_at": "2026-11-20T01:30:44.319238+00:00",
+    "release": "3.6.2+20261116213322",
+    "asset": "kanjidic2-en-3.6.2+20261116213322.json.zip",
+    "size": 1253438,
+    "sha256": "929c5b0401fb7cb01c0254fc5a47f68a123a96f610faf5eb3e9fb036d26c495c",
+    "path": ".cache\\kanjidic2.bin"
+  },
+  "jlpt_n5": {
+    "repo": "stephenmk/yomitan-jlpt-vocab",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Yomitan JLPT Vocabulary, Stephen Kraus",
+    "downloaded_at": "2026-11-20T01:30:44.319238+00:00",
+    "path_in_repo": "original_data/n5.csv",
+    "branch": "main",
+    "commit_sha": "01fa989c3f77a682787705eed7f1764a31a1e1f9",
+    "size": 24010,
+    "sha256": "07dc6f197b51cc076c65c3c9f23218d10c2b67f76545f5c1c4d9e3750495533a",
+    "path": ".cache\\jlpt_n5"
+  },
+  "jlpt_n4": {
+    "repo": "stephenmk/yomitan-jlpt-vocab",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Yomitan JLPT Vocabulary, Stephen Kraus",
+    "downloaded_at": "2026-11-20T01:30:44.320263+00:00",
+    "path_in_repo": "original_data/n4.csv",
+    "branch": "main",
+    "commit_sha": "6c50e2f5a025041dece962d3332c653bf055178b",
+    "size": 24772,
+    "sha256": "a14dcc7fdc02259b22331a486c6ff66df74c16472c8aeb5a0ebe7e5fa8ee8eb4",
+    "path": ".cache\\jlpt_n4"
+  },
+  "jlpt_n3": {
+    "repo": "stephenmk/yomitan-jlpt-vocab",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Yomitan JLPT Vocabulary, Stephen Kraus",
+    "downloaded_at": "2026-11-20T01:30:44.320263+00:00",
+    "path_in_repo": "original_data/n3.csv",
+    "branch": "main",
+    "commit_sha": "1408aac7ead32fcd140467cdc117b2feedb1b42e",
+    "size": 88623,
+    "sha256": "bd4d68c59cfee861351e1bdf9d99818e434392201eabbed4d3657225fe53a3ac",
+    "path": ".cache\\jlpt_n3"
+  },
+  "jlpt_n2": {
+    "repo": "stephenmk/yomitan-jlpt-vocab",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Yomitan JLPT Vocabulary, Stephen Kraus",
+    "downloaded_at": "2026-11-20T01:30:44.320263+00:00",
+    "path_in_repo": "original_data/n2.csv",
+    "branch": "main",
+    "commit_sha": "ffd2b0f3a4b9a0ec6d20b334070349a5fd7a8425",
+    "size": 95356,
+    "sha256": "42a4413326e857d701dc9659b2711637ab612304a339fe0d09f4f0f042d3a214",
+    "path": ".cache\\jlpt_n2"
+  },
+  "jlpt_n1": {
+    "repo": "stephenmk/yomitan-jlpt-vocab",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Yomitan JLPT Vocabulary, Stephen Kraus",
+    "downloaded_at": "2026-11-20T01:30:44.320263+00:00",
+    "path_in_repo": "original_data/n1.csv",
+    "branch": "main",
+    "commit_sha": "250131d29c0eb8a3d1e6174d6ecc54cc66a0a618",
+    "size": 199103,
+    "sha256": "7a58f0584e9ec2b0299ccb9b109f3bd03e08b90d129a714307c0a1cb72f07b32",
+    "path": ".cache\\jlpt_n1"
+  },
+  "cefr_wordlist": {
+    "repo": "bonkey/words-cefr-dataset",
+    "license": "MIT (code) / 数据来源见 README",
+    "attribution": "Words CEFR Dataset (CEFR-J / 公开词表整理)",
+    "downloaded_at": "2026-11-20T01:30:44.320263+00:00",
+    "path_in_repo": "datasets/word_list_cefr.csv",
+    "branch": "main",
+    "commit_sha": "f844a2b1937c4a6cca49d46ead15b88a36bdb698",
+    "size": 228057,
+    "sha256": "c5e381905a87b47bd1321ac1cd34f870b107c0baa7b9f35f66e5b3a9b8ad8123",
+    "path": ".cache\\cefr_wordlist"
+  },
+  "ewn_json": {
+    "repo": "globalwordnet/english-wordnet",
+    "license": "Princeton WordNet License",
+    "attribution": "Open English WordNet 2025",
+    "downloaded_at": "2026-11-20T01:30:44.328965+00:00",
+    "release": "2025-edition",
+    "asset": "english-wordnet-2025-json.zip",
+    "size": 9986555,
+    "sha256": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+    "path": ".cache\\ewn_json.bin"
+  },
+  "ecdict": {
+    "repo": "skywind3000/ECDICT",
+    "license": "MIT",
+    "attribution": "ECDICT, skywind3000",
+    "downloaded_at": "2026-11-20T01:30:44.327938+00:00",
+    "release": "1.0.28",
+    "asset": "ecdict-sqlite-28.zip",
+    "size": 216765132,
+    "sha256": "ea01f76a3b3351021ce47077e89234465cc9441c8793054495320d06c0c3f3f6",
+    "path": ".cache\\ecdict.bin"
+  },
+  "jmdict_full": {
+    "repo": "scriptin/jmdict-simplified",
+    "license": "CC BY-SA 4.0",
+    "attribution": "JMdict (full), Electronic Dictionary Research and Development Group",
+    "downloaded_at": "2026-11-20T01:30:44.289364+00:00",
+    "path": ".cache\\jmdict_full.bin",
+    "size": 11551285,
+    "sha256": "956a1cbd6478b86bc351d26bb33c74deedc8737ebfccc396a95e313199ccbfce"
+  },
+  "c1c2": {
+    "repo": "michigan-musicer/cefr-text-vocab-scanner",
+    "license": "仓库未声明 SPDX；数据来自 openlanguageprofiles/olp-en-cefrj",
+    "attribution": "Octanove Vocabulary Profile C1/C2 (OLP / CEFR-J)",
+    "downloaded_at": "2026-11-20T01:30:44.320792+00:00",
+    "path": ".cache\\c1c2",
+    "size": 46964,
+    "sha256": "14b4de99005c6bb8de3683328f5e6aa47db86fa88f281ca59fe5afe799d75442"
+  },
+  "kylebing_vocabulary": {
+    "repo": "KyleBing/english-vocabulary",
+    "license": "BSD-3-Clause",
+    "attribution": "KyleBing/english-vocabulary 专四 / 专八词表",
+    "downloaded_at": "2026-11-20T02:20:00+00:00",
+    "branch": "master",
+    "commit_sha": "731240a848dc",
+    "path_in_repo": "full_line_jsonl/full/正序/专四.jsonl, full_line_jsonl/full/正序/专八.jsonl",
+    "path": ".cache\\gh-kb"
+  }
+}
