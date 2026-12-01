@@ -113,17 +113,31 @@ function toSources(raw: unknown): DictionarySourceRef[] {
     .filter((item) => item.url || item.title);
 }
 
+function toExample(raw: unknown): DictionaryExample | null {
+  if (typeof raw === 'string') return raw ? { text: raw, translation: '' } : null;
+  const record = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const exampleText = text(record.text);
+  if (!exampleText) return null;
+  return {
+    text: exampleText,
+    // 旧运行时例句用 trans，新数据/联网来源用 translation，两种都要兼容。
+    translation: text(record.translation) || text(record.trans),
+    lang: text(record.lang) || undefined
+  };
+}
+
 function toExamples(raw: unknown): DictionaryExample[] {
   if (!Array.isArray(raw)) return [];
-  return raw
-    .map((item) => {
-      const record = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
-      return { text: text(record.text), translation: text(record.translation), lang: text(record.lang) || undefined };
-    })
-    .filter((item) => item.text);
+  return raw.map(toExample).filter((item): item is DictionaryExample => item !== null);
 }
 
 export function toEntry(raw: LegacyDictEntry): DictionaryEntry {
+  // 旧引擎条目同时提供单数 example 与复数 examples；复数缺失时回退单数，避免丢例句。
+  const examples = toExamples(raw.examples);
+  if (!examples.length) {
+    const single = toExample(raw.example);
+    if (single) examples.push(single);
+  }
   return {
     entryId: text(raw.entryId) || text(raw.id),
     lang: text(raw.lang),
@@ -150,7 +164,7 @@ export function toEntry(raw: LegacyDictEntry): DictionaryEntry {
     unverified: raw.unverified === true,
     lastVerifiedAt: text(raw.lastVerifiedAt),
     sourceRefs: toSources(raw.sourceRefs),
-    examples: toExamples(raw.examples),
+    examples,
     collocations: strings(raw.collocations),
     updatedAt: text(raw.updatedAt),
     reviewStatus: text(raw.reviewStatus)
@@ -403,7 +417,13 @@ export function createLocalDictionaryService(): DictionaryService {
         const wf = getLegacyWF();
         const res = wf.Dict.entry(id);
         if (!res.success) return legacyError(MODULE, res);
-        return ok(MODULE, res.data ? toEntry(res.data) : null, res.meta?.requestId);
+        // 引擎返回 { entry, primary, relations } 包装；兼容直接返回条目的旧实现。
+        const payload = res.data as unknown;
+        const raw =
+          payload && typeof payload === 'object' && 'entry' in (payload as Record<string, unknown>)
+            ? ((payload as { entry?: LegacyDictEntry }).entry ?? null)
+            : (payload as LegacyDictEntry | null);
+        return ok(MODULE, raw ? toEntry(raw) : null, res.meta?.requestId);
       });
     },
 
